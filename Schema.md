@@ -28,6 +28,8 @@
 
 ## **`entities`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity)
+
 Sometimes called "users" by the less enlightened.
 
 | **column name**     | **data type** | **details**                          |
