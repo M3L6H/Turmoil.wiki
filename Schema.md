@@ -30,22 +30,30 @@
 
 Sometimes called "users" by the less enlightened.
 
-| **column name**   | **data type** | **details**                          |
-|-------------------|:-------------:|--------------------------------------|
-| `id`              |    integer    | not null, primary key                |
-| `username`        |     string    | not null, indexed, unique, limit: 32 |
-| `email`           |     string    | not null, indexed, unique            |
-| `password_digest` |     string    | not null                             |
-| `session_token`   |     string    | not null, indexed, unique            |
-| `status`          |     string    | not null                             |
-| `created_at`      |    datetime   | not null                             |
-| `updated_at`      |    datetime   | not null                             |
+| **column name**     | **data type** | **details**                          |
+|---------------------|:-------------:|--------------------------------------|
+| `id`                |    integer    | not null, primary key                |
+| `username`          |     string    | not null, indexed, unique, limit: 32 |
+| `email`             |     string    | not null, indexed, unique            |
+| `password_digest`   |     string    | not null                             |
+| `session_token`     |     string    | not null, indexed, unique            |
+| `status`            |     string    | not null                             |
+| `joined_voice_id`   |    integer    | indexed, foreign key                 |
+| `joined_voice_type` |     string    |                                      |
+| `focused_text_id`   |    integer    | indexed, foreign key                 |
+| `focused_text_type` |     string    |                                      |
+| `created_at`        |    datetime   | not null                             |
+| `updated_at`        |    datetime   | not null                             |
 
 ### Extra Juicy Details
 
 - index on `username, unique: true`
 - index on `email, unique: true`
 - index on `session_token, unique: true`
+- index on `joined_voice_id`
+- index on `focused_text_id`
+- foreign key `joined_voice_id` references a voice [realm](#realms) or a voice [conversation](#conversations)
+- foreign key `focused_text_id` references a text [realm](#realms) or a text [conversation](#conversations)
 
 ### Notes
 
@@ -466,6 +474,7 @@ Because even amidst chaos, people can be civilized.
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
 | `entity_id`     |    integer    | not null, indexed, foreign key |
+| `type`          |     string    | not null, default: "text"      |
 | `created_at`    |    datetime   | not null                       |
 | `updated_at`    |    datetime   | not null                       |
 
