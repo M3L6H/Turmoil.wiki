@@ -183,6 +183,8 @@ If a dimension_entity is `temporary`, the [entity](#entities) is kicked when the
 
 ## **`realms`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm)
+
 We _could_ call them channels, but that's hardly in keeping with the theme here, now is it?
 
 | **column name** | **data type** | **details**                        |
