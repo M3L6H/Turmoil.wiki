@@ -52,17 +52,17 @@ Also known as servers in circles that are less- _chaotic_.
 ### Extra Saucy Details
 
 - index on `entity_id`
-- foreign key `entity_id` references the **ruler** (creator/owner) of the dimension
+- foreign key `entity_id` references the [**ruler** (creator/owner)](entities) of the dimension
 
 ### Notes
 
-[`ActiveStorage`]: Servers will have a server icon.
+[`ActiveStorage`]: Dimensions will have an icon.
 
 <a name="roles"/>
 
 ## **`roles`**
 
-It's what it says on the tin. Entities have functions in dimensions. They get assigned roles to make sure they stay in their place.
+It's what it says on the tin. [Entities](#entities) have functions in [dimensions](dimensions). They get assigned roles to make sure they stay in their place.
 
 Think moderators vs simple users.
 
@@ -110,9 +110,9 @@ A whole lot of configuration in here. **Most of it won't have any bearing until 
 
 ## **`dimension_entities`**
 
-Dimensional fabric that anchors entities in place and shows them their place in the world.
+[Dimensional](dimensions) fabric that anchors [entities](entities) in place and shows them their place in the world.
 
-Translation for peons \*eye roll\*: a joins table between users, servers, and roles.
+Translation for peons \*eye roll\*: a joins table between users, servers, and [roles](roles).
 
 | **column name** | **data type** | **details**                    |
 |-----------------|:-------------:|--------------------------------|
@@ -130,4 +130,4 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and ro
 
 ### Notes
 
-Roles are defined at server creation and keep track of the entity's permissions/power within the dimension.
+[Roles](roles) are defined during server set up and keep track of the [entity's](entities) permissions/power within the [dimension](dimensions).
