@@ -6,6 +6,7 @@ It's my rails models. What else did you expect?
 
 - [Entity](#entity)
 - [Dimension](#dimension)
+- [Role](#role)
 
 <a name="entity"/>
 
@@ -68,3 +69,45 @@ It's my rails models. What else did you expect?
 | `has_many`           | clusters                  | dimension_id    | Cluster                | dependent: :destroy |
 | `has_many`           | summonses                 | dimension_id    | Summons                | dependent: :destroy |
 | `has_many`           | dimension_entity_settings | dimension_id    | DimensionEntitySetting | dependent: :destroy |
+
+<a name="role"/>
+
+## **`Role`**
+
+[link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#roles)
+
+### Validations
+
+| **column name**       | **validations**                          |
+|-----------------------|------------------------------------------|
+| `name`                | presence: true, length: { maximum: 128 } |
+| `administrator`       | presence: true                           |
+| `manage_dimension`    | presence: true                           |
+| `manage_roles`        | presence: true                           |
+| `manage_realms`       | presence: true                           |
+| `kick_members`        | presence: true                           |
+| `ban_members`         | presence: true                           |
+| `create_invite`       | presence: true                           |
+| `change_nickname`     | presence: true                           |
+| `manage_nickname`     | presence: true                           |
+| `read_see_text_voice` | presence: true                           |
+| `send_messages`       | presence: true                           |
+| `manage_messages`     | presence: true                           |
+| `embed_links`         | presence: true                           |
+| `attach_files`        | presence: true                           |
+| `all_mentions`        | presence: true                           |
+| `voice_connect`       | presence: true                           |
+| `speak`               | presence: true                           |
+| `mute_members`        | presence: true                           |
+| `deafen_members`      | presence: true                           |
+| `move_members`        | presence: true                           |
+| `move_members`        | presence: true                           |
+| `priority_speaker`    | presence: true                           |
+| `can_be_deleted`      | presence: true                           |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name**  | **options**                         |
+|----------------------|----------------------|-----------------|-----------------|-------------------------------------|
+| `belongs_to`         | dimension            | dimension_id    | Dimension       |                                     |
+| `has_many`           | dimension_entities   | role_id         | DimensionEntity | dependent: :restrict_with_exception |
