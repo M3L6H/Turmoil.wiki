@@ -14,7 +14,8 @@
 - [voice permissions](#voice_permissions)
 - [missives](#missives)
 - [summonses](#summonses)
-- (comrades)[#comrades]
+- [comrades](#comrades)
+- [privacy_and_safeties](#privacy_and_safeties)
 
 <a name="entities"/>
 
@@ -356,3 +357,29 @@ Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 ### Notes
 
 `comrade_id` represents the [entity](#entities) that `entity_id` is comrades with. Since comrades is clearly a two-way relationship, this means there will be "duplicated data" in the sense that we will have two entries in the comrades table for every relationship. However, because our comrades table keeps track of more than just relationship status (namely `blocked` and `pending`) which are one-way relationships, this ends up not being so redundant after all.
+
+<a name="privacy_and_safeties"/>
+
+## **`privacy_and_safeties`**
+
+I got nothing on this one chief.
+
+| **column name**                 | **data type** | **details**                            |
+|---------------------------------|:-------------:|----------------------------------------|
+| `id`                            |    integer    | not null, primary key                  |
+| `entity_id`                     |    integer    | not null, indexed, unique, foreign key |
+| `safe_direct_messaging`         |    boolean    |                                        |
+| `direct_msgs_from_server_mmbrs` |    boolean    | not null, default: true                |
+| `add_as_friend_everyone`        |    boolean    | not null, default: true                |
+| `add_as_friend_f_of_f`          |    boolean    | not null, default: true                |
+| `add_as_friend_server_mmbrs`    |    boolean    | not null, default: true                |
+| `created_at`                    |    datetime   | not null                               |
+| `updated_at`                    |    datetime   | not null                               |
+
+### Extra Moldy Details
+
+- index on `entity_id, unique: true`
+
+### Notes
+
+When `safe_direct_messaging` is `NULL`, it indicates that direct [missives](#missives) from [comrades](#comrades) do not need to be scanned. When true, all [missives](#missives) are scanned, and when false, no scanning is performed.
