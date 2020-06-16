@@ -8,6 +8,8 @@
 - [dimensions](#dimensions)
 - [roles](#roles)
 - [dimension_entities](#dimension_entities)
+- [realms](#realms)
+- [clusters](#clusters)
 
 <a name="entities"/>
 
@@ -15,15 +17,15 @@
 
 Sometimes called "users" by the less enlightened.
 
-| **column name**   | **data type** | **details**               |
-|-------------------|:-------------:|---------------------------|
-| `id`              |    integer    | not null, primary key     |
-| `username`        |     string    | not null, indexed, unique |
-| `email`           |     string    | not null, indexed, unique |
-| `password_digest` |     string    | not null                  |
-| `session_token`   |     string    | not null, indexed, unique |
-| `created_at`      |    datetime   | not null                  |
-| `updated_at`      |    datetime   | not null                  |
+| **column name**   | **data type** | **details**                          |
+|-------------------|:-------------:|--------------------------------------|
+| `id`              |    integer    | not null, primary key                |
+| `username`        |     string    | not null, indexed, unique, limit: 32 |
+| `email`           |     string    | not null, indexed, unique            |
+| `password_digest` |     string    | not null                             |
+| `session_token`   |     string    | not null, indexed, unique            |
+| `created_at`      |    datetime   | not null                             |
+| `updated_at`      |    datetime   | not null                             |
 
 ### Extra Juicy Details
 
@@ -44,7 +46,7 @@ Also known as servers in circles that are less- _chaotic_.
 | **column name** | **data type** | **details**                    |
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
-| `name`          |     string    | not null                       |
+| `name`          |     string    | not null, limit: 128           |
 | `entity_id`     |    integer    | not null, indexed, foreign key |
 | `created_at`    |    datetime   | not null                       |
 | `updated_at`    |    datetime   | not null                       |
@@ -69,7 +71,7 @@ Think moderators vs simple users.
 | **column name**       | **data type** | **details**                    |
 |-----------------------|:-------------:|--------------------------------|
 | `id`                  |    integer    | not null, primary key          |
-| `name`                |     string    | not null                       |
+| `name`                |     string    | not null, limit: 128           |
 | `dimension_id`        |    integer    | not null, indexed, foreign key |
 | `administrator`       |    boolean    | not null, default: false       |
 | `manage_dimension`    |    boolean    | not null, default: false       |
@@ -120,6 +122,7 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 | `dimension_id`  |    integer    | not null, indexed, foreign key |
 | `entity_id`     |    integer    | not null, indexed, foreign key |
 | `role_id`       |     string    | not null, indexed, foreign key |
+| `nickname`      |     string    | not null, limit: 32            |
 | `created_at`    |    datetime   | not null                       |
 | `updated_at`    |    datetime   | not null                       |
 
@@ -131,3 +134,57 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 ### Notes
 
 [Roles](#roles) are defined during server set up and keep track of the [entity's](#entities) permissions/power within the [dimension](#dimensions).
+
+<a name="realms"/>
+
+## Realms
+
+We _could_ call them channels, but that's hardly in keeping with the theme here, now is it?
+
+| **column name** | **data type** | **details**                        |
+|-----------------|:-------------:|------------------------------------|
+| `id`            |    integer    | not null, primary key              |
+| `name`          |     string    | not null, limit: 128               |
+| `topic`         |      text     | not null, default: "", limit: 1024 |
+| `slowmode`      |    integer    | not null, default: 0               |
+| `nsfw`          |    boolean    | not null, default: false           |
+| `cluster_id`    |    integer    | not null, indexed, foreign key     |
+| `type`          |     string    | not null, default: "text"          |
+| `created_at`    |    datetime   | not null                           |
+| `updated_at`    |    datetime   | not null                           |
+
+### Extra Sneaky Details
+
+- index on `cluster_id`
+
+### Notes
+
+`slowmode` is an integer representing a cooldown time in milliseconds between messages (applies to "text" channels only).
+
+`type` distinguishes a channel between voice chat and text.
+
+Realms belong to [clusters](#clusters) which in turn belong to [dimensions](dimensions).
+
+<a name="clusters"/>
+
+## Clusters
+
+Groups of [realms](#realms) are called clusters. They are the chief way of keeping a [dimension](dimensions) organized.
+
+| **column name**   | **data type** | **details**                        |
+|-------------------|:-------------:|------------------------------------|
+| `id`              |    integer    | not null, primary key              |
+| `name`            |     string    | not null, limit: 128               |
+| `private`         |    boolean    | not null, default: false           |
+| `permitted_roles` |    integer    | not null, array: true, default: [] |
+| `dimension_id`    |    integer    | not null, indexed, foreign key     |
+| `created_at`      |    datetime   | not null                           |
+| `updated_at`      |    datetime   | not null                           |
+
+### Extra Tasty Details
+
+- index on `dimension_id`
+
+### Notes
+
+If a cluster is marked as `private`, all [realms](#realms) inside it will inherit the list of `permitted_roles` provided. If the cluster is not marked as `private`, `permitted_roles` is ignored.
