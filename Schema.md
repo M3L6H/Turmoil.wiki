@@ -39,10 +39,10 @@ Sometimes called "users" by the less enlightened.
 | `session_token`     |     string    | not null, indexed, unique            |
 | `status`            |     string    | not null                             |
 | `custom_status`     |     string    | limit: 128                           |
-| `joined_voice_id`   |    integer    | indexed, foreign key                 |
-| `joined_voice_type` |     string    |                                      |
-| `focused_text_id`   |    integer    | indexed, foreign key                 |
-| `focused_text_type` |     string    |                                      |
+| `voiceable_id`      |    integer    | indexed, foreign key                 |
+| `voiceable_type`    |     string    |                                      |
+| `textable_id`       |    integer    | indexed, foreign key                 |
+| `textable_type`     |     string    |                                      |
 | `created_at`        |    datetime   | not null                             |
 | `updated_at`        |    datetime   | not null                             |
 
@@ -53,8 +53,8 @@ Sometimes called "users" by the less enlightened.
 - index on `session_token, unique: true`
 - index on `joined_voice_id`
 - index on `focused_text_id`
-- foreign key `joined_voice_id` references a voice [realm](#realms) or a voice [conversation](#conversations)
-- foreign key `focused_text_id` references a text [realm](#realms) or a text [conversation](#conversations)
+- foreign key `voiceable_id` references a voice [realm](#realms) or a voice [conversation](#conversations)
+- foreign key `textable_id` references a text [realm](#realms) or a text [conversation](#conversations)
 
 ### Notes
 
