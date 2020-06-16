@@ -19,6 +19,8 @@
 - [app_settings](#app_settings)
 - [conversations](#conversations)
 - [entity_conversations](#entity_conversations)
+- [dimension_settings](#dimension_settings)
+- [realm_settings](#realm_settings)
 
 <a name="entities"/>
 
@@ -382,17 +384,17 @@ Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 
 I got nothing on this one chief.
 
-| **column name**                 | **data type** | **details**                            |
-|---------------------------------|:-------------:|----------------------------------------|
-| `id`                            |    integer    | not null, primary key                  |
-| `entity_id`                     |    integer    | not null, indexed, unique, foreign key |
-| `safe_direct_messaging`         |    boolean    |                                        |
-| `direct_msgs_from_server_mmbrs` |    boolean    | not null, default: true                |
-| `add_as_friend_everyone`        |    boolean    | not null, default: true                |
-| `add_as_friend_f_of_f`          |    boolean    | not null, default: true                |
-| `add_as_friend_server_mmbrs`    |    boolean    | not null, default: true                |
-| `created_at`                    |    datetime   | not null                               |
-| `updated_at`                    |    datetime   | not null                               |
+| **column name**                    | **data type** | **details**                            |
+|------------------------------------|:-------------:|----------------------------------------|
+| `id`                               |    integer    | not null, primary key                  |
+| `entity_id`                        |    integer    | not null, indexed, unique, foreign key |
+| `safe_direct_messaging`            |    boolean    |                                        |
+| `direct_msgs_from_dimension_mmbrs` |    boolean    | not null, default: true                |
+| `add_as_friend_everyone`           |    boolean    | not null, default: true                |
+| `add_as_friend_f_of_f`             |    boolean    | not null, default: true                |
+| `add_as_friend_server_mmbrs`       |    boolean    | not null, default: true                |
+| `created_at`                       |    datetime   | not null                               |
+| `updated_at`                       |    datetime   | not null                               |
 
 ### Extra Moldy Details
 
@@ -423,6 +425,7 @@ I'm getting tired... 😪
 | `video_settings`         |     string    | not null                               |
 | `no_mic_audio_warning`   |    boolean    | not null, default: true                |
 | `browser_notifications`  |    boolean    | not null, default: false               |
+| `hide_muted_realms`      |    boolean    | not null, default: false               |
 | `unread_badge`           |    boolean    | not null, default: true                |
 | `display_links`          |    boolean    | not null, default: true                |
 | `display_uploads`        |    boolean    | not null, default: true                |
@@ -465,7 +468,7 @@ Because even amidst chaos, people can be civilized.
 
 The conversations table works hand-in-hand with the [entity_conversations](#entity_conversations) table to create direct message relationships.
 
-<a name="entity_conversations/>
+<a name="entity_conversations"/>
 
 ## **`entity_conversations`**
 
@@ -488,3 +491,60 @@ Your classic join table between [entities](#entities) and their conversations [c
 ### Notes
 
 While everyone in a direct messages group has equal rights and privileges, for the sake of the database, the [entity](#entities) who initiated the [conversation](#conversations) will own it, and all other participants will be tracked through entity_conversations.
+
+<a name="dimension_settings"/>
+
+## **`dimension_settings`**
+
+Occasionally [dimensions](#dimensions) need tweaking for the individual [entity](#entities), what can I say?
+
+| **column name**                   | **data type** | **details**                    |
+|-----------------------------------|:-------------:|--------------------------------|
+| `id`                              |    integer    | not null, primary key          |
+| `entity_id`                       |    integer    | not null, indexed, foreign key |
+| `dimension_id`                    |    integer    | not null, indexed, foreign key |
+| `allow_msgs_from_dimension_mmbrs` |    boolean    | not null                       |
+| `hide_muted_realms`               |    boolean    | not null                       |
+| `created_at`                      |    datetime   | not null                       |
+| `updated_at`                      |    datetime   | not null                       |
+
+### Extra Racy Details
+
+- index on `entity_id`
+- index on `dimension_id`
+- foreign key `entity_id` references the [entity](#entities) this dimension_setting belongs to
+- foreign key `dimension_id` references the [dimension](#dimensions) this dimension_setting belongs to
+
+### Notes
+
+`allow_msgs_from_dimension_mmbrs` should have its default value taken from the corresponding [privacy_and_safety](#privacy_and_safeties) setting. 
+
+`hide_muted_realms` should have its default value taken from the corresponding [app_setting](#app_settings) setting.
+
+Technically this is a second join table between [dimensions](#dimensions) and [entities](#entities), but it makes sense to separate this from [dimension_entities](#dimension_entities), since they contain fundamentally different data.
+
+<a name="realm_settings"/>
+
+## **`realm_settings`**
+
+Mainly takes care of muting [realms](#realms). Potentially can be expanded for dealing with notifications from mentions if I ever implement those.
+
+| **column name** | **data type** | **details**                    |
+|-----------------|:-------------:|--------------------------------|
+| `id`            |    integer    | not null, primary key          |
+| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `realm_id`      |    integer    | not null, indexed, foreign key |
+| `muted`         |    integer    | not null, default: 0           |
+| `created_at`    |    datetime   | not null                       |
+| `updated_at`    |    datetime   | not null                       |
+
+### Extra Murky Details
+
+- index on `entity_id`
+- index on `realm_id`
+- foreign key `entity_id` references the [entity](#entities) this realm_setting belongs to
+- foreign key `realm_id` references the [realm](#realms) this realm_setting belongs to
+
+### Notes
+
+`muted` is an integer representing how long the [realm](#realms) should be muted for (in minutes). If it is set to -1, that indicates that the [realm](#realms) should be muted indefinitely.
