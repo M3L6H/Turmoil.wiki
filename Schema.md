@@ -10,6 +10,8 @@
 - [dimension_entities](#dimension_entities)
 - [realms](#realms)
 - [clusters](#clusters)
+- [text permissions](#text_permissions)
+- [voice permissions](#voice_permissions)
 
 <a name="entities"/>
 
@@ -137,7 +139,7 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 
 <a name="realms"/>
 
-## Realms
+## **`realms`**
 
 We _could_ call them channels, but that's hardly in keeping with the theme here, now is it?
 
@@ -147,13 +149,14 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 | `name`          |     string    | not null, limit: 128               |
 | `topic`         |      text     | not null, default: "", limit: 1024 |
 | `slowmode`      |    integer    | not null, default: 0               |
+| `entity_limit`  |    integer    | limit: 99                          |
 | `nsfw`          |    boolean    | not null, default: false           |
 | `cluster_id`    |    integer    | not null, indexed, foreign key     |
 | `type`          |     string    | not null, default: "text"          |
 | `created_at`    |    datetime   | not null                           |
 | `updated_at`    |    datetime   | not null                           |
 
-### Extra Sneaky Details
+### Extra Slippery Details
 
 - index on `cluster_id`
 
@@ -161,13 +164,15 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 
 `slowmode` is an integer representing a cooldown time in milliseconds between messages (applies to "text" channels only).
 
+`entity_limit` is an integer representing how many [entities](#entities) are allowed in the channel at once (applies to "voice" channels only). `NULL` implies no limit. **[Entities](#entities) with `move_members` permission ignore this limit and can move other users into the channel.**
+
 `type` distinguishes a channel between voice chat and text.
 
 Realms belong to [clusters](#clusters) which in turn belong to [dimensions](dimensions).
 
 <a name="clusters"/>
 
-## Clusters
+## **`clusters`**
 
 Groups of [realms](#realms) are called clusters. They are the chief way of keeping a [dimension](dimensions) organized.
 
@@ -188,3 +193,72 @@ Groups of [realms](#realms) are called clusters. They are the chief way of keepi
 ### Notes
 
 If a cluster is marked as `private`, all [realms](#realms) inside it will inherit the list of `permitted_roles` provided. If the cluster is not marked as `private`, `permitted_roles` is ignored.
+
+<a name="text_permissions"/>
+
+## **`text_permissions`**
+
+To control those insane [entities](#entities) in your individual [realms](#realms).
+
+| **column name**      | **data type** | **details**                    |
+|----------------------|:-------------:|--------------------------------|
+| `id`                 |    integer    | not null, primary key          |
+| `channel_id`         |    integer    | not null, indexed, foreign key |
+| `role_id`            |    integer    | indexed, foreign key           |
+| `entity_id`          |    integer    | indexed, foreign key           |
+| `create_invite`      |    boolean    |                                |
+| `manage_channel`     |    boolean    |                                |
+| `manage_permissions` |    boolean    |                                |
+| `read_messages`      |    boolean    |                                |
+| `send_messages`      |    boolean    |                                |
+| `manage_messages`    |    boolean    |                                |
+| `embed_links`        |    boolean    |                                |
+| `attach_files`       |    boolean    |                                |
+| `created_at`         |    datetime   | not null                       |
+| `updated_at`         |    datetime   | not null                       |
+
+### Extra Fishy Details
+
+- index on `[channel_id, role_id, entity_id], unique: true`
+
+<a name="text_permission_notes"/>
+
+### Notes
+
+One of `role_id` or `entity_id` should not be null. This describes whether these permissions are for all [entities](#entities) with a particular role or a particular [entity](#entities).
+
+We use PostgreSQL's notion of ternary logic to manage our permissions. When any of the fields are `NULL`, we default to the [dimension](#dimensions)'s permissions.
+
+<a name="voice_permissions"/>
+
+## **`voice_permissions`**
+
+Because _completely_ free speech is overrated...
+
+| **column name**      | **data type** | **details**                    |
+|----------------------|:-------------:|--------------------------------|
+| `id`                 |    integer    | not null, primary key          |
+| `channel_id`         |    integer    | not null, indexed, foreign key |
+| `role_id`            |    integer    | indexed, foreign key           |
+| `entity_id`          |    integer    | indexed, foreign key           |
+| `create_invite`      |    boolean    |                                |
+| `manage_channel`     |    boolean    |                                |
+| `manage_permissions` |    boolean    |                                |
+| `view_channel`       |    boolean    |                                |
+| `connect`            |    boolean    |                                |
+| `speak`              |    boolean    |                                |
+| `video`              |    boolean    |                                |
+| `mute_members`       |    boolean    |                                |
+| `deafen_members`     |    boolean    |                                |
+| `move_members`       |    boolean    |                                |
+| `priority_speaker`   |    boolean    |                                |
+| `created_at`         |    datetime   | not null                       |
+| `updated_at`         |    datetime   | not null                       |
+
+### Extra Sleazy Details
+
+- index on `[channel_id, role_id, entity_id], unique: true`
+
+### Notes
+
+See [the notes on text_permissions](#text_permission_notes).
