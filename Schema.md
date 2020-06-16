@@ -13,6 +13,7 @@
 - [text permissions](#text_permissions)
 - [voice permissions](#voice_permissions)
 - [missives](#missives)
+- [summonses](#summonses)
 
 <a name="entities"/>
 
@@ -124,8 +125,9 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 | `id`            |    integer    | not null, primary key          |
 | `dimension_id`  |    integer    | not null, indexed, foreign key |
 | `entity_id`     |    integer    | not null, indexed, foreign key |
-| `role_id`       |     string    | not null, indexed, foreign key |
+| `role_id`       |     string    | indexed, foreign key           |
 | `nickname`      |     string    | not null, limit: 32            |
+| `temporary`     |    boolean    | not null, default: false       |
 | `created_at`    |    datetime   | not null                       |
 | `updated_at`    |    datetime   | not null                       |
 
@@ -137,6 +139,8 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 ### Notes
 
 [Roles](#roles) are defined during server set up and keep track of the [entity's](#entities) permissions/power within the [dimension](#dimensions).
+
+If a dimension_entity is `temporary`, the [entity](#entities) is kicked when they disconnect (unless a role is assigned to them).
 
 <a name="realms"/>
 
@@ -266,7 +270,7 @@ See [the notes on text_permissions](#text_permission_notes).
 
 <a name="missives"/>
 
-## Missives
+## **`missives`**
 
 Also known as messages for those not _in the know_.
 
@@ -288,3 +292,39 @@ Also known as messages for those not _in the know_.
 ### Notes
 
 `messageable_id` and `messageable_type` are used for polymorphic associations. This is because missives can be sent either in text [realms](#realms) or directly between [entities](#entities).
+
+<a name="summonses"/>
+
+## [**`summonses`**](https://www.merriam-webster.com/dictionary/summons)
+
+In a less forceful world, people might call this an invite.
+
+| **column name** | **data type** | **details**                    |
+|-----------------|:-------------:|--------------------------------|
+| `id`            |    integer    | not null, primary key          |
+| `dimension_id`  |    integer    | not null, indexed, foreign key |
+| `expire_after`  |     bigint    | default: 86400                 |
+| `max_uses`      |    integer    |                                |
+| `url`           |     string    | not null, indexed, unique      |
+| `temporary`     |    boolean    | not null, default: false       |
+| `created_at`    |    datetime   | not null                       |
+| `updated_at`    |    datetime   | not null                       |
+
+### Extra Feisty Details
+
+- index on `dimension_id`
+- index on `url, unique: true`
+
+### Notes
+
+While it is possible to have the summons url simply be the "show" action of the summonses controller, this is undesirable for several reasons. 
+
+1. It is possible for users to randomly stumble on summonses they might not have been meant to see just by trying random numbers in their browser
+2. It exposes more of the inner workings of the app to users than may be desirable
+3. ~~It's not how our unnamed older cousin does it~~
+
+A `temporary` summons will create temporary members which are automatically kicked when they disconnect unless a role has been assigned.
+
+The default value of `expire_after` is one day in minutes. When null, it indicates that the summons does not expire until manually deleted.
+
+When `max_uses` is null, it indicates that the summons can be used many times without limitation.
