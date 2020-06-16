@@ -55,9 +55,9 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name** | **validations**                          |
-|-----------------|------------------------------------------|
-| `name`          | presence: true, length: { maximum: 128 } |
+| **column name** | **validations**                                                             |
+|-----------------|-----------------------------------------------------------------------------|
+| `name`          | presence: true, length: { maximum: 128 }, does not include restricted chars |
 
 ### Associations
 
@@ -79,32 +79,32 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name**       | **validations**                          |
-|-----------------------|------------------------------------------|
-| `name`                | presence: true, length: { maximum: 128 } |
-| `administrator`       | presence: true                           |
-| `manage_dimension`    | presence: true                           |
-| `manage_roles`        | presence: true                           |
-| `manage_realms`       | presence: true                           |
-| `kick_members`        | presence: true                           |
-| `ban_members`         | presence: true                           |
-| `create_invite`       | presence: true                           |
-| `change_nickname`     | presence: true                           |
-| `manage_nickname`     | presence: true                           |
-| `read_see_text_voice` | presence: true                           |
-| `send_messages`       | presence: true                           |
-| `manage_messages`     | presence: true                           |
-| `embed_links`         | presence: true                           |
-| `attach_files`        | presence: true                           |
-| `all_mentions`        | presence: true                           |
-| `voice_connect`       | presence: true                           |
-| `speak`               | presence: true                           |
-| `mute_members`        | presence: true                           |
-| `deafen_members`      | presence: true                           |
-| `move_members`        | presence: true                           |
-| `move_members`        | presence: true                           |
-| `priority_speaker`    | presence: true                           |
-| `can_be_deleted`      | presence: true                           |
+| **column name**       | **validations**                                                             |
+|-----------------------|-----------------------------------------------------------------------------|
+| `name`                | presence: true, length: { maximum: 128 }, does not include restricted chars |
+| `administrator`       | presence: true                                                              |
+| `manage_dimension`    | presence: true                                                              |
+| `manage_roles`        | presence: true                                                              |
+| `manage_realms`       | presence: true                                                              |
+| `kick_members`        | presence: true                                                              |
+| `ban_members`         | presence: true                                                              |
+| `create_invite`       | presence: true                                                              |
+| `change_nickname`     | presence: true                                                              |
+| `manage_nickname`     | presence: true                                                              |
+| `read_see_text_voice` | presence: true                                                              |
+| `send_messages`       | presence: true                                                              |
+| `manage_messages`     | presence: true                                                              |
+| `embed_links`         | presence: true                                                              |
+| `attach_files`        | presence: true                                                              |
+| `all_mentions`        | presence: true                                                              |
+| `voice_connect`       | presence: true                                                              |
+| `speak`               | presence: true                                                              |
+| `mute_members`        | presence: true                                                              |
+| `deafen_members`      | presence: true                                                              |
+| `move_members`        | presence: true                                                              |
+| `move_members`        | presence: true                                                              |
+| `priority_speaker`    | presence: true                                                              |
+| `can_be_deleted`      | presence: true                                                              |
 
 ### Associations
 
@@ -121,11 +121,11 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name** | **validations**                       |
-|-----------------|---------------------------------------|
-| `nickname`      | presence: true, length: { in: 5..32 } |
-| `temporary`     | presence: true                        |
-| `banned`        | presence: true                        |
+| **column name** | **validations**                                                          |
+|-----------------|--------------------------------------------------------------------------|
+| `nickname`      | presence: true, length: { in: 5..32 }, does not include restricted chars |
+| `temporary`     | presence: true                                                           |
+| `banned`        | presence: true                                                           |
 
 ### Associations
 
