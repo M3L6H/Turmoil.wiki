@@ -20,6 +20,7 @@
 - [conversations](#conversations)
 - [entity_conversations](#entity_conversations)
 - [dimension_settings](#dimension_settings)
+- [dimension_entity_settings](#dimension_entity_settings)
 - [realm_settings](#realm_settings)
 - [reactions](#reactions)
 
@@ -140,6 +141,7 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 | `role_id`       |     string    | indexed, foreign key           |
 | `nickname`      |     string    | not null, limit: 32            |
 | `temporary`     |    boolean    | not null, default: false       |
+| `banned`        |    boolean    | not null, default: false       |
 | `created_at`    |    datetime   | not null                       |
 | `updated_at`    |    datetime   | not null                       |
 
@@ -497,6 +499,37 @@ While everyone in a direct messages group has equal rights and privileges, for t
 <a name="dimension_settings"/>
 
 ## **`dimension_settings`**
+
+General settings for the aspiring dimension.
+
+| **column name**            | **data type** | **details**                            |
+|----------------------------|:-------------:|----------------------------------------|
+| `id`                       |    integer    | not null, primary key                  |
+| `dimension_id`             |    integer    | not null, indexed, unique, foreign key |
+| `afk_realm_id`             |    integer    | indexed, unique, foreign key           |
+| `afk_timeout`              |    integer    | not null, default: 5                   |
+| `system_missives_realm_id` |    integer    | not null, indexed, unique, foreign key |
+| `random_missive_on_join`   |    boolean    | not null, default: true                |
+| `notify_only_mentions`     |    boolean    | not null, default: false               |
+| `created_at`               |    datetime   | not null                               |
+| `updated_at`               |    datetime   | not null                               |
+
+### Extra Wily Details
+
+- index on `dimension_id, unique: true`
+- index on `afk_realm_id, unique: true`
+- index on `system_missives_realm_id, unique: true`
+- foreign key `dimension_id` references the [dimension](#dimensions) this dimension_setting belongs to
+- foreign key `afk_realm_id` references the [realm](#realms) afk users in voice channels should be booted to
+- foreign key `system_missives_realm_id` references the [realm](#realms) that system [missives](#missives) should be sent to
+
+### Notes
+
+Notify only mentions when set to true will only notify users of mentions (useful for public channels which can get very hectic).
+
+<a name="dimension_entity_settings"/>
+
+## **`dimension_entity_settings`**
 
 Occasionally [dimensions](#dimensions) need tweaking for the individual [entity](#entities), what can I say?
 
