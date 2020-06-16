@@ -8,6 +8,7 @@ It's my rails models. What else did you expect?
 - [Dimension](#dimension)
 - [Role](#role)
 - [DimensionEntity](#dimension_entity)
+- [Realm](#realm)
 
 <a name="entity"/>
 
@@ -17,14 +18,14 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name**   | **validations**                                                                            |
-|-------------------|--------------------------------------------------------------------------------------------|
-| `username`        | presence: true, uniqueness: true, length: { in: 5..32 }, does not include restricted chars |
-| `email`           | presence: true, uniqueness: true, is valid email                                           |
-| `password_digest` | presence: true                                                                             |
-| `session_token`   | presence: true, uniqueness: true                                                           |
-| `status`          | presence: true, inclusion: { in: %w(online idle do_not_disturb invisible) }                |
-| `custom_status`   | length: { maximum: 128 }, does not include restricted chars                                |
+| **column name**   | **validations**                                                                                  |
+|-------------------|--------------------------------------------------------------------------------------------------|
+| `username`        | presence: `true`, uniqueness: `true`, length: `{ in: 5..32 }`, does not include restricted chars |
+| `email`           | presence: `true`, uniqueness: `true`, is valid email                                             |
+| `password_digest` | presence: `true`                                                                                 |
+| `session_token`   | presence: `true`, uniqueness: `true`                                                             |
+| `status`          | presence: `true`, inclusion: `{ in: %w(online idle do_not_disturb invisible) }`                  |
+| `custom_status`   | length: `{ maximum: 128 }`, does not include restricted chars                                    |
 
 ### Associations
 
@@ -55,9 +56,9 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name** | **validations**                                                             |
-|-----------------|-----------------------------------------------------------------------------|
-| `name`          | presence: true, length: { maximum: 128 }, does not include restricted chars |
+| **column name** | **validations**                                                                 |
+|-----------------|---------------------------------------------------------------------------------|
+| `name`          | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars |
 
 ### Associations
 
@@ -79,32 +80,32 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name**       | **validations**                                                             |
-|-----------------------|-----------------------------------------------------------------------------|
-| `name`                | presence: true, length: { maximum: 128 }, does not include restricted chars |
-| `administrator`       | presence: true                                                              |
-| `manage_dimension`    | presence: true                                                              |
-| `manage_roles`        | presence: true                                                              |
-| `manage_realms`       | presence: true                                                              |
-| `kick_members`        | presence: true                                                              |
-| `ban_members`         | presence: true                                                              |
-| `create_invite`       | presence: true                                                              |
-| `change_nickname`     | presence: true                                                              |
-| `manage_nickname`     | presence: true                                                              |
-| `read_see_text_voice` | presence: true                                                              |
-| `send_messages`       | presence: true                                                              |
-| `manage_messages`     | presence: true                                                              |
-| `embed_links`         | presence: true                                                              |
-| `attach_files`        | presence: true                                                              |
-| `all_mentions`        | presence: true                                                              |
-| `voice_connect`       | presence: true                                                              |
-| `speak`               | presence: true                                                              |
-| `mute_members`        | presence: true                                                              |
-| `deafen_members`      | presence: true                                                              |
-| `move_members`        | presence: true                                                              |
-| `move_members`        | presence: true                                                              |
-| `priority_speaker`    | presence: true                                                              |
-| `can_be_deleted`      | presence: true                                                              |
+| **column name**       | **validations**                                                                 |
+|-----------------------|---------------------------------------------------------------------------------|
+| `name`                | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars |
+| `administrator`       | presence: `true`                                                                |
+| `manage_dimension`    | presence: `true`                                                                |
+| `manage_roles`        | presence: `true`                                                                |
+| `manage_realms`       | presence: `true`                                                                |
+| `kick_members`        | presence: `true`                                                                |
+| `ban_members`         | presence: `true`                                                                |
+| `create_invite`       | presence: `true`                                                                |
+| `change_nickname`     | presence: `true`                                                                |
+| `manage_nickname`     | presence: `true`                                                                |
+| `read_see_text_voice` | presence: `true`                                                                |
+| `send_messages`       | presence: `true`                                                                |
+| `manage_messages`     | presence: `true`                                                                |
+| `embed_links`         | presence: `true`                                                                |
+| `attach_files`        | presence: `true`                                                                |
+| `all_mentions`        | presence: `true`                                                                |
+| `voice_connect`       | presence: `true`                                                                |
+| `speak`               | presence: `true`                                                                |
+| `mute_members`        | presence: `true`                                                                |
+| `deafen_members`      | presence: `true`                                                                |
+| `move_members`        | presence: `true`                                                                |
+| `move_members`        | presence: `true`                                                                |
+| `priority_speaker`    | presence: `true`                                                                |
+| `can_be_deleted`      | presence: `true`                                                                |
 
 ### Associations
 
@@ -121,11 +122,11 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name** | **validations**                                                          |
-|-----------------|--------------------------------------------------------------------------|
-| `nickname`      | presence: true, length: { in: 5..32 }, does not include restricted chars |
-| `temporary`     | presence: true                                                           |
-| `banned`        | presence: true                                                           |
+| **column name** | **validations**                                                              |
+|-----------------|------------------------------------------------------------------------------|
+| `nickname`      | presence: `true`, length: `{ in: 5..32 }`, does not include restricted chars |
+| `temporary`     | presence: `true`                                                             |
+| `banned`        | presence: `true`                                                             |
 
 ### Associations
 
@@ -134,3 +135,27 @@ It's my rails models. What else did you expect?
 | `belongs_to`         | dimension            | dimension_id    | Dimension      |                |
 | `belongs_to`         | entity               | entity_id       | Entity         |                |
 | `belongs_to`         | role                 | role_id         | Role           | optional: true |
+
+## **`Realm`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realms)
+
+### Validations
+
+| **column name** | **validations**                                                                                     |
+|-----------------|-----------------------------------------------------------------------------------------------------|
+| `name`          | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars                     |
+| `topic`         | presence: `true`, length: `{ maximum: 1024 }`                                                       |
+| `slowmode`      | presence: `true`                                                                                    |
+| `entity_limit`  | numericality: `{ allow_nil: true, less_than: 100, greater_than: 0, only_integer: true }` |
+| `nsfw`          | presence: `true`                                                                                    |
+| `type`          | presence: `true`, inclusion: `{ in: %w(text voice) }`                                               |
+
+### Associations
+
+| **association type** | **association name**  | **foreign key** | **class name**     | **options**         |
+|----------------------|-----------------------|-----------------|--------------------|---------------------|
+| `belongs_to`         | cluster               | cluster_id      | Cluster            |                     |
+| `has_many`           | text_permissions      | realm_id        | TextPermission     | dependent: :destroy |
+| `has_many`           | voice_permissions     | realm_id        | VoicePermission    | dependent: :destroy |
+| `has_many`           | realm_entity_settings | realm_id        | RealmEntitySetting | dependent: :destroy |
