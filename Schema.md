@@ -16,6 +16,7 @@
 - [summonses](#summonses)
 - [comrades](#comrades)
 - [privacy_and_safeties](#privacy_and_safeties)
+- [app_settings](#app_settings)
 
 <a name="entities"/>
 
@@ -383,3 +384,42 @@ I got nothing on this one chief.
 ### Notes
 
 When `safe_direct_messaging` is `NULL`, it indicates that direct [missives](#missives) from [comrades](#comrades) do not need to be scanned. When true, all [missives](#missives) are scanned, and when false, no scanning is performed.
+
+<a name="app_settings"/>
+
+## **`app_settings`**
+
+I'm getting tired... 😪
+
+| **column name**          | **data type** | **details**                            |
+|--------------------------|:-------------:|----------------------------------------|
+| `id`                     |    integer    | not null, primary key                  |
+| `entity_id`              |    integer    | not null, indexed, unique, foreign key |
+| `voice_input_device`     |     string    | not null, default: "default"           |
+| `voice_output_device`    |     string    | not null, default: "default"           |
+| `input_volume`           |     float     | not null, default: 1.0                 |
+| `output_volume`          |     float     | not null, default: 1.0                 |
+| `push_to_talk`           |    boolean    | not null, default: true                |
+| `auto_input_sensitivity` |    boolean    | not null, default: true                |
+| `input_sensitivity`      |     float     | not null                               |
+| `video_settings`         |     string    | not null                               |
+| `no_mic_audio_warning`   |    boolean    | not null, default: true                |
+| `browser_notifications`  |    boolean    | not null, default: false               |
+| `unread_badge`           |    boolean    | not null, default: true                |
+| `display_links`          |    boolean    | not null, default: true                |
+| `display_uploads`        |    boolean    | not null, default: true                |
+| `autoplay_gifs`          |    boolean    | not null, default: true                |
+| `website_preview`        |    boolean    | not null, default: true                |
+| `auto_convert_emojis`    |    boolean    | not null, default: true                |
+| `show_spoiler_content`   |     string    | not null, default: "on_click"          |
+| `theme`                  |     string    | not null, default: "dark"              |
+| `created_at`             |    datetime   | not null                               |
+| `updated_at`             |    datetime   | not null                               |
+
+### Extra Crunchy Details
+
+- index on `entity_id, unique: true`
+
+### Notes
+
+A ton of customization here. Most of these will not come into play until their corresponding features are implemented in the app.
