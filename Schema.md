@@ -93,6 +93,8 @@ Also known as servers in circles that are less- _chaotic_.
 
 ## **`roles`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#role)
+
 It's what it says on the tin. [Entities](#entities) have functions in [dimensions](#dimensions). They get assigned roles to make sure they stay in their place.
 
 Think moderators vs simple users.
@@ -139,7 +141,7 @@ A whole lot of configuration in here. **Most of it won't have any bearing until 
 
 **IMPORTANT**: `can_be_deleted` references a role's ability to be deleted. All dimensions must have at least one role. This role is created automatically when the dimension is created with the default permissions. This role will have `can_be_deleted` set to false.
 
-If a user does not have permissions for `all_mentions`, they will not be allowed to send missives that contain @everyone, or @here mentions.
+If a user does not have permissions for `all_mentions`, they will not be allowed to send [missives](#missives) that contain @everyone, or @here mentions.
 
 <a name="dimension_entities"/>
 
