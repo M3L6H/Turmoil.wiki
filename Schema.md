@@ -147,6 +147,8 @@ If a user does not have permissions for `all_mentions`, they will not be allowed
 
 ## **`dimension_entities`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity)
+
 [Dimensional](#dimensions) fabric that anchors [entities](#entities) in place and shows them their place in the world.
 
 Translation for peons \*eye roll\*: a joins table between users, servers, and [roles](#roles).
