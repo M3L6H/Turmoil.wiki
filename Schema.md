@@ -2,7 +2,9 @@
 
 Really just an edgy postgres database schema.
 
-## **`users`**
+## **`entities`**
+
+Sometimes called "users" by the less enlightened.
 
 | **column name**   | **data type** | **details**               |
 |-------------------|:-------------:|---------------------------|
@@ -39,7 +41,7 @@ Also known as servers in circles that are less- _chaotic_.
 ### Extra Saucy Details
 
 - index on `user_id`
-- foreign key `user_id` references the creator/owner of the dimension
+- foreign key `user_id` references the **ruler** (creator/owner) of the dimension
 
 ### Notes
 
