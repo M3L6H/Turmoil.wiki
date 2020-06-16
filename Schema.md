@@ -21,6 +21,7 @@
 - [entity_conversations](#entity_conversations)
 - [dimension_settings](#dimension_settings)
 - [realm_settings](#realm_settings)
+- [reactions](#reactions)
 
 <a name="entities"/>
 
@@ -301,6 +302,7 @@ Also known as messages for those not _in the know_.
 | `messageable_id`   |    integer    | not null, indexed, foreign key |
 | `messageable_type` |     string    | not null                       |
 | `body`             |      text     | not null                       |
+| `pinned`           |    boolean    | not null, default: false       |
 | `created_at`       |    datetime   | not null                       |
 | `updated_at`       |    datetime   | not null                       |
 
@@ -510,8 +512,7 @@ Occasionally [dimensions](#dimensions) need tweaking for the individual [entity]
 
 ### Extra Racy Details
 
-- index on `entity_id`
-- index on `dimension_id`
+- index on `[entity_id, dimension_id], unique: true`
 - foreign key `entity_id` references the [entity](#entities) this dimension_setting belongs to
 - foreign key `dimension_id` references the [dimension](#dimensions) this dimension_setting belongs to
 
@@ -540,11 +541,35 @@ Mainly takes care of muting [realms](#realms). Potentially can be expanded for d
 
 ### Extra Murky Details
 
-- index on `entity_id`
-- index on `realm_id`
+- index on `[entity_id, realm_id], unique: true`
 - foreign key `entity_id` references the [entity](#entities) this realm_setting belongs to
 - foreign key `realm_id` references the [realm](#realms) this realm_setting belongs to
 
 ### Notes
 
 `muted` is an integer representing how long the [realm](#realms) should be muted for (in minutes). If it is set to -1, that indicates that the [realm](#realms) should be muted indefinitely.
+
+<a name="reactions"/>
+
+## **`reactions`**
+
+Reactions are responses to [missives](#missives) by [entities](#entities) too lazy to type.
+
+| **column name** | **data type** | **details**                    |
+|-----------------|:-------------:|--------------------------------|
+| `id`            |    integer    | not null, primary key          |
+| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `missive_id`    |    integer    | not null, indexed, foreign key |
+| `content`       |     string    | not null                       |
+| `created_at`    |    datetime   | not null                       |
+| `updated_at`    |    datetime   | not null                       |
+
+### Extra Wobbly Details
+
+- index on `[entity_id, missive_id], unique: true`
+- foreign key `entity_id` references the [entity](#entities) that created this reaction
+- foreign key `missive_id` references the [missive](#missives) that was reacted to
+
+### Notes
+
+Currently `content` is a string. This is supposed to represent the emoji that was used to react to the [missive](#missives).
