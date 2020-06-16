@@ -22,4 +22,25 @@ Really just an edgy postgres database schema.
 
 ### Notes
 
-Users will also have a profile picture.
+[`ActiveStorage`]: Users will also have a profile picture.
+
+## **`dimensions`**
+
+Also known as servers in circles that are less- _chaotic_.
+
+| **column name** | **data type** | **details**                    |
+|-----------------|:-------------:|--------------------------------|
+| `id`            |    integer    | not null, primary key          |
+| `name`          |     string    | not null                       |
+| `user_id`       |    integer    | not null, indexed, foreign key |
+| `created_at`    |    datetime   | not null                       |
+| `updated_at`    |    datetime   | not null                       |
+
+### Extra Saucy Details
+
+- index on `user_id`
+- foreign key `user_id` references the creator/owner of the dimension
+
+### Notes
+
+[`ActiveStorage`]: Servers will have a server icon.
