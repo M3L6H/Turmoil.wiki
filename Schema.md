@@ -14,6 +14,7 @@
 - [voice permissions](#voice_permissions)
 - [missives](#missives)
 - [summonses](#summonses)
+- (comrades)[#comrades]
 
 <a name="entities"/>
 
@@ -28,6 +29,7 @@ Sometimes called "users" by the less enlightened.
 | `email`           |     string    | not null, indexed, unique            |
 | `password_digest` |     string    | not null                             |
 | `session_token`   |     string    | not null, indexed, unique            |
+| `status`          |     string    | not null                             |
 | `created_at`      |    datetime   | not null                             |
 | `updated_at`      |    datetime   | not null                             |
 
@@ -39,7 +41,9 @@ Sometimes called "users" by the less enlightened.
 
 ### Notes
 
-[`ActiveStorage`]: Users will also have a profile picture.
+[`ActiveStorage`]: Entities will also have a profile picture.
+
+Status describes an entity's online status.
 
 <a name="dimensions"/>
 
@@ -328,3 +332,27 @@ A `temporary` summons will create temporary members which are automatically kick
 The default value of `expire_after` is one day in minutes. When null, it indicates that the summons does not expire until manually deleted.
 
 When `max_uses` is null, it indicates that the summons can be used many times without limitation.
+
+<a name="comrades"/>
+
+## **`comrades`**
+
+Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
+
+| **column name** | **data type** | **details**                    |
+|-----------------|:-------------:|--------------------------------|
+| `id`            |    integer    | not null, primary key          |
+| `comrade_id`    |    integer    | not null, indexed, foreign key |
+| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `blocked`       |    boolean    | not null, default: false       |
+| `pending`       |    boolean    | not null, default: true        |
+| `created_at`    |    datetime   | not null                       |
+| `updated_at`    |    datetime   | not null                       |
+
+### Extra Zany Details
+
+- index on `[comrade_id, entity_id], unique: true`
+
+### Notes
+
+`comrade_id` represents the [entity](#entities) that `entity_id` is comrades with. Since comrades is clearly a two-way relationship, this means there will be "duplicated data" in the sense that we will have two entries in the comrades table for every relationship. However, because our comrades table keeps track of more than just relationship status (namely `blocked` and `pending`) which are one-way relationships, this ends up not being so redundant after all.
