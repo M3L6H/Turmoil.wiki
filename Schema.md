@@ -12,6 +12,7 @@
 - [clusters](#clusters)
 - [text permissions](#text_permissions)
 - [voice permissions](#voice_permissions)
+- [missives](#missives)
 
 <a name="entities"/>
 
@@ -262,3 +263,28 @@ Because _completely_ free speech is overrated...
 ### Notes
 
 See [the notes on text_permissions](#text_permission_notes).
+
+<a name="missives"/>
+
+## Missives
+
+Also known as messages for those not _in the know_.
+
+| **column name**    | **data type** | **details**                    |
+|--------------------|:-------------:|--------------------------------|
+| `id`               |    integer    | not null, primary key          |
+| `entity_id`        |    integer    | not null, indexed, foreign key |
+| `messageable_id`   |    integer    | not null, indexed, foreign key |
+| `messageable_type` |     string    | not null                       |
+| `body`             |      text     | not null                       |
+| `created_at`       |    datetime   | not null                       |
+| `updated_at`       |    datetime   | not null                       |
+
+### Extra Wonky Details
+
+- index on `entity_id`
+- index on `messageable_id`
+
+### Notes
+
+`messageable_id` and `messageable_type` are used for polymorphic associations. This is because missives can be sent either in text [realms](#realms) or directly between [entities](#entities).
