@@ -21,7 +21,7 @@
 - [entity_conversations](#entity_conversations)
 - [dimension_settings](#dimension_settings)
 - [dimension_entity_settings](#dimension_entity_settings)
-- [realm_settings](#realm_settings)
+- [realm_entity_settings](#realm_entity_settings)
 - [reactions](#reactions)
 
 <a name="entities"/>
@@ -573,9 +573,9 @@ Occasionally [dimensions](#dimensions) need tweaking for the individual [entity]
 
 Technically this is a second join table between [dimensions](#dimensions) and [entities](#entities), but it makes sense to separate this from [dimension_entities](#dimension_entities), since they contain fundamentally different data.
 
-<a name="realm_settings"/>
+<a name="realm_entity_settings"/>
 
-## **`realm_settings`**
+## **`realm_entity_settings`**
 
 Mainly takes care of muting [realms](#realms). Potentially can be expanded for dealing with notifications from mentions if I ever implement those.
 
