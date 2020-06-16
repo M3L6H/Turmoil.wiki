@@ -68,6 +68,8 @@ Status describes an entity's online status.
 
 ## **`dimensions`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension)
+
 Also known as servers in circles that are less- _chaotic_.
 
 | **column name** | **data type** | **details**                    |
