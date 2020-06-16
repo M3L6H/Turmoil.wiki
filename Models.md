@@ -7,6 +7,7 @@ It's my rails models. What else did you expect?
 - [Entity](#entity)
 - [Dimension](#dimension)
 - [Role](#role)
+- [DimensionEntity](#dimension_entity)
 
 <a name="entity"/>
 
@@ -111,3 +112,25 @@ It's my rails models. What else did you expect?
 |----------------------|----------------------|-----------------|-----------------|-------------------------------------|
 | `belongs_to`         | dimension            | dimension_id    | Dimension       |                                     |
 | `has_many`           | dimension_entities   | role_id         | DimensionEntity | dependent: :restrict_with_exception |
+
+<a name="dimension_entity"/>
+
+## **`DimensionEntity`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entities)
+
+### Validations
+
+| **column name** | **validations**                       |
+|-----------------|---------------------------------------|
+| `nickname`      | presence: true, length: { in: 5..32 } |
+| `temporary`     | presence: true                        |
+| `banned`        | presence: true                        |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name** | **options**    |
+|----------------------|----------------------|-----------------|----------------|----------------|
+| `belongs_to`         | dimension            | dimension_id    | Dimension      |                |
+| `belongs_to`         | entity               | entity_id       | Entity         |                |
+| `belongs_to`         | role                 | role_id         | Role           | optional: true |
