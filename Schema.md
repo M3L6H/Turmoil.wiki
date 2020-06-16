@@ -17,6 +17,8 @@
 - [comrades](#comrades)
 - [privacy_and_safeties](#privacy_and_safeties)
 - [app_settings](#app_settings)
+- [conversations](#conversations)
+- [entity_conversations](#entity_conversations)
 
 <a name="entities"/>
 
@@ -111,6 +113,7 @@ Think moderators vs simple users.
 ### Extra Spicy Details
 
 - index on `dimension_id`
+- foreign key `dimension_id` references the [dimension](#dimensions) of the role
 
 ### Notes
 
@@ -141,6 +144,9 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 
 - index on `[entity_id, dimension_id], unique: true`
 - index on `role_id`
+- foreign key `dimension_id` references the [dimension](#dimensions) of the dimension_entity
+- foreign key `entity_id` references the [entity](#entities) of the dimension_entity
+- foreign key `role_id` references the [role](#roles) of the dimension_entity
 
 ### Notes
 
@@ -170,6 +176,7 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 ### Extra Slippery Details
 
 - index on `cluster_id`
+- foreign key `cluster_id` references the [cluster](#clusters) the `realm` belongs to
 
 ### Notes
 
@@ -200,6 +207,7 @@ Groups of [realms](#realms) are called clusters. They are the chief way of keepi
 ### Extra Tasty Details
 
 - index on `dimension_id`
+- foreign key `dimension_id` references the [dimension](#dimensions) the cluster belongs to
 
 ### Notes
 
@@ -214,9 +222,9 @@ To control those insane [entities](#entities) in your individual [realms](#realm
 | **column name**      | **data type** | **details**                    |
 |----------------------|:-------------:|--------------------------------|
 | `id`                 |    integer    | not null, primary key          |
-| `channel_id`         |    integer    | not null, indexed, foreign key |
-| `role_id`            |    integer    | indexed, foreign key           |
-| `entity_id`          |    integer    | indexed, foreign key           |
+| `realm_id`           |    integer    | not null, indexed, foreign key |
+| `permissible_id`     |    integer    | not null, indexed, foreign key |
+| `permissible_type`   |     string    | not null, indexed              |
 | `create_invite`      |    boolean    |                                |
 | `manage_channel`     |    boolean    |                                |
 | `manage_permissions` |    boolean    |                                |
@@ -230,13 +238,15 @@ To control those insane [entities](#entities) in your individual [realms](#realm
 
 ### Extra Fishy Details
 
-- index on `[channel_id, role_id, entity_id], unique: true`
+- index on `[realm_id, role_id, entity_id], unique: true`
+- foreign key `realm_id` references the [realm](#realms) the text_permission belongs to
+- foreign key `permissible_id` references the permissible model ([role](#roles), [entity](#entities)) the text_permission belongs to
 
 <a name="text_permission_notes"/>
 
 ### Notes
 
-One of `role_id` or `entity_id` should not be null. This describes whether these permissions are for all [entities](#entities) with a particular role or a particular [entity](#entities).
+`permissible_id` and `permissible_type` describe whether these permissions are for all [entities](#entities) with a particular [role](#roles) or a particular [entity](#entities).
 
 We use PostgreSQL's notion of ternary logic to manage our permissions. When any of the fields are `NULL`, we default to the [dimension](#dimensions)'s permissions.
 
@@ -249,9 +259,9 @@ Because _completely_ free speech is overrated...
 | **column name**      | **data type** | **details**                    |
 |----------------------|:-------------:|--------------------------------|
 | `id`                 |    integer    | not null, primary key          |
-| `channel_id`         |    integer    | not null, indexed, foreign key |
-| `role_id`            |    integer    | indexed, foreign key           |
-| `entity_id`          |    integer    | indexed, foreign key           |
+| `realm_id`           |    integer    | not null, indexed, foreign key |
+| `permissible_id`     |    integer    | not null, indexed, foreign key |
+| `permissible_type`   |     string    | not null, indexed              |
 | `create_invite`      |    boolean    |                                |
 | `manage_channel`     |    boolean    |                                |
 | `manage_permissions` |    boolean    |                                |
@@ -268,7 +278,9 @@ Because _completely_ free speech is overrated...
 
 ### Extra Sleazy Details
 
-- index on `[channel_id, role_id, entity_id], unique: true`
+- index on `[realm_id, role_id, entity_id], unique: true`
+- foreign key `realm_id` references the [realm](#realms) the voice_permission belongs to
+- foreign key `permissible_id` references the permissible model ([role](#roles), [entity](#entities)) the voice_permission belongs to
 
 ### Notes
 
@@ -294,10 +306,12 @@ Also known as messages for those not _in the know_.
 
 - index on `entity_id`
 - index on `messageable_id`
+- foreign key `entity_id` references the [entity](#entities) who authored the missive
+- foreign key `messageable_id` references the messageable model ([realm](#realms), [conversation](#conversations)) the missive was directed to
 
 ### Notes
 
-`messageable_id` and `messageable_type` are used for polymorphic associations. This is because missives can be sent either in text [realms](#realms) or directly between [entities](#entities).
+`messageable_id` and `messageable_type` are used for polymorphic associations. This is because missives can be sent either in text [realms](#realms) or directly between [entities](#entities) through [conversations](#conversations).
 
 <a name="summonses"/>
 
@@ -320,6 +334,7 @@ In a less forceful world, people might call this an invite.
 
 - index on `dimension_id`
 - index on `url, unique: true`
+- foreign key `dimension_id` references the [dimension](#dimensions) that the invite is for
 
 ### Notes
 
@@ -354,6 +369,8 @@ Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 ### Extra Zany Details
 
 - index on `[comrade_id, entity_id], unique: true`
+- foreign key `comrade_id` references the [entity](#entities) the entity has a relationship with
+- foreign key `entity_id` references the [entity](#entities) that "owns" this relationship
 
 ### Notes
 
@@ -380,6 +397,7 @@ I got nothing on this one chief.
 ### Extra Moldy Details
 
 - index on `entity_id, unique: true`
+- foreign key `entity_id` references the [entity](#entities) this privacy_and_safety object is for
 
 ### Notes
 
@@ -419,7 +437,54 @@ I'm getting tired... 😪
 ### Extra Crunchy Details
 
 - index on `entity_id, unique: true`
+- foreign key `entity_id` references the [entity](#entities) this app_settings object is for
 
 ### Notes
 
 A ton of customization here. Most of these will not come into play until their corresponding features are implemented in the app.
+
+<a name="conversations"/>
+
+## **`conversations`**
+
+Because even amidst chaos, people can be civilized.
+
+| **column name** | **data type** | **details**                    |
+|-----------------|:-------------:|--------------------------------|
+| `id`            |    integer    | not null, primary key          |
+| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `created_at`    |    datetime   | not null                       |
+| `updated_at`    |    datetime   | not null                       |
+
+### Extra Flirty Details
+
+- index on `entity_id`
+- foreign key `entity_id` references the [entity](#entities) that owns this conversation
+
+### Notes
+
+The conversations table works hand-in-hand with the [entity_conversations](#entity_conversations) table to create direct message relationships.
+
+<a name="entity_conversations/>
+
+## **`entity_conversations`**
+
+Your classic join table between [entities](#entities) and their conversations [conversations](#conversations).
+
+| **column name**   | **data type** | **details**                    |
+|-------------------|:-------------:|--------------------------------|
+| `id`              |    integer    | not null, primary key          |
+| `entity_id`       |    integer    | not null, indexed, foreign key |
+| `conversation_id` |    integer    | not null, indexed, foreign key |
+| `created_at`      |    datetime   | not null                       |
+| `updated_at`      |    datetime   | not null                       |
+
+### Extra Deadly Details
+
+- index on `[entity_id, conversation_id], unique: true`
+- foreign key `entity_id` references the [entity](#entities) this entity_conversation belongs to
+- foreign key `conversation_id` references the [conversation](#conversations) this entity_conversation belongs to
+
+### Notes
+
+While everyone in a direct messages group has equal rights and privileges, for the sake of the database, the [entity](#entities) who initiated the [conversation](#conversations) will own it, and all other participants will be tracked through entity_conversations.
