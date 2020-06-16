@@ -38,6 +38,7 @@ Sometimes called "users" by the less enlightened.
 | `password_digest`   |     string    | not null                             |
 | `session_token`     |     string    | not null, indexed, unique            |
 | `status`            |     string    | not null                             |
+| `custom_status`     |     string    | limit: 128                           |
 | `joined_voice_id`   |    integer    | indexed, foreign key                 |
 | `joined_voice_type` |     string    |                                      |
 | `focused_text_id`   |    integer    | indexed, foreign key                 |
