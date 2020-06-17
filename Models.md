@@ -21,6 +21,7 @@ It's my rails models. What else did you expect?
 - [EntityConversation](#entity_conversation)
 - [DimensionSetting](#dimension_setting)
 - [DimensionEntitySetting](#dimension_entity_setting)
+- [RealmEntitySetting](https://github.com/M3L6H/Chaos/wiki/Schema#realm_entity_settings)
 
 <a name="entity"/>
 
@@ -416,7 +417,7 @@ Yes, _summons_ is singular.
 
 ## **`DimensionEntitySetting`**
 
-####### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entity_settings)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entity_settings)
 
 ### Validations
 
@@ -431,3 +432,22 @@ Yes, _summons_ is singular.
 |----------------------|----------------------|-----------------|----------------|-------------|
 | `belongs_to`         | entity               | entity_id       | Entity         |             |
 | `belongs_to`         | dimension            | dimension_id    | Dimension      |             |
+
+<a name="realm_entity_setting"/>
+
+## **`RealmEntitySetting`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realm_entity_settings)
+
+### Validations
+
+| **column name** | **validations**                                                                        |
+|-----------------|----------------------------------------------------------------------------------------|
+| `muted`         | presence: `true`, numericality: `{ greater_than_or_equal_to: -1, only_integer: true }` |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name** | **options** |
+|----------------------|----------------------|-----------------|----------------|-------------|
+| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | realm                | realm_id        | Realm          |             |
