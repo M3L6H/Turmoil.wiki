@@ -270,7 +270,7 @@ To control those insane [entities](#entities) in your individual [realms](#realm
 
 ### Extra Fishy Details
 
-- index on `[realm_id, role_id, entity_id], unique: true`
+- index on `[realm_id, permissible_id, permissible_type], unique: true`
 - foreign key `realm_id` references the [realm](#realms) the text_permission belongs to
 - foreign key `permissible_id` references the permissible model ([role](#roles), [entity](#entities)) the text_permission belongs to
 
@@ -312,7 +312,7 @@ Because _completely_ free speech is overrated...
 
 ### Extra Sleazy Details
 
-- index on `[realm_id, role_id, entity_id], unique: true`
+- index on `[realm_id, permissible_id, permissible_type], unique: true`
 - foreign key `realm_id` references the [realm](#realms) the voice_permission belongs to
 - foreign key `permissible_id` references the permissible model ([role](#roles), [entity](#entities)) the voice_permission belongs to
 
