@@ -12,6 +12,7 @@ It's my rails models. What else did you expect?
 - [Cluster](#cluster)
 - [TextPermission](#text_permission)
 - [VoicePermision](#voice_permission)
+- [Missive](#missive)
 
 <a name="entity"/>
 
@@ -42,7 +43,7 @@ It's my rails models. What else did you expect?
 | `has_many`           | dimension_entities        | entity_id       | DimensionEntity        | dependent: :destroy                   |
 | `has_many`           | text_permissions          | permissible_id  | TextPermission         | dependent: :destroy, as: :permissible |
 | `has_many`           | voice_permissions         | permissible_id  | VoicePermission        | dependent: :destroy, as: :permissible |
-| `has_many`           | missives                  | entity_id       | Missive                |                                       |
+| `has_many`           | missives                  | entity_id       | Missive                | as: :messageable                      |
 | `has_many`           | comrades                  | entity_id       | Comrade                | dependent: :destroy                   |
 | `has_many`           | comrade_entities          | comrade_id      | Comrade                | dependent: :destroy                   |
 | `has_many`           | conversations             | entity_id       | Conversation           | dependent: :destroy                   |
@@ -158,12 +159,13 @@ It's my rails models. What else did you expect?
 
 ### Associations
 
-| **association type** | **association name**  | **foreign key** | **class name**     | **options**         |
-|----------------------|-----------------------|-----------------|--------------------|---------------------|
-| `belongs_to`         | cluster               | cluster_id      | Cluster            |                     |
-| `has_many`           | text_permissions      | realm_id        | TextPermission     | dependent: :destroy |
-| `has_many`           | voice_permissions     | realm_id        | VoicePermission    | dependent: :destroy |
-| `has_many`           | realm_entity_settings | realm_id        | RealmEntitySetting | dependent: :destroy |
+| **association type** | **association name**  | **foreign key** | **class name**     | **options**                           |
+|----------------------|-----------------------|-----------------|--------------------|---------------------------------------|
+| `belongs_to`         | cluster               | cluster_id      | Cluster            |                                       |
+| `has_many`           | text_permissions      | realm_id        | TextPermission     | dependent: :destroy                   |
+| `has_many`           | voice_permissions     | realm_id        | VoicePermission    | dependent: :destroy                   |
+| `has_many`           | realm_entity_settings | realm_id        | RealmEntitySetting | dependent: :destroy                   |
+| `has_many            | missives              | messageable_id  | Missive            | dependent: :destroy, as: :messageable |
 
 <a name="cluster"/>
 
@@ -223,3 +225,24 @@ It's my rails models. What else did you expect?
 |----------------------|----------------------|-----------------|------------------|-------------------|
 | `belongs_to`         | realm                | realm_id        | Realm            |                   |
 | `belongs_to`         | permissible          | permissible_id  | permissible_type | polymorphic: true |
+
+<a name="missive"/>
+
+## **`Missive`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#missives)
+
+### Validations
+
+| **column name**    | **validations**  |
+|--------------------|------------------|
+| `messageable_type` | presence: `true` |
+| `body`             | presence: `true` |
+| `pinned`           | presence: `true` |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name**   | **options**       |
+|----------------------|----------------------|-----------------|------------------|-------------------|
+| `belongs_to`         | entity               | entity_id       | Entity           |                   |
+| `belongs_to`         | messageable          | messageable_id  | messageable_type | polymorphic: true |
