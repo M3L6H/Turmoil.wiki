@@ -16,6 +16,7 @@ It's my rails models. What else did you expect?
 - [Summons](#summons)
 - [Comrade](#comrade)
 - [PrivacyAndSafety](#privacy_and_safety)
+- [AppSetting](#app_setting)
 
 <a name="entity"/>
 
@@ -306,6 +307,42 @@ Yes, _summons_ is singular.
 | `add_as_friend_everyone`           | presence: `true` |
 | `add_as_friend_f_of_f`             | presence: `true` |
 | `add_as_friend_server_mmbrs`       | presence: `true` |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name** | **options** |
+|----------------------|----------------------|-----------------|----------------|-------------|
+| `belongs_to`         | entity               | entity_id       | Entity         |             |
+
+<a name="app_setting"/>
+
+## **`AppSetting`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#app_settings)
+
+### Validations
+
+| **column name**          | **validations**                                                                             |
+|--------------------------|---------------------------------------------------------------------------------------------|
+| `voice_input_device`     | presence: `true`                                                                            |
+| `voice_output_device`    | presence: `true`                                                                            |
+| `input_volume`           | presence: `true`, numericality: `{ greater_than_or_equal_to: 0, less_than_or_equal_to: 1 }` |
+| `output_volume`          | presence: `true`, numericality: `{ greater_than_or_equal_to: 0, less_than_or_equal_to: 1 }` |
+| `push_to_talk`           | presence: `true`                                                                            |
+| `auto_input_sensitivity` | presence: `true`                                                                            |
+| `input_sensitivity`      | presence: `true`, numericality: `{ greater_than_or_equal_to: 0, less_than_or_equal_to: 1 }` |
+| `video_settings`         | presence: `true`                                                                            |
+| `no_mic_audio_warning`   | presence: `true`                                                                            |
+| `browser_notifications`  | presence: `true`                                                                            |
+| `hide_muted_realms`      | presence: `true`                                                                            |
+| `unread_badge`           | presence: `true`                                                                            |
+| `display_links`          | presence: `true`                                                                            |
+| `display_uploads`        | presence: `true`                                                                            |
+| `autoplay_gifs`          | presence: `true`                                                                            |
+| `website_preview`        | presence: `true`                                                                            |
+| `auto_convert_emjois`    | presence: `true`                                                                            |
+| `show_spoiler_content`   | presence: `true`                                                                            |
+| `theme`                  | presence: `true`                                                                            |
 
 ### Associations
 
