@@ -9,6 +9,7 @@ It's my rails models. What else did you expect?
 - [Role](#role)
 - [DimensionEntity](#dimension_entity)
 - [Realm](#realm)
+- [Cluster](#cluster)
 
 <a name="entity"/>
 
@@ -159,3 +160,24 @@ It's my rails models. What else did you expect?
 | `has_many`           | text_permissions      | realm_id        | TextPermission     | dependent: :destroy |
 | `has_many`           | voice_permissions     | realm_id        | VoicePermission    | dependent: :destroy |
 | `has_many`           | realm_entity_settings | realm_id        | RealmEntitySetting | dependent: :destroy |
+
+<a name="cluster"/>
+
+## **`Cluster`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#clusters)
+
+### Validations
+
+| **column name**   | **validations**                                                                 |
+|-------------------|---------------------------------------------------------------------------------|
+| `name`            | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars |
+| `private`         | presence: `true`                                                                |
+| `permitted_roles` | presence: `true`                                                                |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name** | **options**         |
+|----------------------|----------------------|-----------------|----------------|---------------------|
+| `belongs_to`         | dimension            | dimension_id    | Dimension      |                     |
+| `has_many`           | realms               | cluster_id      | Realm          | dependent: :destroy |
