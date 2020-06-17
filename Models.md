@@ -62,6 +62,7 @@ It's my rails models. What else did you expect?
 | `has_many`           | dimension_entity_settings | entity_id       | DimensionEntitySetting | dependent: :destroy                   |
 | `has_many`           | realm_entity_settings     | entity_id       | RealmEntitySetting     | dependent: :destroy                   |
 | `has_many`           | reactions                 | entity_id       | Reaction               |                                       |
+| `has_one_attached`   | avatar                    |                 |                        |                                       |
 
 <a name="dimension"/>
 
@@ -86,6 +87,7 @@ It's my rails models. What else did you expect?
 | `has_many`           | clusters                  | dimension_id    | Cluster                | dependent: :destroy |
 | `has_many`           | summonses                 | dimension_id    | Summons                | dependent: :destroy |
 | `has_many`           | dimension_entity_settings | dimension_id    | DimensionEntitySetting | dependent: :destroy |
+| `has_one_attached`   | icon                      |                 |                        |                     |
 
 <a name="role"/>
 
@@ -261,6 +263,7 @@ It's my rails models. What else did you expect?
 | `belongs_to`         | entity               | entity_id       | Entity           |                     |
 | `belongs_to`         | messageable          | messageable_id  | messageable_type | polymorphic: true   |
 | `has_many`           | reactions            | missive_id      | Reaction         | dependent: :destroy |
+| `has_many_attached`  | files                |                 |                  |                     |
 
 <a name="summons"/>
 
