@@ -15,6 +15,7 @@ It's my rails models. What else did you expect?
 - [Missive](#missive)
 - [Summons](#summons)
 - [Comrade](#comrade)
+- [PrivacyAndSafety](#privacy_and_safety)
 
 <a name="entity"/>
 
@@ -289,4 +290,25 @@ Yes, _summons_ is singular.
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
 | `belongs_to`         | comrade              | comrade_id      | Entity         |             |
+| `belongs_to`         | entity               | entity_id       | Entity         |             |
+
+<a name="privacy_and_safety"/>
+
+## **`PrivacyAndSafety`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#privacy_and_safeties)
+
+### Validations
+
+| **column name**                    | **validations**  |
+|------------------------------------|------------------|
+| `direct_msgs_from_dimension_mmbrs` | presence: `true` |
+| `add_as_friend_everyone`           | presence: `true` |
+| `add_as_friend_f_of_f`             | presence: `true` |
+| `add_as_friend_server_mmbrs`       | presence: `true` |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name** | **options** |
+|----------------------|----------------------|-----------------|----------------|-------------|
 | `belongs_to`         | entity               | entity_id       | Entity         |             |
