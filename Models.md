@@ -13,6 +13,7 @@ It's my rails models. What else did you expect?
 - [TextPermission](#text_permission)
 - [VoicePermision](#voice_permission)
 - [Missive](#missive)
+- [Summons](#summons)
 
 <a name="entity"/>
 
@@ -242,7 +243,29 @@ It's my rails models. What else did you expect?
 
 ### Associations
 
-| **association type** | **association name** | **foreign key** | **class name**   | **options**       |
-|----------------------|----------------------|-----------------|------------------|-------------------|
-| `belongs_to`         | entity               | entity_id       | Entity           |                   |
-| `belongs_to`         | messageable          | messageable_id  | messageable_type | polymorphic: true |
+| **association type** | **association name** | **foreign key** | **class name**   | **options**         |
+|----------------------|----------------------|-----------------|------------------|---------------------|
+| `belongs_to`         | entity               | entity_id       | Entity           |                     |
+| `belongs_to`         | messageable          | messageable_id  | messageable_type | polymorphic: true   |
+| `has_many`           | reactions            | missive_id      | Reaction         | dependent: :destroy |
+
+<a name="summons"/>
+
+## **`Summons`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#summonses)
+
+Yes, _summons_ is singular.
+
+### Validations
+
+| **column name** | **validations**                      |
+|-----------------|--------------------------------------|
+| `url`           | presence: `true`, follows url format |
+| `temporary`     | presence: `true`                     |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name** | **options** |
+|----------------------|----------------------|-----------------|----------------|-------------|
+| `belongs_to`         | dimension            | dimension_id    | Dimension      |             |
