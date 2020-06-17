@@ -520,6 +520,8 @@ The conversations table works hand-in-hand with the [entity_conversations](#enti
 
 ## **`entity_conversations`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity_conversation)
+
 Your classic join table between [entities](#entities) and their conversations [conversations](#conversations).
 
 | **column name**   | **data type** | **details**                    |
