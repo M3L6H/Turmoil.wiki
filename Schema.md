@@ -356,6 +356,8 @@ Also known as messages for those not _in the know_.
 
 ## [**`summonses`**](https://www.merriam-webster.com/dictionary/summons)
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#summons)
+
 In a less forceful world, people might call this an invite.
 
 | **column name** | **data type** | **details**                    |
