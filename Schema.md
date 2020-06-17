@@ -395,6 +395,8 @@ When `max_uses` is null, it indicates that the summons can be used many times wi
 
 ## **`comrades`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#comrade)
+
 Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 
 | **column name** | **data type** | **details**                    |
