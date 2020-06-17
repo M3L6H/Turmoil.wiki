@@ -286,6 +286,8 @@ We use PostgreSQL's notion of ternary logic to manage our permissions. When any 
 
 ## **`voice_permissions`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#voice_permission)
+
 Because _completely_ free speech is overrated...
 
 | **column name**      | **data type** | **details**                    |
