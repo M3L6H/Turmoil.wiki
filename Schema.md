@@ -246,6 +246,8 @@ If a cluster is marked as `private`, all [realms](#realms) inside it will inheri
 
 ## **`text_permissions`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#text_permission)
+
 To control those insane [entities](#entities) in your individual [realms](#realms).
 
 | **column name**      | **data type** | **details**                    |
@@ -253,7 +255,7 @@ To control those insane [entities](#entities) in your individual [realms](#realm
 | `id`                 |    integer    | not null, primary key          |
 | `realm_id`           |    integer    | not null, indexed, foreign key |
 | `permissible_id`     |    integer    | not null, indexed, foreign key |
-| `permissible_type`   |     string    | not null, indexed              |
+| `permissible_type`   |     string    | not null                       |
 | `create_invite`      |    boolean    |                                |
 | `manage_channel`     |    boolean    |                                |
 | `manage_permissions` |    boolean    |                                |
@@ -291,7 +293,7 @@ Because _completely_ free speech is overrated...
 | `id`                 |    integer    | not null, primary key          |
 | `realm_id`           |    integer    | not null, indexed, foreign key |
 | `permissible_id`     |    integer    | not null, indexed, foreign key |
-| `permissible_type`   |     string    | not null, indexed              |
+| `permissible_type`   |     string    | not null                       |
 | `create_invite`      |    boolean    |                                |
 | `manage_channel`     |    boolean    |                                |
 | `manage_permissions` |    boolean    |                                |
