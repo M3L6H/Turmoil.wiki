@@ -14,6 +14,7 @@ It's my rails models. What else did you expect?
 - [VoicePermision](#voice_permission)
 - [Missive](#missive)
 - [Summons](#summons)
+- [Comrade](#comrade)
 
 <a name="entity"/>
 
@@ -269,3 +270,23 @@ Yes, _summons_ is singular.
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
 | `belongs_to`         | dimension            | dimension_id    | Dimension      |             |
+
+<a name="comrade"/>
+
+## **`Comrade`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#comrades)
+
+### Validations
+
+| **column name** | **validations**  |
+|-----------------|------------------|
+| `blocked`       | presence: `true` |
+| `pending`       | presence: `true` |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name** | **options** |
+|----------------------|----------------------|-----------------|----------------|-------------|
+| `belongs_to`         | comrade              | comrade_id      | Entity         |             |
+| `belongs_to`         | entity               | entity_id       | Entity         |             |
