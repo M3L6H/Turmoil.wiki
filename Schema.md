@@ -495,6 +495,8 @@ A ton of customization here. Most of these will not come into play until their c
 
 ## **`conversations`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#conversation)
+
 Because even amidst chaos, people can be civilized.
 
 | **column name** | **data type** | **details**                    |
