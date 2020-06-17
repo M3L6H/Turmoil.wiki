@@ -17,6 +17,7 @@ It's my rails models. What else did you expect?
 - [Comrade](#comrade)
 - [PrivacyAndSafety](#privacy_and_safety)
 - [AppSetting](#app_setting)
+- [Conversation](#conversation)
 
 <a name="entity"/>
 
@@ -349,3 +350,22 @@ Yes, _summons_ is singular.
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
 | `belongs_to`         | entity               | entity_id       | Entity         |             |
+
+<a name="conversation"/>
+
+## **`Conversation`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#conversations)
+
+### Validations
+
+| **column name** | **validations**  |
+|-----------------|------------------|
+| `type`          | presence: `true` |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name**     | **options**         |
+|----------------------|----------------------|-----------------|--------------------|---------------------|
+| `belongs_to`         | entity               | entity_id       | Entity             |                     |
+| `has_many`           | entity_conversations | conversation_id | EntityConversation | dependent: :destroy |
