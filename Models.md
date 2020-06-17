@@ -474,10 +474,10 @@ Yes, _summons_ is singular.
 
 ### Validations
 
-| **column name** | **validations**                    |
-|-----------------|------------------------------------|
-| `content`       | presence: `true`                   |
-| `entity_id`     | uniqueness: { scope: :missive_id } |
+| **column name** | **validations**                      |
+|-----------------|--------------------------------------|
+| `content`       | presence: `true`                     |
+| `entity_id`     | uniqueness: `{ scope: :missive_id }` |
 
 ### Associations
 
