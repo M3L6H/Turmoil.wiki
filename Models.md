@@ -11,6 +11,7 @@ It's my rails models. What else did you expect?
 - [Realm](#realm)
 - [Cluster](#cluster)
 - [TextPermission](#text_permission)
+- [VoicePermision](#voice_permission)
 
 <a name="entity"/>
 
@@ -111,10 +112,12 @@ It's my rails models. What else did you expect?
 
 ### Associations
 
-| **association type** | **association name** | **foreign key** | **class name**  | **options**                         |
-|----------------------|----------------------|-----------------|-----------------|-------------------------------------|
-| `belongs_to`         | dimension            | dimension_id    | Dimension       |                                     |
-| `has_many`           | dimension_entities   | role_id         | DimensionEntity | dependent: :restrict_with_exception |
+| **association type** | **association name** | **foreign key** | **class name**  | **options**                           |
+|----------------------|----------------------|-----------------|-----------------|---------------------------------------|
+| `belongs_to`         | dimension            | dimension_id    | Dimension       |                                       |
+| `has_many`           | dimension_entities   | role_id         | DimensionEntity | dependent: :restrict_with_exception   |
+| `has_many`           | text_permissions     | permissible_id  | TextPermission  | dependent: :destroy, as: :permissible |
+| `has_many`           | voice_permissions    | permissible_id  | VoicePermission | dependent: :destroy, as: :permissible |
 
 <a name="dimension_entity"/>
 
@@ -188,6 +191,25 @@ It's my rails models. What else did you expect?
 ## **`TextPermission`**
 
 ###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#text_permissions)
+
+### Validations
+
+| **column name**    | **validations**  |
+|--------------------|------------------|
+| `permissible_type` | presence: `true` |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name**   | **options**       |
+|----------------------|----------------------|-----------------|------------------|-------------------|
+| `belongs_to`         | realm                | realm_id        | Realm            |                   |
+| `belongs_to`         | permissible          | permissible_id  | permissible_type | polymorphic: true |
+
+<a name="voice_permission"/>
+
+## **`VoicePermission`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#voice_permissions)
 
 ### Validations
 
