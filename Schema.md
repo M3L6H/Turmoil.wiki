@@ -423,6 +423,8 @@ Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 
 ## **`privacy_and_safeties`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#privacy_and_safety)
+
 I got nothing on this one chief.
 
 | **column name**                    | **data type** | **details**                            |
