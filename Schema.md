@@ -546,6 +546,8 @@ While everyone in a direct messages group has equal rights and privileges, for t
 
 ## **`dimension_settings`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_setting)
+
 General settings for the aspiring dimension.
 
 | **column name**            | **data type** | **details**                            |
