@@ -611,6 +611,8 @@ Technically this is a second join table between [dimensions](#dimensions) and [e
 
 ## **`realm_entity_settings`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm_entity_setting)
+
 Mainly takes care of muting [realms](#realms). Potentially can be expanded for dealing with notifications from mentions if I ever implement those.
 
 | **column name** | **data type** | **details**                    |
