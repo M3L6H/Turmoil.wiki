@@ -40,6 +40,7 @@ It's my rails models. What else did you expect?
 | `session_token`   | presence: `true`, uniqueness: `true`                                                             |
 | `status`          | presence: `true`, inclusion: `{ in: %w(online idle do_not_disturb invisible) }`                  |
 | `custom_status`   | length: `{ maximum: 128 }`, does not include restricted chars                                    |
+| `testable_type`   | inclusion: `{ in: %w(Realm Conversation) }`                                                      |
 
 ### Associations
 
