@@ -21,7 +21,7 @@ It's my rails models. What else did you expect?
 - [EntityConversation](#entity_conversation)
 - [DimensionSetting](#dimension_setting)
 - [DimensionEntitySetting](#dimension_entity_setting)
-- [RealmEntitySetting](https://github.com/M3L6H/Chaos/wiki/Schema#realm_entity_settings)
+- [RealmEntitySetting](#realm_entity_setting)
 
 <a name="entity"/>
 
