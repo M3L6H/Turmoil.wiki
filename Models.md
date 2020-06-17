@@ -10,6 +10,7 @@ It's my rails models. What else did you expect?
 - [DimensionEntity](#dimension_entity)
 - [Realm](#realm)
 - [Cluster](#cluster)
+- [TextPermission](#text_permission)
 
 <a name="entity"/>
 
@@ -181,3 +182,22 @@ It's my rails models. What else did you expect?
 |----------------------|----------------------|-----------------|----------------|---------------------|
 | `belongs_to`         | dimension            | dimension_id    | Dimension      |                     |
 | `has_many`           | realms               | cluster_id      | Realm          | dependent: :destroy |
+
+<a name="text_permission"/>
+
+## **`TextPermission`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#text_permissions)
+
+### Validations
+
+| **column name**    | **validations**  |
+|--------------------|------------------|
+| `permissible_type` | presence: `true` |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name**   | **options**       |
+|----------------------|----------------------|-----------------|------------------|-------------------|
+| `belongs_to`         | realm                | realm_id        | Realm            |                   |
+| `belongs_to`         | permissible          | permissible_id  | permissible_type | polymorphic: true |
