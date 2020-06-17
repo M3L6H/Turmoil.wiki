@@ -20,6 +20,7 @@ It's my rails models. What else did you expect?
 - [Conversation](#conversation)
 - [EntityConversation](#entity_conversation)
 - [DimensionSetting](#dimension_setting)
+- [DimensionEntitySetting](#dimension_entity_setting)
 
 <a name="entity"/>
 
@@ -94,29 +95,29 @@ It's my rails models. What else did you expect?
 | **column name**       | **validations**                                                                 |
 |-----------------------|---------------------------------------------------------------------------------|
 | `name`                | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars |
-| `administrator`       | presence: `true`                                                                |
-| `manage_dimension`    | presence: `true`                                                                |
-| `manage_roles`        | presence: `true`                                                                |
-| `manage_realms`       | presence: `true`                                                                |
-| `kick_members`        | presence: `true`                                                                |
-| `ban_members`         | presence: `true`                                                                |
-| `create_invite`       | presence: `true`                                                                |
-| `change_nickname`     | presence: `true`                                                                |
-| `manage_nickname`     | presence: `true`                                                                |
-| `read_see_text_voice` | presence: `true`                                                                |
-| `send_messages`       | presence: `true`                                                                |
-| `manage_messages`     | presence: `true`                                                                |
-| `embed_links`         | presence: `true`                                                                |
-| `attach_files`        | presence: `true`                                                                |
-| `all_mentions`        | presence: `true`                                                                |
-| `voice_connect`       | presence: `true`                                                                |
-| `speak`               | presence: `true`                                                                |
-| `mute_members`        | presence: `true`                                                                |
-| `deafen_members`      | presence: `true`                                                                |
-| `move_members`        | presence: `true`                                                                |
-| `move_members`        | presence: `true`                                                                |
-| `priority_speaker`    | presence: `true`                                                                |
-| `can_be_deleted`      | presence: `true`                                                                |
+| `administrator`       | inclusion: `{ in: [true, false] }`                                              |
+| `manage_dimension`    | inclusion: `{ in: [true, false] }`                                              |
+| `manage_roles`        | inclusion: `{ in: [true, false] }`                                              |
+| `manage_realms`       | inclusion: `{ in: [true, false] }`                                              |
+| `kick_members`        | inclusion: `{ in: [true, false] }`                                              |
+| `ban_members`         | inclusion: `{ in: [true, false] }`                                              |
+| `create_invite`       | inclusion: `{ in: [true, false] }`                                              |
+| `change_nickname`     | inclusion: `{ in: [true, false] }`                                              |
+| `manage_nickname`     | inclusion: `{ in: [true, false] }`                                              |
+| `read_see_text_voice` | inclusion: `{ in: [true, false] }`                                              |
+| `send_messages`       | inclusion: `{ in: [true, false] }`                                              |
+| `manage_messages`     | inclusion: `{ in: [true, false] }`                                              |
+| `embed_links`         | inclusion: `{ in: [true, false] }`                                              |
+| `attach_files`        | inclusion: `{ in: [true, false] }`                                              |
+| `all_mentions`        | inclusion: `{ in: [true, false] }`                                              |
+| `voice_connect`       | inclusion: `{ in: [true, false] }`                                              |
+| `speak`               | inclusion: `{ in: [true, false] }`                                              |
+| `mute_members`        | inclusion: `{ in: [true, false] }`                                              |
+| `deafen_members`      | inclusion: `{ in: [true, false] }`                                              |
+| `move_members`        | inclusion: `{ in: [true, false] }`                                              |
+| `move_members`        | inclusion: `{ in: [true, false] }`                                              |
+| `priority_speaker`    | inclusion: `{ in: [true, false] }`                                              |
+| `can_be_deleted`      | inclusion: `{ in: [true, false] }`                                              |
 
 ### Associations
 
@@ -138,8 +139,8 @@ It's my rails models. What else did you expect?
 | **column name** | **validations**                                                              |
 |-----------------|------------------------------------------------------------------------------|
 | `nickname`      | presence: `true`, length: `{ in: 5..32 }`, does not include restricted chars |
-| `temporary`     | presence: `true`                                                             |
-| `banned`        | presence: `true`                                                             |
+| `temporary`     | inclusion: `{ in: [true, false] }`                                           |
+| `banned`        | inclusion: `{ in: [true, false] }`                                           |
 
 ### Associations
 
@@ -160,8 +161,8 @@ It's my rails models. What else did you expect?
 | `name`          | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars                     |
 | `topic`         | presence: `true`, length: `{ maximum: 1024 }`                                                       |
 | `slowmode`      | presence: `true`                                                                                    |
-| `entity_limit`  | numericality: `{ allow_nil: true, less_than: 100, greater_than: 0, only_integer: true }` |
-| `nsfw`          | presence: `true`                                                                                    |
+| `entity_limit`  | numericality: `{ allow_nil: true, less_than: 100, greater_than: 0, only_integer: true }`            |
+| `nsfw`          | inclusion: `{ in: [true, false] }`                                                                  |
 | `type`          | presence: `true`, inclusion: `{ in: %w(text voice) }`                                               |
 
 ### Associations
@@ -185,7 +186,7 @@ It's my rails models. What else did you expect?
 | **column name**   | **validations**                                                                 |
 |-------------------|---------------------------------------------------------------------------------|
 | `name`            | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars |
-| `private`         | presence: `true`                                                                |
+| `private`         | inclusion: `{ in: [true, false] }`                                              |
 | `permitted_roles` | presence: `true`                                                                |
 
 ### Associations
@@ -203,9 +204,9 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name**    | **validations**  |
-|--------------------|------------------|
-| `permissible_type` | presence: `true` |
+| **column name**    | **validations**                                        |
+|--------------------|--------------------------------------------------------|
+| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Entity) }` |
 
 ### Associations
 
@@ -222,9 +223,9 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name**    | **validations**  |
-|--------------------|------------------|
-| `permissible_type` | presence: `true` |
+| **column name**    | **validations**                                        |
+|--------------------|--------------------------------------------------------|
+| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Entity) }` |
 
 ### Associations
 
@@ -241,11 +242,11 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name**    | **validations**  |
-|--------------------|------------------|
-| `messageable_type` | presence: `true` |
-| `body`             | presence: `true` |
-| `pinned`           | presence: `true` |
+| **column name**    | **validations**                                               |
+|--------------------|---------------------------------------------------------------|
+| `messageable_type` | presence: `true`, inclusion: `{ in: %w(Realm Conversation) }` |
+| `body`             | presence: `true`                                              |
+| `pinned`           | inclusion: `{ in: [true, false] }`                            |
 
 ### Associations
 
@@ -268,7 +269,7 @@ Yes, _summons_ is singular.
 | **column name** | **validations**                      |
 |-----------------|--------------------------------------|
 | `url`           | presence: `true`, follows url format |
-| `temporary`     | presence: `true`                     |
+| `temporary`     | inclusion: `{ in: [true, false] }`   |
 
 ### Associations
 
@@ -284,10 +285,10 @@ Yes, _summons_ is singular.
 
 ### Validations
 
-| **column name** | **validations**  |
-|-----------------|------------------|
-| `blocked`       | presence: `true` |
-| `pending`       | presence: `true` |
+| **column name** | **validations**                    |
+|-----------------|------------------------------------|
+| `blocked`       | inclusion: `{ in: [true, false] }` |
+| `pending`       | inclusion: `{ in: [true, false] }` |
 
 ### Associations
 
@@ -304,12 +305,12 @@ Yes, _summons_ is singular.
 
 ### Validations
 
-| **column name**                    | **validations**  |
-|------------------------------------|------------------|
-| `direct_msgs_from_dimension_mmbrs` | presence: `true` |
-| `add_as_friend_everyone`           | presence: `true` |
-| `add_as_friend_f_of_f`             | presence: `true` |
-| `add_as_friend_server_mmbrs`       | presence: `true` |
+| **column name**                    | **validations**                    |
+|------------------------------------|------------------------------------|
+| `direct_msgs_from_dimension_mmbrs` | inclusion: `{ in: [true, false] }` |
+| `add_as_friend_everyone`           | inclusion: `{ in: [true, false] }` |
+| `add_as_friend_f_of_f`             | inclusion: `{ in: [true, false] }` |
+| `add_as_friend_server_mmbrs`       | inclusion: `{ in: [true, false] }` |
 
 ### Associations
 
@@ -331,19 +332,19 @@ Yes, _summons_ is singular.
 | `voice_output_device`    | presence: `true`                                                                            |
 | `input_volume`           | presence: `true`, numericality: `{ greater_than_or_equal_to: 0, less_than_or_equal_to: 1 }` |
 | `output_volume`          | presence: `true`, numericality: `{ greater_than_or_equal_to: 0, less_than_or_equal_to: 1 }` |
-| `push_to_talk`           | presence: `true`                                                                            |
-| `auto_input_sensitivity` | presence: `true`                                                                            |
+| `push_to_talk`           | inclusion: `{ in: [true, false] }`                                                          |
+| `auto_input_sensitivity` | inclusion: `{ in: [true, false] }`                                                          |
 | `input_sensitivity`      | presence: `true`, numericality: `{ greater_than_or_equal_to: 0, less_than_or_equal_to: 1 }` |
 | `video_settings`         | presence: `true`                                                                            |
-| `no_mic_audio_warning`   | presence: `true`                                                                            |
-| `browser_notifications`  | presence: `true`                                                                            |
-| `hide_muted_realms`      | presence: `true`                                                                            |
-| `unread_badge`           | presence: `true`                                                                            |
-| `display_links`          | presence: `true`                                                                            |
-| `display_uploads`        | presence: `true`                                                                            |
-| `autoplay_gifs`          | presence: `true`                                                                            |
-| `website_preview`        | presence: `true`                                                                            |
-| `auto_convert_emjois`    | presence: `true`                                                                            |
+| `no_mic_audio_warning`   | inclusion: `{ in: [true, false] }`                                                          |
+| `browser_notifications`  | inclusion: `{ in: [true, false] }`                                                          |
+| `hide_muted_realms`      | inclusion: `{ in: [true, false] }`                                                          |
+| `unread_badge`           | inclusion: `{ in: [true, false] }`                                                          |
+| `display_links`          | inclusion: `{ in: [true, false] }`                                                          |
+| `display_uploads`        | inclusion: `{ in: [true, false] }`                                                          |
+| `autoplay_gifs`          | inclusion: `{ in: [true, false] }`                                                          |
+| `website_preview`        | inclusion: `{ in: [true, false] }`                                                          |
+| `auto_convert_emjois`    | inclusion: `{ in: [true, false] }`                                                          |
 | `show_spoiler_content`   | presence: `true`                                                                            |
 | `theme`                  | presence: `true`                                                                            |
 
@@ -400,8 +401,8 @@ Yes, _summons_ is singular.
 | **column name**          | **validations**                                                           |
 |--------------------------|---------------------------------------------------------------------------|
 | `afk_timeout`            | presence: `true`, numericality: `{ greater_than: 0, only_integer: true }` |
-| `random_missive_on_join` | presence: `true`                                                          |
-| `notify_only_mentions`   | presence: `true`                                                          |
+| `random_missive_on_join` | inclusion: `{ in: [true, false] }`                                        |
+| `notify_only_mentions`   | inclusion: `{ in: [true, false] }`                                        |
 
 ### Associations
 
@@ -410,3 +411,23 @@ Yes, _summons_ is singular.
 | `belongs_to`         | dimension             | dimension_id             | Dimension      |                |
 | `belongs_to`         | afk_realm             | afk_realm_id             | Realm          | optional: true |
 | `belongs_to`         | system_missives_realm | system_missives_realm_id | Realm          |                |
+
+<a name="dimension_entity_setting"/>
+
+## **`DimensionEntitySetting`**
+
+####### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entity_settings)
+
+### Validations
+
+| **column name**                   | **validations**                    |
+|-----------------------------------|------------------------------------|
+| `allow_msgs_from_dimension_mmbrs` | inclusion: `{ in: [true, false] }` |
+| `hide_muted_realms`               | inclusion: `{ in: [true, false] }` |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name** | **options** |
+|----------------------|----------------------|-----------------|----------------|-------------|
+| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | dimension            | dimension_id    | Dimension      |             |
