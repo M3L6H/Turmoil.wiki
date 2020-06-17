@@ -324,6 +324,8 @@ See [the notes on text_permissions](#text_permission_notes).
 
 ## **`missives`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#missive)
+
 Also known as messages for those not _in the know_.
 
 | **column name**    | **data type** | **details**                    |
