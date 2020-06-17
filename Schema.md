@@ -638,6 +638,8 @@ Mainly takes care of muting [realms](#realms). Potentially can be expanded for d
 
 ## **`reactions`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#reaction)
+
 Reactions are responses to [missives](#missives) by [entities](#entities) too lazy to type.
 
 | **column name** | **data type** | **details**                    |
