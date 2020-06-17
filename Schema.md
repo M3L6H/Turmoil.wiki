@@ -579,6 +579,8 @@ Notify only mentions when set to true will only notify users of mentions (useful
 
 ## **`dimension_entity_settings`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity_setting)
+
 Occasionally [dimensions](#dimensions) need tweaking for the individual [entity](#entities), what can I say?
 
 | **column name**                   | **data type** | **details**                    |
