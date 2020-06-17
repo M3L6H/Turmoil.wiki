@@ -22,6 +22,7 @@ It's my rails models. What else did you expect?
 - [DimensionSetting](#dimension_setting)
 - [DimensionEntitySetting](#dimension_entity_setting)
 - [RealmEntitySetting](#realm_entity_setting)
+- [Reaction](#reaction)
 
 <a name="entity"/>
 
@@ -142,6 +143,7 @@ It's my rails models. What else did you expect?
 | `nickname`      | presence: `true`, length: `{ in: 5..32 }`, does not include restricted chars |
 | `temporary`     | inclusion: `{ in: [true, false] }`                                           |
 | `banned`        | inclusion: `{ in: [true, false] }`                                           |
+| `entity_id`     | uniqueness: `{ scope: :dimension_id }`                                       |
 
 ### Associations
 
@@ -205,9 +207,10 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name**    | **validations**                                        |
-|--------------------|--------------------------------------------------------|
-| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Entity) }` |
+| **column name**    | **validations**                                               |
+|--------------------|---------------------------------------------------------------|
+| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Entity) }`        |
+| `realm_id`         | uniqueness: `{ scope: [:permissible_id, :permissible_type] }` |
 
 ### Associations
 
@@ -224,9 +227,10 @@ It's my rails models. What else did you expect?
 
 ### Validations
 
-| **column name**    | **validations**                                        |
-|--------------------|--------------------------------------------------------|
-| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Entity) }` |
+| **column name**    | **validations**                                               |
+|--------------------|---------------------------------------------------------------|
+| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Entity) }`        |
+| `realm_id`         | uniqueness: `{ scope: [:permissible_id, :permissible_type] }` |
 
 ### Associations
 
@@ -267,10 +271,10 @@ Yes, _summons_ is singular.
 
 ### Validations
 
-| **column name** | **validations**                      |
-|-----------------|--------------------------------------|
-| `url`           | presence: `true`, follows url format |
-| `temporary`     | inclusion: `{ in: [true, false] }`   |
+| **column name** | **validations**                                          |
+|-----------------|----------------------------------------------------------|
+| `url`           | presence: `true`, uniqueness: `true`, follows url format |
+| `temporary`     | inclusion: `{ in: [true, false] }`                       |
 
 ### Associations
 
@@ -286,10 +290,11 @@ Yes, _summons_ is singular.
 
 ### Validations
 
-| **column name** | **validations**                    |
-|-----------------|------------------------------------|
-| `blocked`       | inclusion: `{ in: [true, false] }` |
-| `pending`       | inclusion: `{ in: [true, false] }` |
+| **column name** | **validations**                     |
+|-----------------|-------------------------------------|
+| `blocked`       | inclusion: `{ in: [true, false] }`  |
+| `pending`       | inclusion: `{ in: [true, false] }`  |
+| `comrade_id`    | uniqueness: `{ scope: :entity_id }` |
 
 ### Associations
 
@@ -312,6 +317,7 @@ Yes, _summons_ is singular.
 | `add_as_friend_everyone`           | inclusion: `{ in: [true, false] }` |
 | `add_as_friend_f_of_f`             | inclusion: `{ in: [true, false] }` |
 | `add_as_friend_server_mmbrs`       | inclusion: `{ in: [true, false] }` |
+| `entity_id`                        | uniqueness: `true`                 |
 
 ### Associations
 
@@ -348,6 +354,7 @@ Yes, _summons_ is singular.
 | `auto_convert_emjois`    | inclusion: `{ in: [true, false] }`                                                          |
 | `show_spoiler_content`   | presence: `true`                                                                            |
 | `theme`                  | presence: `true`                                                                            |
+| `entity_id`              | uniqueness: `true`                                                                          |
 
 ### Associations
 
@@ -382,7 +389,9 @@ Yes, _summons_ is singular.
 
 ### Validations
 
-**None**
+| **column name** | **validations**                           |
+|-----------------|-------------------------------------------|
+| `entity_id`     | uniqueness: `{ scope: :conversation_id }` |
 
 ### Associations
 
@@ -399,11 +408,14 @@ Yes, _summons_ is singular.
 
 ### Validations
 
-| **column name**          | **validations**                                                           |
-|--------------------------|---------------------------------------------------------------------------|
-| `afk_timeout`            | presence: `true`, numericality: `{ greater_than: 0, only_integer: true }` |
-| `random_missive_on_join` | inclusion: `{ in: [true, false] }`                                        |
-| `notify_only_mentions`   | inclusion: `{ in: [true, false] }`                                        |
+| **column name**            | **validations**                                                           |
+|----------------------------|---------------------------------------------------------------------------|
+| `afk_timeout`              | presence: `true`, numericality: `{ greater_than: 0, only_integer: true }` |
+| `random_missive_on_join`   | inclusion: `{ in: [true, false] }`                                        |
+| `notify_only_mentions`     | inclusion: `{ in: [true, false] }`                                        |
+| `dimension_id`             | uniqueness: `true`                                                        |
+| `afk_realm_id`             | uniqueness: `true`                                                        |
+| `system_missives_realm_id` | uniqueness: `true`                                                        |
 
 ### Associations
 
@@ -421,10 +433,11 @@ Yes, _summons_ is singular.
 
 ### Validations
 
-| **column name**                   | **validations**                    |
-|-----------------------------------|------------------------------------|
-| `allow_msgs_from_dimension_mmbrs` | inclusion: `{ in: [true, false] }` |
-| `hide_muted_realms`               | inclusion: `{ in: [true, false] }` |
+| **column name**                   | **validations**                       |
+|-----------------------------------|---------------------------------------|
+| `allow_msgs_from_dimension_mmbrs` | inclusion: `{ in: [true, false] }`    |
+| `hide_muted_realms`               | inclusion: `{ in: [true, false] }`    |
+| `entity_id `                      | uniqueness: `{ scope: :dimension_id}` |
 
 ### Associations
 
@@ -444,6 +457,7 @@ Yes, _summons_ is singular.
 | **column name** | **validations**                                                                        |
 |-----------------|----------------------------------------------------------------------------------------|
 | `muted`         | presence: `true`, numericality: `{ greater_than_or_equal_to: -1, only_integer: true }` |
+| `entity_id`     | uniqueness: `{ scope: :realm_id }`                                                     |
 
 ### Associations
 
@@ -451,3 +465,23 @@ Yes, _summons_ is singular.
 |----------------------|----------------------|-----------------|----------------|-------------|
 | `belongs_to`         | entity               | entity_id       | Entity         |             |
 | `belongs_to`         | realm                | realm_id        | Realm          |             |
+
+<a name="reaction"/>
+
+## **`Reaction`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#reactions)
+
+### Validations
+
+| **column name** | **validations**                    |
+|-----------------|------------------------------------|
+| `content`       | presence: `true`                   |
+| `entity_id`     | uniqueness: { scope: :missive_id } |
+
+### Associations
+
+| **association type** | **association name** | **foreign key** | **class name** | **options** |
+|----------------------|----------------------|-----------------|----------------|-------------|
+| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | missive              | missive_id      | Missive        |             |
