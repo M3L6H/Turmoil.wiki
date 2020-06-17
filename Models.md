@@ -19,6 +19,7 @@ It's my rails models. What else did you expect?
 - [AppSetting](#app_setting)
 - [Conversation](#conversation)
 - [EntityConversation](#entity_conversation)
+- [DimensionSetting](#dimension_setting)
 
 <a name="entity"/>
 
@@ -387,3 +388,25 @@ Yes, _summons_ is singular.
 |----------------------|----------------------|-----------------|----------------|-------------|
 | `belongs_to`         | entity               | entity_id       | Entity         |             |
 | `belongs_to`         | conversation         | conversation_id | Conversation   |             |
+
+<a name="dimension_setting"/>
+
+## **`DimensionSetting`**
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_settings)
+
+### Validations
+
+| **column name**          | **validations**                                                           |
+|--------------------------|---------------------------------------------------------------------------|
+| `afk_timeout`            | presence: `true`, numericality: `{ greater_than: 0, only_integer: true }` |
+| `random_missive_on_join` | presence: `true`                                                          |
+| `notify_only_mentions`   | presence: `true`                                                          |
+
+### Associations
+
+| **association type** | **association name**  | **foreign key**          | **class name** | **options**    |
+|----------------------|-----------------------|--------------------------|----------------|----------------|
+| `belongs_to`         | dimension             | dimension_id             | Dimension      |                |
+| `belongs_to`         | afk_realm             | afk_realm_id             | Realm          | optional: true |
+| `belongs_to`         | system_missives_realm | system_missives_realm_id | Realm          |                |
