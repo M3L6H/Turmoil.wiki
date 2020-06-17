@@ -219,6 +219,8 @@ Realms belong to [clusters](#clusters) which in turn belong to [dimensions](dime
 
 ## **`clusters`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#cluster)
+
 Groups of [realms](#realms) are called clusters. They are the chief way of keeping a [dimension](dimensions) organized.
 
 | **column name**   | **data type** | **details**                        |
