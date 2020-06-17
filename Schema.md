@@ -452,6 +452,8 @@ When `safe_direct_messaging` is `NULL`, it indicates that direct [missives](#mis
 
 ## **`app_settings`**
 
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#app_setting)
+
 I'm getting tired... 😪
 
 | **column name**          | **data type** | **details**                            |
