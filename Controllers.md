@@ -8,6 +8,7 @@ Yeah, they're rails controllers.
 - [SessionsController](#sessions_controller)
 - [DimensionsController](#dimensions_controller)
 - [RolesController](#roles_controller)
+- [DimensionEntitiesController](#dimension_entities_controller)
 
 <a name="entities_controller"/>
 
@@ -81,3 +82,22 @@ The `index` route will double as a search route (accepting query parameters) and
 ### Notes
 
 The index route is needed to get the list of roles for displaying in the dimension settings menu.
+
+<a name="dimension_entities_controller" />
+
+## **`DimensionEntitiesController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entities)
+
+| **action name** | **route**                   | **HTTP verb** | **view name**                                      |
+|-----------------|-----------------------------|---------------|----------------------------------------------------|
+| `show`          | /api/dimension_entities/:id | GET           | views/api/dimension_entities/show.json.jbuilder    |
+| `create`        | /api/dimension_entities     | POST          | views/api/dimension_entities/create.json.jbuilder  |
+| `destroy`       | /api/dimension_entities/:id | DELETE        | views/api/dimension_entities/destroy.json.jbuilder |
+| `update`        | /api/dimension_entities/:id | PUT/PATCH     | views/api/dimension_entities/update.json.jbuilder  |
+
+### Notes
+
+We are only ever interested in the DimensionEntities for a particular entity, dimension, or role, so it doesn't make sense to have an index route.
