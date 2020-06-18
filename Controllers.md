@@ -9,10 +9,11 @@ Yeah, they're rails controllers.
 - [DimensionsController](#dimensions_controller)
 - [RolesController](#roles_controller)
 - [DimensionEntitiesController](#dimension_entities_controller)
+- [RealmsController](#realms_controller)
 
 <a name="entities_controller"/>
 
-## **`API::EntitiesController`**
+## **`Api::EntitiesController`**
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity)
 
@@ -32,7 +33,7 @@ The `index` route will act as a search route (accepting query parameters).
 
 <a name="sessions_controller"/>
 
-## **`API::SessionsController`**
+## **`Api::SessionsController`**
 
 | **action name** | **route**    | **HTTP verb** | **view name**                           |
 |-----------------|--------------|---------------|-----------------------------------------|
@@ -65,7 +66,7 @@ The `index` route will double as a search route (accepting query parameters) and
 
 <a name="roles_controller"/>
 
-## **`API::RolesController`**
+## **`Api::RolesController`**
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#role)
 
@@ -85,19 +86,41 @@ The index route is needed to get the list of roles for displaying in the dimensi
 
 <a name="dimension_entities_controller" />
 
-## **`DimensionEntitiesController`**
+## **`Api::DimensionEntitiesController`**
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity)
 
 ###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entities)
 
-| **action name** | **route**                   | **HTTP verb** | **view name**                                      |
-|-----------------|-----------------------------|---------------|----------------------------------------------------|
-| `show`          | /api/dimension_entities/:id | GET           | views/api/dimension_entities/show.json.jbuilder    |
-| `create`        | /api/dimension_entities     | POST          | views/api/dimension_entities/create.json.jbuilder  |
-| `destroy`       | /api/dimension_entities/:id | DELETE        | views/api/dimension_entities/destroy.json.jbuilder |
-| `update`        | /api/dimension_entities/:id | PUT/PATCH     | views/api/dimension_entities/update.json.jbuilder  |
+| **action name**   | **route**                                       | **HTTP verb** | **view name**                                      |
+|-------------------|-------------------------------------------------|---------------|----------------------------------------------------|
+| `dimension_index` | /api/dimension/:dimension_id/dimension_entities | GET           | views/api/dimension_entities/index.json.jbuilder   |
+| `entity_index`    | /api/entities/:entity_id/dimension_entities     | GET           | views/api/dimension_entities/index.json.jbuilder   |
+| `show`            | /api/dimension_entities/:id                     | GET           | views/api/dimension_entities/show.json.jbuilder    |
+| `create`          | /api/dimension_entities                         | POST          | views/api/dimension_entities/create.json.jbuilder  |
+| `destroy`         | /api/dimension_entities/:id                     | DELETE        | views/api/dimension_entities/destroy.json.jbuilder |
+| `update`          | /api/dimension_entities/:id                     | PUT/PATCH     | views/api/dimension_entities/update.json.jbuilder  |
 
 ### Notes
 
-We are only ever interested in the DimensionEntities for a particular entity, dimension, or role, so it doesn't make sense to have an index route.
+We are only ever interested in the DimensionEntities for a particular entity or dimension, so it doesn't make sense to have a general index route.
+
+<a name="realms_controller"/>
+
+## **`Api::RealmsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realms)
+
+| **action name** | **route**                        | **HTTP verb** | **view name**                          |
+|-----------------|----------------------------------|---------------|----------------------------------------|
+| `index`         | /api/clusters/:cluster_id/realms | GET           | views/api/realms/index.json.jbuilder   |
+| `show`          | /api/realms/:id                  | GET           | views/api/realms/show.json.jbuilder    |
+| `create`        | /api/realms                      | POST          | views/api/realms/create.json.jbuilder  |
+| `destroy`       | /api/realms/:id                  | DELETE        | views/api/realms/destroy.json.jbuilder |
+| `update`        | /api/realms/:id                  | PUT/PATCH     | views/api/realms/update.json.jbuilder  |
+
+### Notes
+
+Again, we don't need a general index route.
