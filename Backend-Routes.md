@@ -132,3 +132,10 @@ That title was about as interesting as this gets.
 - `POST /api/dimensions/:dimension_id/dimension_setting` - Create dimension settings
 - `DELETE /api/dimensions/:dimension_id/dimension_setting` - Delete dimension settings
 - `PUT/PATCH /api/dimensions/:dimension_id/dimension_setting` - Update dimension settings
+
+### [`dimension_entity_settings`](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_entity_settings_controller)
+
+- `GET /api/dimensions/:dimension_id/dimension_entity_setting` - Load up dimension entity settings
+- `POST /api/dimensions/:dimension_id/dimension_entity_setting` - Create dimension entity settings
+- `DELETE /api/dimensions/:dimension_id/dimension_entity_setting` - Delete dimension entity settings
+- `PUT/PATCH /api/dimensions/:dimension_id/dimension_entity_setting` - Update dimension entity settings
