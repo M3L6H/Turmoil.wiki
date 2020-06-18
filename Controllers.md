@@ -19,6 +19,7 @@ Yeah, they're rails controllers.
 - [PrivacyAndSafetiesController](#privacy_and_safeties_controller)
 - [AppSettingsController](#app_setting_controller)
 - [ConversationsController](#conversations_controller)
+- [EntityConversationsController](#entity_conversations_controller)
 
 <a name="entities_controller"/>
 
@@ -301,8 +302,27 @@ App settings are also a singular resource for the same reasons as outlined above
 | `show`          | /api/conversations/:id | GET           | views/api/conversations/show.json.jbuilder    |
 | `create`        | /api/conversations     | POST          | views/api/conversations/create.json.jbuilder  |
 | `destroy`       | /api/conversations/:id | DELETE        | views/api/conversations/destroy.json.jbuilder |
-| `update`        | /api/conversations/:id | PUT/PATCH     | views/api/conversations/update.json.jbuilder  |
 
 ### Notes
 
 We only ever are interested in conversations of the current entity, so although it doesn't look like it, our index route is not retrieving all the conversations from the database.
+
+We also never update a conversation, thus the lack of an update action.
+
+<a name="entity_conversations_controller"/>
+
+## **`Api::EntityConversationsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity_conversation)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Models#entity_conversation)
+
+| **action name** | **route**                                                | **HTTP verb** | **view name**                                        |
+|-----------------|----------------------------------------------------------|---------------|------------------------------------------------------|
+| `index`         | /api/conversations/:conversation_id/entity_conversations | GET           | views/api/entity_conversations/index.json.jbuilder   |
+| `create`        | /api/entity_conversations                                | POST          | views/api/entity_conversations/create.json.jbuilder  |
+| `destroy`       | /api/entity_conversations/:id                            | DELETE        | views/api/entity_conversations/destroy.json.jbuilder |
+
+### Notes
+
+We use the index route to find all the people in a conversation.
