@@ -10,6 +10,7 @@ Yeah, they're rails controllers.
 - [RolesController](#roles_controller)
 - [DimensionEntitiesController](#dimension_entities_controller)
 - [RealmsController](#realms_controller)
+- [ClustersController](#clusters_controller)
 
 <a name="entities_controller"/>
 
@@ -124,3 +125,23 @@ We are only ever interested in the DimensionEntities for a particular entity or 
 ### Notes
 
 Again, we don't need a general index route.
+
+<a name="clusters_controller"/>
+
+## **`Api::ClustersController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#cluster)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#clusters)
+
+| **action name** | **route**                              | **HTTP verb** | **view name**                            |
+|-----------------|----------------------------------------|---------------|------------------------------------------|
+| `index`         | /api/dimensions/:dimension_id/clusters | GET           | views/api/clusters/index.json.jbuilder   |
+| `show`          | /api/clusters/:id                      | GET           | views/api/clusters/show.json.jbuilder    |
+| `create`        | /api/clusters                          | POST          | views/api/clusters/create.json.jbuilder  |
+| `destroy`       | /api/clusters/:id                      | DELETE        | views/api/clusters/destroy.json.jbuilder |
+| `update`        | /api/clusters/:id                      | PUT/PATCH     | views/api/clusters/update.json.jbuilder  |
+
+### Notes
+
+Who needs general index routes anyway?
