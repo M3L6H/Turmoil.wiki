@@ -119,3 +119,9 @@ That title was about as interesting as this gets.
 - `GET /api/entities/:id` - Gets a single conversation
 - `POST /api/entities` - Create a conversation
 - `DELETE /api/entities/:id` - Delete a conversation
+
+### [`entity_conversations`](https://github.com/M3L6H/Chaos/wiki/Controllers#entity_conversations_controller)
+
+- `GET /api/conversations/:conversation_id/entity_conversations` - Get all the entities in a conversation
+- `POST /api/entity_conversations` - Add someone to a conversation
+- `DELETE /api/entity_conversations/:id` - Remove someone from a conversation
