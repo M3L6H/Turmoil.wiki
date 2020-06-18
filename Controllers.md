@@ -12,6 +12,8 @@ Yeah, they're rails controllers.
 - [RealmsController](#realms_controller)
 - [ClustersController](#clusters_controller)
 - [TextPermissionsController](#text_permissions_controller)
+- [VoicePermissionsController](#voice_permissions_controller)
+- [MissivesController](#missives_controller)
 
 <a name="entities_controller"/>
 
@@ -186,3 +188,24 @@ Although text permissions is a join table between realms and permissibles, we on
 ### Notes
 
 See the previous notes.
+
+<a name="missives_controller"/>
+
+## **`Api:MissivesController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#missive)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#missives)
+
+| **action name**      | **route**                                    | **HTTP verb** | **view name**                            |
+|----------------------|----------------------------------------------|---------------|------------------------------------------|
+| `realm_index`        | /api/realms/:realm_id/missives               | GET           | views/api/missives/index.json.jbuilder   |
+| `conversation_index` | /api/conversations/:conversation_id/missives | GET           | views/api/missives/index.json.jbuilder   |
+| `show`               | /api/missives/:id                            | GET           | views/api/missives/show.json.jbuilder    |
+| `create`             | /api/missives                                | POST          | views/api/missives/create.json.jbuilder  |
+| `destroy`            | /api/missives/:id                            | DELETE        | views/api/missives/destroy.json.jbuilder |
+| `update`             | /api/missives/:id                            | PUT/PATCH     | views/api/missives/update.json.jbuilder  |
+
+### Notes
+
+The index routes will need pagination.
