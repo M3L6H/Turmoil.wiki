@@ -139,3 +139,10 @@ That title was about as interesting as this gets.
 - `POST /api/dimensions/:dimension_id/dimension_entity_setting` - Create dimension entity settings
 - `DELETE /api/dimensions/:dimension_id/dimension_entity_setting` - Delete dimension entity settings
 - `PUT/PATCH /api/dimensions/:dimension_id/dimension_entity_setting` - Update dimension entity settings
+
+### [`realm_entity_settings`](https://github.com/M3L6H/Chaos/wiki/Controllers#realm_entity_settings_controller)
+
+- `GET /api/realms/:realm_id/realm_entity_setting` - Load up realm entity settings
+- `POST /api/realms/:realm_id/realm_entity_setting` - Create realm entity settings
+- `DELETE /api/realms/:realm_id/realm_entity_setting` - Delete realm entity settings
+- `PUT/PATCH /api/realms/:realm_id/realm_entity_setting` - Update realm entity settings
