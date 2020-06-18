@@ -21,6 +21,7 @@ Yeah, they're rails controllers.
 - [ConversationsController](#conversations_controller)
 - [EntityConversationsController](#entity_conversations_controller)
 - [DimensionSettingsController](#dimension_settings_controller)
+- [DimensionEntitySettingsController](#dimension_entity_settings_controller)
 
 <a name="entities_controller"/>
 
@@ -346,3 +347,22 @@ We use the index route to find all the people in a conversation.
 ### Notes
 
 This is a singular resource in the context of a dimension, thus the nested routes.
+
+<a name="dimension_entity_settings_controller"/>
+
+## **`Api::DimensionEntitySettingsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity_setting)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entity_settings)
+
+| **action name** | **route**                                              | **HTTP verb** | **view name**                                             |
+|-----------------|--------------------------------------------------------|---------------|-----------------------------------------------------------|
+| `show`          | /api/dimensions/:dimension_id/dimension_entity_setting | GET           | views/api/dimension_entity_settings/show.json.jbuilder    |
+| `create`        | /api/dimensions/:dimension_id/dimension_entity_setting | POST          | views/api/dimension_entity_settings/create.json.jbuilder  |
+| `destroy`       | /api/dimensions/:dimension_id/dimension_entity_setting | DELETE        | views/api/dimension_entity_settings/destroy.json.jbuilder |
+| `update`        | /api/dimensions/:dimension_id/dimension_entity_setting | PUT/PATCH     | views/api/dimension_entity_settings/update.json.jbuilder  |
+
+### Notes
+
+This is singular in the context of a dimension and the current user, thus the singular nested resource.
