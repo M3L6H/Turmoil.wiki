@@ -5,6 +5,7 @@ Yeah, they're rails controllers.
 ###### [Quintus Valerius Soranus was the first to do this](https://en.wikipedia.org/wiki/Table_of_contents)
 
 - [EntitiesController](#entities_controller)
+- [SessionsController](#sessions_controller)
 - [DimensionsController](#dimensions_controller)
 
 <a name="entities_controller"/>
@@ -27,9 +28,22 @@ Yeah, they're rails controllers.
 
 The `index` route will act as a search route (accepting query parameters).
 
+<a name="sessions_controller"/>
+
+## **`API::SessionsController`**
+
+| **action name** | **route**    | **HTTP verb** | **view name**                           |
+|-----------------|--------------|---------------|-----------------------------------------|
+| `create`        | /api/session | POST          | views/api/session/create.json.jbuilder  |
+| `destroy`       | /api/session | DELETE        | views/api/session/destroy.json.jbuilder |
+
+### Notes
+
+Just your run-of-the-mill sessions controller.
+
 <a name="dimensions_controller"/>
 
-## **`DimensionsController`**
+## **`API::DimensionsController`**
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension)
 
