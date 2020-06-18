@@ -14,6 +14,7 @@ Yeah, they're rails controllers.
 - [TextPermissionsController](#text_permissions_controller)
 - [VoicePermissionsController](#voice_permissions_controller)
 - [MissivesController](#missives_controller)
+- [SummonsesController](#summonses_controller)
 
 <a name="entities_controller"/>
 
@@ -203,9 +204,26 @@ See the previous notes.
 | `conversation_index` | /api/conversations/:conversation_id/missives | GET           | views/api/missives/index.json.jbuilder   |
 | `show`               | /api/missives/:id                            | GET           | views/api/missives/show.json.jbuilder    |
 | `create`             | /api/missives                                | POST          | views/api/missives/create.json.jbuilder  |
-| `destroy`            | /api/missives/:id                            | DELETE        | views/api/missives/destroy.json.jbuilder |
 | `update`             | /api/missives/:id                            | PUT/PATCH     | views/api/missives/update.json.jbuilder  |
 
 ### Notes
 
 The index routes will need pagination.
+
+<a name="summonses_controller"/>
+
+## **`Api::SummonsesController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#summons)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#summonses)
+
+| **action name** | **route**          | **HTTP verb** | **view name**                             |
+|-----------------|--------------------|---------------|-------------------------------------------|
+| `create`        | /api/summonses     | POST          | views/api/summonses/create.json.jbuilder  |
+| `destroy`       | /api/summonses/:id | DELETE        | views/api/summonses/destroy.json.jbuilder |
+| `update`        | /api/summonses/:id | PUT/PATCH     | views/api/summonses/update.json.jbuilder  |
+
+### Notes
+
+We don't bother display a list of summons links to the user. We also don't need a show action, since when a user is interacting with a summons, they will either be creating, updating, or deleting it.
