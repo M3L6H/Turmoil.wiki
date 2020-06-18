@@ -112,3 +112,10 @@ That title was about as interesting as this gets.
 - `POST /api/app_setting` - Create app settings
 - `DELETE /api/app_setting` - Delete app settings
 - `PUT/PATCH /api/app_setting` - Update app settings
+
+### [`conversations`](https://github.com/M3L6H/Chaos/wiki/Controllers#conversations_controller)
+
+- `GET /api/conversations` - Grabs all the conversations of _the current user_
+- `GET /api/entities/:id` - Gets a single conversation
+- `POST /api/entities` - Create a conversation
+- `DELETE /api/entities/:id` - Delete a conversation
