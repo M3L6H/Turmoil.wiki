@@ -56,8 +56,24 @@ That title was about as interesting as this gets.
 
 ### [`clusters`](https://github.com/M3L6H/Chaos/wiki/Controllers#clusters_controller)
 
-- `GET /api/dimensions/:dimensions_id/clusters` - For getting all the clusters in a dimension
+- `GET /api/dimensions/:dimension_id/clusters` - For getting all the clusters in a dimension
 - `GET /api/clusters/:id` - Getting cluster details
 - `POST /api/clusters` - Creating a cluster
 - `DELETE /api/clusters/:id` - Deleting a cluster
 - `PUT/PATCH /api/clusters/:id` - Update cluster information
+
+### [`text_permissions`](https://github.com/M3L6H/Chaos/wiki/Controllers#text_permissions_controller)
+
+- `GET /api/realms/:realm_id/text_permissions` - For getting all the text permissions of a realm
+- `GET /api/text_permissions/:id` - Getting text permission details
+- `POST /api/text_permissions` - Creating a text permission
+- `DELETE /api/text_permissions/:id` - Deleting a text permission 
+- `PUT/PATCH /api/text_permissions/:id` - Update text permission information
+
+### [`voice_permissions`](https://github.com/M3L6H/Chaos/wiki/Controllers#voice_permissions_controller)
+
+- `GET /api/realms/:realm_id/voice_permissions` - For getting all the voice permissions of a realm
+- `GET /api/voice_permissions/:id` - Getting voice permission details
+- `POST /api/voice_permissions` - Creating a voice permission
+- `DELETE /api/voice_permissions/:id` - Deleting a voice permission 
+- `PUT/PATCH /api/voice_permissions/:id` - Update voice permission information
