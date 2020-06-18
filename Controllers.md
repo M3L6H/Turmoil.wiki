@@ -16,7 +16,7 @@ Yeah, they're rails controllers.
 - [MissivesController](#missives_controller)
 - [SummonsesController](#summonses_controller)
 - [ComradesController](#comrades_controller)
-- [PrivacyAndSafetiesController](#privacy_and_safeties_controller]
+- [PrivacyAndSafetiesController](#privacy_and_safeties_controller)
 - [AppSettingsController](#app_setting_controller)
 
 <a name="entities_controller"/>
