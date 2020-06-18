@@ -31,7 +31,7 @@ That title was about as interesting as this gets.
 
 ### [`roles`](https://github.com/M3L6H/Chaos/wiki/Controllers#roles_controller)
 
-- `GET /api/roles` - Used for to get list of role names
+- `GET /api/roles` - Used to get list of role names
 - `GET /api/roles/:id` - Getting role details
 - `POST /api/roles` - Creating a new role
 - `DELETE /api/roles/:id` - Deleting a role
@@ -39,7 +39,17 @@ That title was about as interesting as this gets.
 
 ### [`dimension_entities`](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_entities_controller)
 
+- `GET /api/dimensions/:dimension_id/dimension_entities` - For getting all the entities in a dimension
+- `GET /api/entities/:entity_id/dimension_entities` - For getting all the dimensions an entity is in
 - `GET /api/dimension_entities/:id` - Getting dimension_entity details
 - `POST /api/dimension_entities` - Joining a dimension
 - `DELETE /api/dimension_entities/:id` - Leaving a dimension
 - `PUT/PATCH /api/dimension_entities/:id` - Update dimension_entity information
+
+### [`realms`](https://github.com/M3L6H/Chaos/wiki/Controllers#realms_controller)
+
+- `GET /api/clusters/:cluster_id/realms` - For getting all the realms in a cluster
+- `GET /api/realms/:id` - Getting realm details
+- `POST /api/realms` - Creating a realm
+- `DELETE /api/realms/:id` - Deleting a realm
+- `PUT/PATCH /api/realms/:id` - Update realm information
