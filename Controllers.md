@@ -20,6 +20,7 @@ Yeah, they're rails controllers.
 - [AppSettingsController](#app_setting_controller)
 - [ConversationsController](#conversations_controller)
 - [EntityConversationsController](#entity_conversations_controller)
+- [DimensionSettingsController](#dimension_settings_controller)
 
 <a name="entities_controller"/>
 
@@ -326,3 +327,22 @@ We also never update a conversation, thus the lack of an update action.
 ### Notes
 
 We use the index route to find all the people in a conversation.
+
+<a name="dimension_settings_controller"/>
+
+## **`Api::DimensionSettingsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_setting)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_settings)
+
+| **action name** | **route**                                       | **HTTP verb** | **view name**                                     |
+|-----------------|-------------------------------------------------|---------------|---------------------------------------------------|
+| `show`          | /api/dimensions/:dimension_id/dimension_setting | GET           | views/api/dimension_setting/show.json.jbuilder    |
+| `create`        | /api/dimensions/:dimension_id/dimension_setting | POST          | views/api/dimension_setting/create.json.jbuilder  |
+| `destroy`       | /api/dimensions/:dimension_id/dimension_setting | DELETE        | views/api/dimension_setting/destroy.json.jbuilder |
+| `update`        | /api/dimensions/:dimension_id/dimension_setting | PUT/PATCH     | views/api/dimension_setting/update.json.jbuilder  |
+
+### Notes
+
+This is a singular resource in the context of a dimension, thus the nested routes.
