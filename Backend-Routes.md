@@ -146,3 +146,9 @@ That title was about as interesting as this gets.
 - `POST /api/realms/:realm_id/realm_entity_setting` - Create realm entity settings
 - `DELETE /api/realms/:realm_id/realm_entity_setting` - Delete realm entity settings
 - `PUT/PATCH /api/realms/:realm_id/realm_entity_setting` - Update realm entity settings
+
+### [`reactions`](https://github.com/M3L6H/Chaos/wiki/Controllers#reactions_controller)
+
+- `POST /api/reactions` - React
+- `DELETE /api/reactions/:id` - Un-react
+- `PUT/PATCH /api/reactions/:id` - Change reaction
