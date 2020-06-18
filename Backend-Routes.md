@@ -53,3 +53,11 @@ That title was about as interesting as this gets.
 - `POST /api/realms` - Creating a realm
 - `DELETE /api/realms/:id` - Deleting a realm
 - `PUT/PATCH /api/realms/:id` - Update realm information
+
+### [`clusters`](https://github.com/M3L6H/Chaos/wiki/Controllers#clusters_controller)
+
+- `GET /api/dimensions/:dimensions_id/clusters` - For getting all the clusters in a dimension
+- `GET /api/clusters/:id` - Getting cluster details
+- `POST /api/clusters` - Creating a cluster
+- `DELETE /api/clusters/:id` - Deleting a cluster
+- `PUT/PATCH /api/clusters/:id` - Update cluster information
