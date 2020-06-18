@@ -23,6 +23,7 @@ Yeah, they're rails controllers.
 - [DimensionSettingsController](#dimension_settings_controller)
 - [DimensionEntitySettingsController](#dimension_entity_settings_controller)
 - [RealmEntitySettingsController](#realm_entity_settings_controller)
+- [ReactionsController](#reactions_controller)
 
 <a name="entities_controller"/>
 
@@ -386,3 +387,20 @@ This is singular in the context of a dimension and the current user, thus the si
 ### Notes
 
 See the previous notes.
+
+<a name="reactions_controller" />
+
+## **`Api::ReactionsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#reaction)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#reactions)
+
+| **action name** | **route**          | **HTTP verb** | **view name**                             |
+| `create`        | /api/reactions     | POST          | views/api/reactions/create.json.jbuilder  |
+| `destroy`       | /api/reactions/:id | DELETE        | views/api/reactions/destroy.json.jbuilder |
+| `update`        | /api/reactions/:id | PUT/PATCH     | views/api/reactions/update.json.jbuilder  |
+
+### Notes
+
+There's no need for show/index actions since these get displayed on the missives themselves.
