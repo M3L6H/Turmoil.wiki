@@ -16,6 +16,8 @@ Yeah, they're rails controllers.
 - [MissivesController](#missives_controller)
 - [SummonsesController](#summonses_controller)
 - [ComradesController](#comrades_controller)
+- [PrivacyAndSafetiesController](#privacy_and_safeties_controller]
+- [AppSettingsController](#app_setting_controller)
 
 <a name="entities_controller"/>
 
@@ -246,4 +248,40 @@ We don't bother display a list of summons links to the user. We also don't need 
 
 ### Notes
 
-We don't need a show action because we're only ever concerned with a friends list.
+We don't need a show action because we're only ever concerned with a comrades list.
+
+<a name="privacy_and_safeties_controller"/>
+
+## **`Api::PrivacyAndSafetiesController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#privacy_and_safety)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#privacy_and_safeties)
+
+| **action name** | **route**               | **HTTP verb** | **view name**                                      |
+|-----------------|-------------------------|---------------|----------------------------------------------------|
+| `show`          | /api/privacy_and_safety | GET           | views/api/privacy_and_safety/show.json.jbuilder    |
+| `create`        | /api/privacy_and_safety | POST          | views/api/privacy_and_safety/create.json.jbuilder  |
+| `destroy`       | /api/privacy_and_safety | DELETE        | views/api/privacy_and_safety/destroy.json.jbuilder |
+| `update`        | /api/privacy_and_safety | PUT/PATCH     | views/api/privacy_and_safety/update.json.jbuilder  |
+
+### Notes
+
+Because each entity only has one privacy and safety setting and entities cannot interact with other entity's privacy and safety, we can make it a singular resource.
+
+## **`AppSettingController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#app_setting)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#app_settings)
+
+| **action name** | **route**        | **HTTP verb** | **view name**                               |
+|-----------------|------------------|---------------|---------------------------------------------|
+| `show`          | /api/app_setting | GET           | views/api/app_setting/show.json.jbuilder    |
+| `create`        | /api/app_setting | POST          | views/api/app_setting/create.json.jbuilder  |
+| `destroy`       | /api/app_setting | DELETE        | views/api/app_setting/destroy.json.jbuilder |
+| `update`        | /api/app_setting | PUT/PATCH     | views/api/app_setting/update.json.jbuilder  |
+
+### Notes
+
+App settings are also a singular resource for the same reasons as outlined above.
