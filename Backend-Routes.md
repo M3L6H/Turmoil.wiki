@@ -77,3 +77,11 @@ That title was about as interesting as this gets.
 - `POST /api/voice_permissions` - Creating a voice permission
 - `DELETE /api/voice_permissions/:id` - Deleting a voice permission 
 - `PUT/PATCH /api/voice_permissions/:id` - Update voice permission information
+
+### [`missives`](https://github.com/M3L6H/Chaos/wiki/Controllers#missives_controller)
+
+- `GET /api/realms/:realm_id/missives` - For getting all the missives in a realm
+- `GET /api/conversations/:conversation_id/missives` - For getting all the missives in a conversation
+- `GET /api/missives/:id` - Getting missive details
+- `POST /api/missives` - Creating a missive 
+- `PUT/PATCH /api/missives/:id` - Edit a missive
