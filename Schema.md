@@ -28,6 +28,8 @@
 
 ## **`entities`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#entities_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity)
 
 Sometimes called "users" by the less enlightened.
@@ -68,6 +70,8 @@ Status describes an entity's online status.
 
 ## **`dimensions`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimensions_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension)
 
 Also known as servers in circles that are less- _chaotic_.
@@ -93,6 +97,8 @@ Also known as servers in circles that are less- _chaotic_.
 <a name="roles"/>
 
 ## **`roles`**
+
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#roles_controller)
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#role)
 
@@ -148,6 +154,8 @@ If a user does not have permissions for `all_mentions`, they will not be allowed
 
 ## **`dimension_entities`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_entities_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity)
 
 [Dimensional](#dimensions) fabric that anchors [entities](#entities) in place and shows them their place in the world.
@@ -183,6 +191,8 @@ If a dimension_entity is `temporary`, the [entity](#entities) is kicked when the
 <a name="realms"/>
 
 ## **`realms`**
+
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realms_controller)
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm)
 
@@ -220,6 +230,8 @@ Realms belong to [clusters](#clusters) which in turn belong to [dimensions](dime
 
 ## **`clusters`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#clusters_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#cluster)
 
 Groups of [realms](#realms) are called clusters. They are the chief way of keeping a [dimension](dimensions) organized.
@@ -246,6 +258,8 @@ If a cluster is marked as `private`, all [realms](#realms) inside it will inheri
 <a name="text_permissions"/>
 
 ## **`text_permissions`**
+
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#text_permissions_controller)
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#text_permission)
 
@@ -287,6 +301,8 @@ We use PostgreSQL's notion of ternary logic to manage our permissions. When any 
 
 ## **`voice_permissions`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#voice_permissions_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#voice_permission)
 
 Because _completely_ free speech is overrated...
@@ -325,6 +341,8 @@ See [the notes on text_permissions](#text_permission_notes).
 
 ## **`missives`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#missives_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#missive)
 
 Also known as messages for those not _in the know_.
@@ -356,6 +374,8 @@ Also known as messages for those not _in the know_.
 <a name="summonses"/>
 
 ## [**`summonses`**](https://www.merriam-webster.com/dictionary/summons)
+
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#summonses_controller)
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#summons)
 
@@ -396,6 +416,8 @@ When `max_uses` is null, it indicates that the summons can be used many times wi
 
 ## **`comrades`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#comrades_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#comrade)
 
 Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
@@ -423,6 +445,8 @@ Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 <a name="privacy_and_safeties"/>
 
 ## **`privacy_and_safeties`**
+
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#privacy_and_safeties_controller)
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#privacy_and_safety)
 
@@ -452,6 +476,8 @@ When `safe_direct_messaging` is `NULL`, it indicates that direct [missives](#mis
 <a name="app_settings"/>
 
 ## **`app_settings`**
+
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#app_setting_controller)
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#app_setting)
 
@@ -496,6 +522,8 @@ A ton of customization here. Most of these will not come into play until their c
 
 ## **`conversations`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#conversations_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#conversation)
 
 Because even amidst chaos, people can be civilized.
@@ -520,6 +548,8 @@ The conversations table works hand-in-hand with the [entity_conversations](#enti
 <a name="entity_conversations"/>
 
 ## **`entity_conversations`**
+
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#entity_conversations_controller)
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity_conversation)
 
@@ -546,6 +576,8 @@ While everyone in a direct messages group has equal rights and privileges, for t
 <a name="dimension_settings"/>
 
 ## **`dimension_settings`**
+
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_settings_controller)
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_setting)
 
@@ -580,6 +612,8 @@ Notify only mentions when set to true will only notify users of mentions (useful
 
 ## **`dimension_entity_settings`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_entity_settings_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity_setting)
 
 Occasionally [dimensions](#dimensions) need tweaking for the individual [entity](#entities), what can I say?
@@ -612,6 +646,8 @@ Technically this is a second join table between [dimensions](#dimensions) and [e
 
 ## **`realm_entity_settings`**
 
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realm_entity_settings_controller)
+
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm_entity_setting)
 
 Mainly takes care of muting [realms](#realms). Potentially can be expanded for dealing with notifications from mentions if I ever implement those.
@@ -638,6 +674,8 @@ Mainly takes care of muting [realms](#realms). Potentially can be expanded for d
 <a name="reactions"/>
 
 ## **`reactions`**
+
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#reactions_controller)
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#reaction)
 
