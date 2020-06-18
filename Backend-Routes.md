@@ -98,3 +98,17 @@ That title was about as interesting as this gets.
 - `POST /api/comrades` - Making a comrade request/adding a comrade
 - `DELETE /api/comrades/:id` - Unfriending
 - `PUT/PATCH /api/comrades/:id` - Blocking/unblocking a comrade
+
+### [`privacy_and_safeties`](https://github.com/M3L6H/Chaos/wiki/Controllers#privacy_and_safeties_controller)
+
+- `GET /api/privacy_and_safety` - Load up privacy and safety settings
+- `POST /api/privacy_and_safety` - Create privacy and safety settings
+- `DELETE /api/privacy_and_safety` - Delete privacy and safety settings
+- `PUT/PATCH /api/privacy_and_safety` - Update privacy and safety settings
+
+### [`app_settings`](https://github.com/M3L6H/Chaos/wiki/Controllers#app_settings_controller)
+
+- `GET /api/app_setting` - Load up app settings
+- `POST /api/app_setting` - Create app settings
+- `DELETE /api/app_setting` - Delete app settings
+- `PUT/PATCH /api/app_setting` - Update app settings
