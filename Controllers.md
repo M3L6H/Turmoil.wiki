@@ -15,6 +15,7 @@ Yeah, they're rails controllers.
 - [VoicePermissionsController](#voice_permissions_controller)
 - [MissivesController](#missives_controller)
 - [SummonsesController](#summonses_controller)
+- [ComradesController](#comrades_controller)
 
 <a name="entities_controller"/>
 
@@ -227,3 +228,22 @@ The index routes will need pagination.
 ### Notes
 
 We don't bother display a list of summons links to the user. We also don't need a show action, since when a user is interacting with a summons, they will either be creating, updating, or deleting it.
+
+<a name="comrades_controller"/>
+
+## **`Api::ComradesController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#comrade)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#comrades)
+
+| **action name** | **route**                         | **HTTP verb** | **view name**                            |
+|-----------------|-----------------------------------|---------------|------------------------------------------|
+| `index`         | /api/entities/:entity_id/comrades | GET           | views/api/comrades/index.json.jbuilder   |
+| `create`        | /api/comrades                     | POST          | views/api/comrades/create.json.jbuilder  |
+| `destroy`       | /api/comrades/:id                 | DELETE        | views/api/comrades/destroy.json.jbuilder |
+| `update`        | /api/comrades/:id                 | PUT/PATCH     | views/api/comrades/update.json.jbuilder  |
+
+### Notes
+
+We don't need a show action because we're only ever concerned with a friends list.
