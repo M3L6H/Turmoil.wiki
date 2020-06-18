@@ -28,3 +28,11 @@ That title was about as interesting as this gets.
 - `POST /api/dimensions` - Create dimension
 - `DELETE /api/dimensions/:id` - Delete dimension
 - `PUT/PATCH /api/dimensions/:id` - Update dimension information
+
+### [`roles`](https://github.com/M3L6H/Chaos/wiki/Controllers#roles_controller)
+
+- `GET /api/roles` - Used for to get list of role names
+- `GET /api/roles/:id` - Getting role details
+- `POST /api/roles` - Creating a new role
+- `DELETE /api/roles/:id` - Deleting a role
+- `PUT/PATCH /api/roles/:id` - Update role information
