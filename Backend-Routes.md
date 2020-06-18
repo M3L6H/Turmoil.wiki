@@ -125,3 +125,10 @@ That title was about as interesting as this gets.
 - `GET /api/conversations/:conversation_id/entity_conversations` - Get all the entities in a conversation
 - `POST /api/entity_conversations` - Add someone to a conversation
 - `DELETE /api/entity_conversations/:id` - Remove someone from a conversation
+
+### [`dimension_settings`](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_settings_controller)
+
+- `GET /api/dimensions/:dimension_id/dimension_setting` - Load up dimension settings
+- `POST /api/dimensions/:dimension_id/dimension_setting` - Create dimension settings
+- `DELETE /api/dimensions/:dimension_id/dimension_setting` - Delete dimension settings
+- `PUT/PATCH /api/dimensions/:dimension_id/dimension_setting` - Update dimension settings
