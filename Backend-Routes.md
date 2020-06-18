@@ -36,3 +36,10 @@ That title was about as interesting as this gets.
 - `POST /api/roles` - Creating a new role
 - `DELETE /api/roles/:id` - Deleting a role
 - `PUT/PATCH /api/roles/:id` - Update role information
+
+### [`dimension_entities`](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_entities_controller)
+
+- `GET /api/dimension_entities/:id` - Getting dimension_entity details
+- `POST /api/dimension_entities` - Joining a dimension
+- `DELETE /api/dimension_entities/:id` - Leaving a dimension
+- `PUT/PATCH /api/dimension_entities/:id` - Update dimension_entity information
