@@ -18,6 +18,7 @@ Yeah, they're rails controllers.
 - [ComradesController](#comrades_controller)
 - [PrivacyAndSafetiesController](#privacy_and_safeties_controller)
 - [AppSettingsController](#app_setting_controller)
+- [ConversationsController](#conversations_controller)
 
 <a name="entities_controller"/>
 
@@ -285,3 +286,23 @@ Because each entity only has one privacy and safety setting and entities cannot 
 ### Notes
 
 App settings are also a singular resource for the same reasons as outlined above.
+
+<a name="conversations_controller"/>
+
+## **`Api::ConversationsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#conversation)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#conversations)
+
+| **action name** | **route**              | **HTTP verb** | **view name**                                 |
+|-----------------|------------------------|---------------|-----------------------------------------------|
+| `index`         | /api/conversations     | GET           | views/api/conversations/index.json.jbuilder   |
+| `show`          | /api/conversations/:id | GET           | views/api/conversations/show.json.jbuilder    |
+| `create`        | /api/conversations     | POST          | views/api/conversations/create.json.jbuilder  |
+| `destroy`       | /api/conversations/:id | DELETE        | views/api/conversations/destroy.json.jbuilder |
+| `update`        | /api/conversations/:id | PUT/PATCH     | views/api/conversations/update.json.jbuilder  |
+
+### Notes
+
+We only ever are interested in conversations of the current entity, so although it doesn't look like it, our index route is not retrieving all the conversations from the database.
