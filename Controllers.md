@@ -22,6 +22,7 @@ Yeah, they're rails controllers.
 - [EntityConversationsController](#entity_conversations_controller)
 - [DimensionSettingsController](#dimension_settings_controller)
 - [DimensionEntitySettingsController](#dimension_entity_settings_controller)
+- [RealmEntitySettingsController](#realm_entity_settings_controller)
 
 <a name="entities_controller"/>
 
@@ -366,3 +367,22 @@ This is a singular resource in the context of a dimension, thus the nested route
 ### Notes
 
 This is singular in the context of a dimension and the current user, thus the singular nested resource.
+
+<a name="realm_entity_settings_controller"/>
+
+## **`Api::RealmEntitySettingsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm_entity_setting)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realm_entity_settings)
+
+| **action name** | **route**                                  | **HTTP verb** | **view name**                                         |
+|-----------------|--------------------------------------------|---------------|-------------------------------------------------------|
+| `show`          | /api/realms/:realm_id/realm_entity_setting | GET           | views/api/realm_entity_settings/show.json.jbuilder    |
+| `create`        | /api/realms/:realm_id/realm_entity_setting | POST          | views/api/realm_entity_settings/create.json.jbuilder  |
+| `destroy`       | /api/realms/:realm_id/realm_entity_setting | DELETE        | views/api/realm_entity_settings/destroy.json.jbuilder |
+| `update`        | /api/realms/:realm_id/realm_entity_setting | PUT/PATCH     | views/api/realm_entity_settings/update.json.jbuilder  |
+
+### Notes
+
+See the previous notes.
