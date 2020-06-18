@@ -85,3 +85,9 @@ That title was about as interesting as this gets.
 - `GET /api/missives/:id` - Getting missive details
 - `POST /api/missives` - Creating a missive 
 - `PUT/PATCH /api/missives/:id` - Edit a missive
+
+### [`summonses`](https://github.com/M3L6H/Chaos/wiki/Controllers#summonses_controller)
+
+- `POST /api/summonses` - Creating a summons
+- `DELETE /api/summonses/:id` - Deleting a summons
+- `PUT/PATCH /api/summonses/:id` - Update summons information
