@@ -91,3 +91,10 @@ That title was about as interesting as this gets.
 - `POST /api/summonses` - Creating a summons
 - `DELETE /api/summonses/:id` - Deleting a summons
 - `PUT/PATCH /api/summonses/:id` - Update summons information
+
+### [`comrades`](https://github.com/M3L6H/Chaos/wiki/Controllers#comrades_controller)
+
+- `GET /api/entities/:entity_id/comrades` - Getting comrades list
+- `POST /api/comrades` - Making a comrade request/adding a comrade
+- `DELETE /api/comrades/:id` - Unfriending
+- `PUT/PATCH /api/comrades/:id` - Blocking/unblocking a comrade
