@@ -15,6 +15,10 @@ Not that I used any of them, of course. b-baka
 
 - [Overview](https://guides.rubyonrails.org/active_storage_overview.html)
 
+## JBuilder
+
+- [Docs](https://github.com/rails/jbuilder)
+
 ## Redux
 
 - [Normalizing State](https://redux.js.org/recipes/structuring-reducers/normalizing-state-shape)
