@@ -6,6 +6,7 @@ Only **pandemonium** and **mayhem** abound here (and a healthy amount of _sass_)
 
 - [Backend Routes](Backend-Routes)
 - [Controllers](Controllers)
+- [Frontend Routes](Frontend-Routes)
 - [Models](Models)
 - [Resources](Resources)
 - [Schema](Schema)
