@@ -77,6 +77,7 @@ Also known as servers in circles that are less- _chaotic_.
 | `id`            |    integer    | not null, primary key          |
 | `name`          |     string    | not null, limit: 128           |
 | `entity_id`     |    integer    | not null, indexed, foreign key |
+| `public`        |    boolean    | not null, default: false       |
 | `created_at`    |    datetime   | not null                       |
 | `updated_at`    |    datetime   | not null                       |
 
