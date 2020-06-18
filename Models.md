@@ -75,6 +75,7 @@ It's my rails models. What else did you expect?
 | **column name** | **validations**                                                                 |
 |-----------------|---------------------------------------------------------------------------------|
 | `name`          | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars |
+| `public`        | inclusion: `{ in: [true, false] }`                                              |
 
 ### Associations
 
