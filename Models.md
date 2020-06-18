@@ -180,7 +180,7 @@ It's my rails models. What else did you expect?
 | `has_many`           | text_permissions      | realm_id        | TextPermission     | dependent: :destroy                   |
 | `has_many`           | voice_permissions     | realm_id        | VoicePermission    | dependent: :destroy                   |
 | `has_many`           | realm_entity_settings | realm_id        | RealmEntitySetting | dependent: :destroy                   |
-| `has_many            | missives              | messageable_id  | Missive            | dependent: :destroy, as: :messageable |
+| `has_many`           | missives              | messageable_id  | Missive            | dependent: :destroy, as: :messageable |
 
 <a name="cluster"/>
 
