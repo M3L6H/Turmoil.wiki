@@ -11,6 +11,7 @@ Yeah, they're rails controllers.
 - [DimensionEntitiesController](#dimension_entities_controller)
 - [RealmsController](#realms_controller)
 - [ClustersController](#clusters_controller)
+- [TextPermissionsController](#text_permissions_controller)
 
 <a name="entities_controller"/>
 
@@ -145,3 +146,43 @@ Again, we don't need a general index route.
 ### Notes
 
 Who needs general index routes anyway?
+
+<a name="text_permissions_controller"/>
+
+## **`Api::TextPermissionsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#text_permission)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#text_permissions)
+
+| **action name** | **route**                              | **HTTP verb** | **view name**                                    |
+|-----------------|----------------------------------------|---------------|--------------------------------------------------|
+| `index`         | /api/realms/:realm_id/text_permissions | GET           | views/api/text_permissions/index.json.jbuilder   |
+| `show`          | /api/text_permissions/:id              | GET           | views/api/text_permissions/show.json.jbuilder    |
+| `create`        | /api/text_permissions                  | POST          | views/api/text_permissions/create.json.jbuilder  |
+| `destroy`       | /api/text_permissions/:id              | DELETE        | views/api/text_permissions/destroy.json.jbuilder |
+| `update`        | /api/text_permissions/:id              | PUT/PATCH     | views/api/text_permissions/update.json.jbuilder  |
+
+### Notes
+
+Although text permissions is a join table between realms and permissibles, we only ever need to see all the permissions for a realm and not the other way around; thus we omit the alternate index route.
+
+<a name="text_permissions_controller"/>
+
+## **`Api::VoicePermissionsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#voice_permission)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#voice_permissions)
+
+| **action name** | **route**                               | **HTTP verb** | **view name**                                     |
+|-----------------|-----------------------------------------|---------------|---------------------------------------------------|
+| `index`         | /api/realms/:realm_id/voice_permissions | GET           | views/api/voice_permissions/index.json.jbuilder   |
+| `show`          | /api/voice_permissions/:id              | GET           | views/api/voice_permissions/show.json.jbuilder    |
+| `create`        | /api/voice_permissions                  | POST          | views/api/voice_permissions/create.json.jbuilder  |
+| `destroy`       | /api/voice_permissions/:id              | DELETE        | views/api/voice_permissions/destroy.json.jbuilder |
+| `update`        | /api/voice_permissions/:id              | PUT/PATCH     | views/api/voice_permissions/update.json.jbuilder  |
+
+### Notes
+
+See the previous notes.
