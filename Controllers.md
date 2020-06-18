@@ -7,6 +7,7 @@ Yeah, they're rails controllers.
 - [EntitiesController](#entities_controller)
 - [SessionsController](#sessions_controller)
 - [DimensionsController](#dimensions_controller)
+- [RolesController](#roles_controller)
 
 <a name="entities_controller"/>
 
@@ -60,3 +61,23 @@ Just your run-of-the-mill sessions controller.
 ### Notes
 
 The `index` route will double as a search route (accepting query parameters) and list public dimensions.
+
+<a name="roles_controller"/>
+
+## **`API::RolesController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#role)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#roles)
+
+| **action name** | **route**      | **HTTP verb** | **view name**                         |
+|-----------------|----------------|---------------|---------------------------------------|
+| `index`         | /api/roles     | GET           | views/api/roles/index.json.jbuilder   |
+| `show`          | /api/roles/:id | GET           | views/api/roles/show.json.jbuilder    |
+| `create`        | /api/roles     | POST          | views/api/roles/create.json.jbuilder  |
+| `destroy`       | /api/roles/:id | DELETE        | views/api/roles/destroy.json.jbuilder |
+| `update`        | /api/roles/:id | PUT/PATCH     | views/api/roles/update.json.jbuilder  |
+
+### Notes
+
+The index route is needed to get the list of roles for displaying in the dimension settings menu.
