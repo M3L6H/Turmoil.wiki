@@ -5,6 +5,7 @@ Yeah, they're rails controllers.
 ###### [Quintus Valerius Soranus was the first to do this](https://en.wikipedia.org/wiki/Table_of_contents)
 
 - [EntitiesController](#entities_controller)
+- [DimensionsController](#dimensions_controller)
 
 <a name="entities_controller"/>
 
@@ -24,4 +25,24 @@ Yeah, they're rails controllers.
 
 ### Notes
 
-The `index` route will double as a search route (accepting query parameters).
+The `index` route will act as a search route (accepting query parameters).
+
+<a name="dimensions_controller"/>
+
+## **`DimensionsController`**
+
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension)
+
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimensions)
+
+| **action name** | **route**           | **HTTP verb** | **view name**                              |
+|-----------------|---------------------|---------------|--------------------------------------------|
+| `index`         | /api/dimensions     | GET           | views/api/dimensions/index.json.jbuilder   |
+| `show`          | /api/dimensions/:id | GET           | views/api/dimensions/show.json.jbuilder    |
+| `create`        | /api/dimensions     | POST          | views/api/dimensions/create.json.jbuilder  |
+| `destroy`       | /api/dimensions/:id | DELETE        | views/api/dimensions/destroy.json.jbuilder |
+| `update`        | /api/dimensions/:id | PUT/PATCH     | views/api/dimensions/update.json.jbuilder  |
+
+### Notes
+
+The `index` route will double as a search route (accepting query parameters) and list public dimensions.
