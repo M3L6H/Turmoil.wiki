@@ -32,8 +32,6 @@
   - Entities can create roles for their dimensions to control other entities' permissions
   - Entities have their own settings to affect how they experience the app
 ### 9. (T + 10) Production README (07/02/2019, 0.5 days)
-### 10. (T + 11) Flex Time (07/03/2019, 1.5 days)
-  - Fix any last minute things
 
 ## Stretch Goals
 
