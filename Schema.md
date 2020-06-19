@@ -4,10 +4,10 @@
 
 ###### For the Lazy
 
-- [entities](#entities)
+- [beings](#beings)
 - [dimensions](#dimensions)
 - [roles](#roles)
-- [dimension_entities](#dimension_entities)
+- [dimension_beings](#dimension_beings)
 - [realms](#realms)
 - [clusters](#clusters)
 - [text permissions](#text_permissions)
@@ -18,19 +18,19 @@
 - [privacy_and_safeties](#privacy_and_safeties)
 - [app_settings](#app_settings)
 - [conversations](#conversations)
-- [entity_conversations](#entity_conversations)
+- [being_conversations](#being_conversations)
 - [dimension_settings](#dimension_settings)
-- [dimension_entity_settings](#dimension_entity_settings)
-- [realm_entity_settings](#realm_entity_settings)
+- [dimension_being_settings](#dimension_being_settings)
+- [realm_being_settings](#realm_being_settings)
 - [reactions](#reactions)
 
-<a name="entities"/>
+<a name="beings"/>
 
-## **`entities`**
+## **`beings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#entities_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#beings_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#being)
 
 Sometimes called "users" by the less enlightened.
 
@@ -62,9 +62,9 @@ Sometimes called "users" by the less enlightened.
 
 ### Notes
 
-[`ActiveStorage`]: Entities will also have a profile picture.
+[`ActiveStorage`]: Beings will also have a profile picture.
 
-Status describes an entity's online status.
+Status describes an being's online status.
 
 <a name="dimensions"/>
 
@@ -80,15 +80,15 @@ Also known as servers in circles that are less- _chaotic_.
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
 | `name`          |     string    | not null, limit: 128           |
-| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `being_id`     |    integer    | not null, indexed, foreign key |
 | `public`        |    boolean    | not null, default: false       |
 | `created_at`    |    datetime   | not null                       |
 | `updated_at`    |    datetime   | not null                       |
 
 ### Extra Saucy Details
 
-- index on `entity_id`
-- foreign key `entity_id` references the [**ruler** (creator/owner)](#entities) of the dimension
+- index on `being_id`
+- foreign key `being_id` references the [**ruler** (creator/owner)](#beings) of the dimension
 
 ### Notes
 
@@ -102,7 +102,7 @@ Also known as servers in circles that are less- _chaotic_.
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#role)
 
-It's what it says on the tin. [Entities](#entities) have functions in [dimensions](#dimensions). They get assigned roles to make sure they stay in their place.
+It's what it says on the tin. [Beings](#beings) have functions in [dimensions](#dimensions). They get assigned roles to make sure they stay in their place.
 
 Think moderators vs simple users.
 
@@ -150,15 +150,15 @@ A whole lot of configuration in here. **Most of it won't have any bearing until 
 
 If a user does not have permissions for `all_mentions`, they will not be allowed to send [missives](#missives) that contain @everyone, or @here mentions.
 
-<a name="dimension_entities"/>
+<a name="dimension_beings"/>
 
-## **`dimension_entities`**
+## **`dimension_beings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_entities_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_beings_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_being)
 
-[Dimensional](#dimensions) fabric that anchors [entities](#entities) in place and shows them their place in the world.
+[Dimensional](#dimensions) fabric that anchors [beings](#beings) in place and shows them their place in the world.
 
 Translation for peons \*eye roll\*: a joins table between users, servers, and [roles](#roles).
 
@@ -166,7 +166,7 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
 | `dimension_id`  |    integer    | not null, indexed, foreign key |
-| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `being_id`     |    integer    | not null, indexed, foreign key |
 | `role_id`       |     string    | indexed, foreign key           |
 | `nickname`      |     string    | not null, limit: 32            |
 | `temporary`     |    boolean    | not null, default: false       |
@@ -176,17 +176,17 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 
 ### Extra Sneaky Details
 
-- index on `[entity_id, dimension_id], unique: true`
+- index on `[being_id, dimension_id], unique: true`
 - index on `role_id`
-- foreign key `dimension_id` references the [dimension](#dimensions) of the dimension_entity
-- foreign key `entity_id` references the [entity](#entities) of the dimension_entity
-- foreign key `role_id` references the [role](#roles) of the dimension_entity
+- foreign key `dimension_id` references the [dimension](#dimensions) of the dimension_being
+- foreign key `being_id` references the [being](#beings) of the dimension_being
+- foreign key `role_id` references the [role](#roles) of the dimension_being
 
 ### Notes
 
-[Roles](#roles) are defined during server set up and keep track of the [entity's](#entities) permissions/power within the [dimension](#dimensions).
+[Roles](#roles) are defined during server set up and keep track of the [being's](#beings) permissions/power within the [dimension](#dimensions).
 
-If a dimension_entity is `temporary`, the [entity](#entities) is kicked when they disconnect (unless a role is assigned to them).
+If a dimension_being is `temporary`, the [being](#beings) is kicked when they disconnect (unless a role is assigned to them).
 
 <a name="realms"/>
 
@@ -204,7 +204,7 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 | `name`          |     string    | not null, limit: 128               |
 | `topic`         |      text     | not null, default: "", limit: 1024 |
 | `slowmode`      |    integer    | not null, default: 0               |
-| `entity_limit`  |    integer    | limit: 99                          |
+| `being_limit`  |    integer    | limit: 99                          |
 | `nsfw`          |    boolean    | not null, default: false           |
 | `cluster_id`    |    integer    | not null, indexed, foreign key     |
 | `type`          |     string    | not null, default: "text"          |
@@ -220,7 +220,7 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 
 `slowmode` is an integer representing a cooldown time in milliseconds between messages (applies to "text" channels only).
 
-`entity_limit` is an integer representing how many [entities](#entities) are allowed in the channel at once (applies to "voice" channels only). `NULL` implies no limit. **[Entities](#entities) with `move_members` permission ignore this limit and can move other users into the channel.**
+`being_limit` is an integer representing how many [beings](#beings) are allowed in the channel at once (applies to "voice" channels only). `NULL` implies no limit. **[Beings](#beings) with `move_members` permission ignore this limit and can move other users into the channel.**
 
 `type` distinguishes a channel between voice chat and text.
 
@@ -263,7 +263,7 @@ If a cluster is marked as `private`, all [realms](#realms) inside it will inheri
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#text_permission)
 
-To control those insane [entities](#entities) in your individual [realms](#realms).
+To control those insane [beings](#beings) in your individual [realms](#realms).
 
 | **column name**      | **data type** | **details**                    |
 |----------------------|:-------------:|--------------------------------|
@@ -287,13 +287,13 @@ To control those insane [entities](#entities) in your individual [realms](#realm
 
 - index on `[realm_id, permissible_id, permissible_type], unique: true`
 - foreign key `realm_id` references the [realm](#realms) the text_permission belongs to
-- foreign key `permissible_id` references the permissible model ([role](#roles), [entity](#entities)) the text_permission belongs to
+- foreign key `permissible_id` references the permissible model ([role](#roles), [being](#beings)) the text_permission belongs to
 
 <a name="text_permission_notes"/>
 
 ### Notes
 
-`permissible_id` and `permissible_type` describe whether these permissions are for all [entities](#entities) with a particular [role](#roles) or a particular [entity](#entities).
+`permissible_id` and `permissible_type` describe whether these permissions are for all [beings](#beings) with a particular [role](#roles) or a particular [being](#beings).
 
 We use PostgreSQL's notion of ternary logic to manage our permissions. When any of the fields are `NULL`, we default to the [dimension](#dimensions)'s permissions.
 
@@ -331,7 +331,7 @@ Because _completely_ free speech is overrated...
 
 - index on `[realm_id, permissible_id, permissible_type], unique: true`
 - foreign key `realm_id` references the [realm](#realms) the voice_permission belongs to
-- foreign key `permissible_id` references the permissible model ([role](#roles), [entity](#entities)) the voice_permission belongs to
+- foreign key `permissible_id` references the permissible model ([role](#roles), [being](#beings)) the voice_permission belongs to
 
 ### Notes
 
@@ -350,7 +350,7 @@ Also known as messages for those not _in the know_.
 | **column name**    | **data type** | **details**                    |
 |--------------------|:-------------:|--------------------------------|
 | `id`               |    integer    | not null, primary key          |
-| `entity_id`        |    integer    | not null, indexed, foreign key |
+| `being_id`        |    integer    | not null, indexed, foreign key |
 | `messageable_id`   |    integer    | not null, indexed, foreign key |
 | `messageable_type` |     string    | not null                       |
 | `body`             |      text     | not null                       |
@@ -360,16 +360,16 @@ Also known as messages for those not _in the know_.
 
 ### Extra Wonky Details
 
-- index on `entity_id`
+- index on `being_id`
 - index on `messageable_id`
-- foreign key `entity_id` references the [entity](#entities) who authored the missive
+- foreign key `being_id` references the [being](#beings) who authored the missive
 - foreign key `messageable_id` references the messageable model ([realm](#realms), [conversation](#conversations)) the missive was directed to
 
 ### Notes
 
 [`ActiveStorage`]: missives could potentially have a file upload in them
 
-`messageable_id` and `messageable_type` are used for polymorphic associations. This is because missives can be sent either in text [realms](#realms) or directly between [entities](#entities) through [conversations](#conversations).
+`messageable_id` and `messageable_type` are used for polymorphic associations. This is because missives can be sent either in text [realms](#realms) or directly between [beings](#beings) through [conversations](#conversations).
 
 <a name="summonses"/>
 
@@ -426,7 +426,7 @@ Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
 | `comrade_id`    |    integer    | not null, indexed, foreign key |
-| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `being_id`     |    integer    | not null, indexed, foreign key |
 | `blocked`       |    boolean    | not null, default: false       |
 | `pending`       |    boolean    | not null, default: true        |
 | `created_at`    |    datetime   | not null                       |
@@ -434,13 +434,13 @@ Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 
 ### Extra Zany Details
 
-- index on `[comrade_id, entity_id], unique: true`
-- foreign key `comrade_id` references the [entity](#entities) the entity has a relationship with
-- foreign key `entity_id` references the [entity](#entities) that "owns" this relationship
+- index on `[comrade_id, being_id], unique: true`
+- foreign key `comrade_id` references the [being](#beings) the being has a relationship with
+- foreign key `being_id` references the [being](#beings) that "owns" this relationship
 
 ### Notes
 
-`comrade_id` represents the [entity](#entities) that `entity_id` is comrades with. Since comrades is clearly a two-way relationship, this means there will be "duplicated data" in the sense that we will have two entries in the comrades table for every relationship. However, because our comrades table keeps track of more than just relationship status (namely `blocked` and `pending`) which are one-way relationships, this ends up not being so redundant after all.
+`comrade_id` represents the [being](#beings) that `being_id` is comrades with. Since comrades is clearly a two-way relationship, this means there will be "duplicated data" in the sense that we will have two entries in the comrades table for every relationship. However, because our comrades table keeps track of more than just relationship status (namely `blocked` and `pending`) which are one-way relationships, this ends up not being so redundant after all.
 
 <a name="privacy_and_safeties"/>
 
@@ -455,7 +455,7 @@ I got nothing on this one chief.
 | **column name**                    | **data type** | **details**                            |
 |------------------------------------|:-------------:|----------------------------------------|
 | `id`                               |    integer    | not null, primary key                  |
-| `entity_id`                        |    integer    | not null, indexed, unique, foreign key |
+| `being_id`                        |    integer    | not null, indexed, unique, foreign key |
 | `safe_direct_messaging`            |    boolean    |                                        |
 | `direct_msgs_from_dimension_mmbrs` |    boolean    | not null, default: true                |
 | `add_as_friend_everyone`           |    boolean    | not null, default: true                |
@@ -466,8 +466,8 @@ I got nothing on this one chief.
 
 ### Extra Moldy Details
 
-- index on `entity_id, unique: true`
-- foreign key `entity_id` references the [entity](#entities) this privacy_and_safety object is for
+- index on `being_id, unique: true`
+- foreign key `being_id` references the [being](#beings) this privacy_and_safety object is for
 
 ### Notes
 
@@ -486,7 +486,7 @@ I'm getting tired... 😪
 | **column name**          | **data type** | **details**                            |
 |--------------------------|:-------------:|----------------------------------------|
 | `id`                     |    integer    | not null, primary key                  |
-| `entity_id`              |    integer    | not null, indexed, unique, foreign key |
+| `being_id`              |    integer    | not null, indexed, unique, foreign key |
 | `voice_input_device`     |     string    | not null, default: "default"           |
 | `voice_output_device`    |     string    | not null, default: "default"           |
 | `input_volume`           |     float     | not null, default: 1.0                 |
@@ -511,8 +511,8 @@ I'm getting tired... 😪
 
 ### Extra Crunchy Details
 
-- index on `entity_id, unique: true`
-- foreign key `entity_id` references the [entity](#entities) this app_settings object is for
+- index on `being_id, unique: true`
+- foreign key `being_id` references the [being](#beings) this app_settings object is for
 
 ### Notes
 
@@ -531,47 +531,47 @@ Because even amidst chaos, people can be civilized.
 | **column name** | **data type** | **details**                    |
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
-| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `being_id`     |    integer    | not null, indexed, foreign key |
 | `type`          |     string    | not null, default: "text"      |
 | `created_at`    |    datetime   | not null                       |
 | `updated_at`    |    datetime   | not null                       |
 
 ### Extra Flirty Details
 
-- index on `entity_id`
-- foreign key `entity_id` references the [entity](#entities) that owns this conversation
+- index on `being_id`
+- foreign key `being_id` references the [being](#beings) that owns this conversation
 
 ### Notes
 
-The conversations table works hand-in-hand with the [entity_conversations](#entity_conversations) table to create direct message relationships.
+The conversations table works hand-in-hand with the [being_conversations](#being_conversations) table to create direct message relationships.
 
-<a name="entity_conversations"/>
+<a name="being_conversations"/>
 
-## **`entity_conversations`**
+## **`being_conversations`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#entity_conversations_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#being_conversations_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity_conversation)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#being_conversation)
 
-Your classic join table between [entities](#entities) and their conversations [conversations](#conversations).
+Your classic join table between [beings](#beings) and their conversations [conversations](#conversations).
 
 | **column name**   | **data type** | **details**                    |
 |-------------------|:-------------:|--------------------------------|
 | `id`              |    integer    | not null, primary key          |
-| `entity_id`       |    integer    | not null, indexed, foreign key |
+| `being_id`       |    integer    | not null, indexed, foreign key |
 | `conversation_id` |    integer    | not null, indexed, foreign key |
 | `created_at`      |    datetime   | not null                       |
 | `updated_at`      |    datetime   | not null                       |
 
 ### Extra Deadly Details
 
-- index on `[entity_id, conversation_id], unique: true`
-- foreign key `entity_id` references the [entity](#entities) this entity_conversation belongs to
-- foreign key `conversation_id` references the [conversation](#conversations) this entity_conversation belongs to
+- index on `[being_id, conversation_id], unique: true`
+- foreign key `being_id` references the [being](#beings) this being_conversation belongs to
+- foreign key `conversation_id` references the [conversation](#conversations) this being_conversation belongs to
 
 ### Notes
 
-While everyone in a direct messages group has equal rights and privileges, for the sake of the database, the [entity](#entities) who initiated the [conversation](#conversations) will own it, and all other participants will be tracked through entity_conversations.
+While everyone in a direct messages group has equal rights and privileges, for the sake of the database, the [being](#beings) who initiated the [conversation](#conversations) will own it, and all other participants will be tracked through being_conversations.
 
 <a name="dimension_settings"/>
 
@@ -608,20 +608,20 @@ General settings for the aspiring dimension.
 
 Notify only mentions when set to true will only notify users of mentions (useful for public channels which can get very hectic).
 
-<a name="dimension_entity_settings"/>
+<a name="dimension_being_settings"/>
 
-## **`dimension_entity_settings`**
+## **`dimension_being_settings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_entity_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_being_settings_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity_setting)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_being_setting)
 
-Occasionally [dimensions](#dimensions) need tweaking for the individual [entity](#entities), what can I say?
+Occasionally [dimensions](#dimensions) need tweaking for the individual [being](#beings), what can I say?
 
 | **column name**                   | **data type** | **details**                    |
 |-----------------------------------|:-------------:|--------------------------------|
 | `id`                              |    integer    | not null, primary key          |
-| `entity_id`                       |    integer    | not null, indexed, foreign key |
+| `being_id`                       |    integer    | not null, indexed, foreign key |
 | `dimension_id`                    |    integer    | not null, indexed, foreign key |
 | `allow_msgs_from_dimension_mmbrs` |    boolean    | not null                       |
 | `hide_muted_realms`               |    boolean    | not null                       |
@@ -630,8 +630,8 @@ Occasionally [dimensions](#dimensions) need tweaking for the individual [entity]
 
 ### Extra Racy Details
 
-- index on `[entity_id, dimension_id], unique: true`
-- foreign key `entity_id` references the [entity](#entities) this dimension_setting belongs to
+- index on `[being_id, dimension_id], unique: true`
+- foreign key `being_id` references the [being](#beings) this dimension_setting belongs to
 - foreign key `dimension_id` references the [dimension](#dimensions) this dimension_setting belongs to
 
 ### Notes
@@ -640,22 +640,22 @@ Occasionally [dimensions](#dimensions) need tweaking for the individual [entity]
 
 `hide_muted_realms` should have its default value taken from the corresponding [app_setting](#app_settings) setting.
 
-Technically this is a second join table between [dimensions](#dimensions) and [entities](#entities), but it makes sense to separate this from [dimension_entities](#dimension_entities), since they contain fundamentally different data.
+Technically this is a second join table between [dimensions](#dimensions) and [beings](#beings), but it makes sense to separate this from [dimension_beings](#dimension_beings), since they contain fundamentally different data.
 
-<a name="realm_entity_settings"/>
+<a name="realm_being_settings"/>
 
-## **`realm_entity_settings`**
+## **`realm_being_settings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realm_entity_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realm_being_settings_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm_entity_setting)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm_being_setting)
 
 Mainly takes care of muting [realms](#realms). Potentially can be expanded for dealing with notifications from mentions if I ever implement those.
 
 | **column name** | **data type** | **details**                    |
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
-| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `being_id`     |    integer    | not null, indexed, foreign key |
 | `realm_id`      |    integer    | not null, indexed, foreign key |
 | `muted`         |    integer    | not null, default: 0           |
 | `created_at`    |    datetime   | not null                       |
@@ -663,8 +663,8 @@ Mainly takes care of muting [realms](#realms). Potentially can be expanded for d
 
 ### Extra Murky Details
 
-- index on `[entity_id, realm_id], unique: true`
-- foreign key `entity_id` references the [entity](#entities) this realm_setting belongs to
+- index on `[being_id, realm_id], unique: true`
+- foreign key `being_id` references the [being](#beings) this realm_setting belongs to
 - foreign key `realm_id` references the [realm](#realms) this realm_setting belongs to
 
 ### Notes
@@ -679,12 +679,12 @@ Mainly takes care of muting [realms](#realms). Potentially can be expanded for d
 
 ###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#reaction)
 
-Reactions are responses to [missives](#missives) by [entities](#entities) too lazy to type.
+Reactions are responses to [missives](#missives) by [beings](#beings) too lazy to type.
 
 | **column name** | **data type** | **details**                    |
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
-| `entity_id`     |    integer    | not null, indexed, foreign key |
+| `being_id`     |    integer    | not null, indexed, foreign key |
 | `missive_id`    |    integer    | not null, indexed, foreign key |
 | `content`       |     string    | not null                       |
 | `created_at`    |    datetime   | not null                       |
@@ -692,8 +692,8 @@ Reactions are responses to [missives](#missives) by [entities](#entities) too la
 
 ### Extra Wobbly Details
 
-- index on `[entity_id, missive_id], unique: true`
-- foreign key `entity_id` references the [entity](#entities) that created this reaction
+- index on `[being_id, missive_id], unique: true`
+- foreign key `being_id` references the [being](#beings) that created this reaction
 - foreign key `missive_id` references the [missive](#missives) that was reacted to
 
 ### Notes
