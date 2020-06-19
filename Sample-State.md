@@ -14,19 +14,7 @@
         textableId: 3,
         textableType: "Realm",
         privacyAndSafetyId: 1,
-        appSettingId: 1,
-        dimensionIds: [1, 2, 3, ...],
-        dimensionEntityIds: [1, 2, 3, ...],
-        textPermissionIds: [1, 2, 3, ...],
-        voicePermissionIds: [1, 2, 3, ...],
-        missiveIds: [1, 2, 3, ...],
-        comradeIds: [1, 2, 3, ...],
-        comradeEntityIds: [1, 2, 3, ...],
-        conversationIds: [1, 2, 3, ...],
-        entityConversationIds: [1, 2, 3, ...],
-        dimensionEntitySettingIds: [1, 2, 3, ...],
-        realmEntitySettingIds: [1, 2, 3, ...],
-        reactionIds: [1, 2, 3, ...]
+        appSettingId: 1
       },
       ...
     },
@@ -35,21 +23,22 @@
         id: 1,
         name: "Test Dimension",
         entityId: 1,
-        dimensionSettingId: 1,
-        roleIds: [1, 2, 3, ...],
-        dimensionEntityIds: [1, 2, 3, ...],
-        clusterIds: [1, 2, 3, ...],
-        summonsIds: [1, 2, 3, ...],
-        dimensionEntitySettingIds: [1, 2, 3, ...]
+        dimensionSettingId: 1
       },
       ...
     },
-    roles: {
+    clusters: {
       1: {
         id: 1,
-        name: "everyone",
-        dimension_id: 1,
-        administrator: false,
+        name: "Text Channels"
+      }
+    }
+    realms: {
+      1: {
+        id: 1,
+        name: "General",
+        cluster_id: 1,
+        topic: "General chat. Keep it friendly",
         ...
       },
       ...
@@ -69,7 +58,17 @@
     ...
   },
   ui: {
-    loading: true/false
+    loading: false,
+    modals: {
+      invite: {
+        open: false
+      },
+      addFriend: {
+        open: true
+      },
+      ...
+    },
+    ...
   },
   errors: {
     login: ["Incorrect username and/or password", ...],
