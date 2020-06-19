@@ -4,10 +4,10 @@ It's my rails models. What else did you expect?
 
 ###### this will be long, so here you go
 
-- [Entity](#entity)
+- [Being](#being)
 - [Dimension](#dimension)
 - [Role](#role)
-- [DimensionEntity](#dimension_entity)
+- [DimensionBeing](#dimension_being)
 - [Realm](#realm)
 - [Cluster](#cluster)
 - [TextPermission](#text_permission)
@@ -18,19 +18,19 @@ It's my rails models. What else did you expect?
 - [PrivacyAndSafety](#privacy_and_safety)
 - [AppSetting](#app_setting)
 - [Conversation](#conversation)
-- [EntityConversation](#entity_conversation)
+- [BeingConversation](#being_conversation)
 - [DimensionSetting](#dimension_setting)
-- [DimensionEntitySetting](#dimension_entity_setting)
-- [RealmEntitySetting](#realm_entity_setting)
+- [DimensionBeingSetting](#dimension_being_setting)
+- [RealmBeingSetting](#realm_being_setting)
 - [Reaction](#reaction)
 
-<a name="entity"/>
+<a name="being"/>
 
-## **`Entity`**
+## **`Being`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#entities_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#beings_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#entities)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#beings)
 
 ### Validations
 
@@ -50,20 +50,20 @@ It's my rails models. What else did you expect?
 |----------------------|---------------------------|-----------------|------------------------|---------------------------------------|
 | `belongs_to`         | voiceable                 | voiceable_id    | voiceable_type         | optional: true, polymorphic: true     |
 | `belongs_to`         | textable                  | textable_id     | textable_type          | optional: true, polymorphic: true     |
-| `has_one`            | privacy_and_safety        | entity_id       | PrivacyAndSafety       | dependent: :destroy                   |
-| `has_one`            | app_setting               | entity_id       | AppSetting             | dependent: :destroy                   |
-| `has_many`           | dimensions                | entity_id       | Dimension              | dependent: :restrict_with_exception   |
-| `has_many`           | dimension_entities        | entity_id       | DimensionEntity        | dependent: :destroy                   |
+| `has_one`            | privacy_and_safety        | being_id       | PrivacyAndSafety       | dependent: :destroy                   |
+| `has_one`            | app_setting               | being_id       | AppSetting             | dependent: :destroy                   |
+| `has_many`           | dimensions                | being_id       | Dimension              | dependent: :restrict_with_exception   |
+| `has_many`           | dimension_beings        | being_id       | DimensionBeing        | dependent: :destroy                   |
 | `has_many`           | text_permissions          | permissible_id  | TextPermission         | dependent: :destroy, as: :permissible |
 | `has_many`           | voice_permissions         | permissible_id  | VoicePermission        | dependent: :destroy, as: :permissible |
-| `has_many`           | missives                  | entity_id       | Missive                | as: :messageable                      |
-| `has_many`           | comrades                  | entity_id       | Comrade                | dependent: :destroy                   |
-| `has_many`           | comrade_entities          | comrade_id      | Comrade                | dependent: :destroy                   |
-| `has_many`           | conversations             | entity_id       | Conversation           | dependent: :destroy                   |
-| `has_many`           | entity_conversations      | entity_id       | EntityConversation     | dependent: :destroy                   |
-| `has_many`           | dimension_entity_settings | entity_id       | DimensionEntitySetting | dependent: :destroy                   |
-| `has_many`           | realm_entity_settings     | entity_id       | RealmEntitySetting     | dependent: :destroy                   |
-| `has_many`           | reactions                 | entity_id       | Reaction               |                                       |
+| `has_many`           | missives                  | being_id       | Missive                | as: :messageable                      |
+| `has_many`           | comrades                  | being_id       | Comrade                | dependent: :destroy                   |
+| `has_many`           | comrade_beings          | comrade_id      | Comrade                | dependent: :destroy                   |
+| `has_many`           | conversations             | being_id       | Conversation           | dependent: :destroy                   |
+| `has_many`           | being_conversations      | being_id       | BeingConversation     | dependent: :destroy                   |
+| `has_many`           | dimension_being_settings | being_id       | DimensionBeingSetting | dependent: :destroy                   |
+| `has_many`           | realm_being_settings     | being_id       | RealmBeingSetting     | dependent: :destroy                   |
+| `has_many`           | reactions                 | being_id       | Reaction               |                                       |
 | `has_one_attached`   | avatar                    |                 |                        |                                       |
 
 <a name="dimension"/>
@@ -85,13 +85,13 @@ It's my rails models. What else did you expect?
 
 | **association type** | **association name**      | **foreign key** | **class name**         | **options**         |
 |----------------------|---------------------------|-----------------|------------------------|---------------------|
-| `belongs_to`         | entity                    | entity_id       | Entity                 |                     |
+| `belongs_to`         | being                    | being_id       | Being                 |                     |
 | `has_one`            | dimension_setting         | dimension_id    | DimensionSetting       | dependent: :destroy |
 | `has_many`           | roles                     | dimension_id    | Role                   | dependent: :destroy |
-| `has_many`           | dimension_entities        | dimension_id    | DimensionEntity        | dependent: :destroy |
+| `has_many`           | dimension_beings        | dimension_id    | DimensionBeing        | dependent: :destroy |
 | `has_many`           | clusters                  | dimension_id    | Cluster                | dependent: :destroy |
 | `has_many`           | summonses                 | dimension_id    | Summons                | dependent: :destroy |
-| `has_many`           | dimension_entity_settings | dimension_id    | DimensionEntitySetting | dependent: :destroy |
+| `has_many`           | dimension_being_settings | dimension_id    | DimensionBeingSetting | dependent: :destroy |
 | `has_one_attached`   | icon                      |                 |                        |                     |
 
 <a name="role"/>
@@ -136,17 +136,17 @@ It's my rails models. What else did you expect?
 | **association type** | **association name** | **foreign key** | **class name**  | **options**                           |
 |----------------------|----------------------|-----------------|-----------------|---------------------------------------|
 | `belongs_to`         | dimension            | dimension_id    | Dimension       |                                       |
-| `has_many`           | dimension_entities   | role_id         | DimensionEntity | dependent: :restrict_with_exception   |
+| `has_many`           | dimension_beings   | role_id         | DimensionBeing | dependent: :restrict_with_exception   |
 | `has_many`           | text_permissions     | permissible_id  | TextPermission  | dependent: :destroy, as: :permissible |
 | `has_many`           | voice_permissions    | permissible_id  | VoicePermission | dependent: :destroy, as: :permissible |
 
-<a name="dimension_entity"/>
+<a name="dimension_being"/>
 
-## **`DimensionEntity`**
+## **`DimensionBeing`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_entities_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_beings_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entities)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_beings)
 
 ### Validations
 
@@ -155,14 +155,14 @@ It's my rails models. What else did you expect?
 | `nickname`      | presence: `true`, length: `{ in: 5..32 }`, does not include restricted chars |
 | `temporary`     | inclusion: `{ in: [true, false] }`                                           |
 | `banned`        | inclusion: `{ in: [true, false] }`                                           |
-| `entity_id`     | uniqueness: `{ scope: :dimension_id }`                                       |
+| `being_id`     | uniqueness: `{ scope: :dimension_id }`                                       |
 
 ### Associations
 
 | **association type** | **association name** | **foreign key** | **class name** | **options**    |
 |----------------------|----------------------|-----------------|----------------|----------------|
 | `belongs_to`         | dimension            | dimension_id    | Dimension      |                |
-| `belongs_to`         | entity               | entity_id       | Entity         |                |
+| `belongs_to`         | being               | being_id       | Being         |                |
 | `belongs_to`         | role                 | role_id         | Role           | optional: true |
 
 ## **`Realm`**
@@ -178,7 +178,7 @@ It's my rails models. What else did you expect?
 | `name`          | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars                     |
 | `topic`         | presence: `true`, length: `{ maximum: 1024 }`                                                       |
 | `slowmode`      | presence: `true`                                                                                    |
-| `entity_limit`  | numericality: `{ allow_nil: true, less_than: 100, greater_than: 0, only_integer: true }`            |
+| `being_limit`  | numericality: `{ allow_nil: true, less_than: 100, greater_than: 0, only_integer: true }`            |
 | `nsfw`          | inclusion: `{ in: [true, false] }`                                                                  |
 | `type`          | presence: `true`, inclusion: `{ in: %w(text voice) }`                                               |
 
@@ -189,7 +189,7 @@ It's my rails models. What else did you expect?
 | `belongs_to`         | cluster               | cluster_id      | Cluster            |                                       |
 | `has_many`           | text_permissions      | realm_id        | TextPermission     | dependent: :destroy                   |
 | `has_many`           | voice_permissions     | realm_id        | VoicePermission    | dependent: :destroy                   |
-| `has_many`           | realm_entity_settings | realm_id        | RealmEntitySetting | dependent: :destroy                   |
+| `has_many`           | realm_being_settings | realm_id        | RealmBeingSetting | dependent: :destroy                   |
 | `has_many`           | missives              | messageable_id  | Missive            | dependent: :destroy, as: :messageable |
 
 <a name="cluster"/>
@@ -227,7 +227,7 @@ It's my rails models. What else did you expect?
 
 | **column name**    | **validations**                                               |
 |--------------------|---------------------------------------------------------------|
-| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Entity) }`        |
+| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Being) }`        |
 | `realm_id`         | uniqueness: `{ scope: [:permissible_id, :permissible_type] }` |
 
 ### Associations
@@ -249,7 +249,7 @@ It's my rails models. What else did you expect?
 
 | **column name**    | **validations**                                               |
 |--------------------|---------------------------------------------------------------|
-| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Entity) }`        |
+| `permissible_type` | presence: `true`, inclusion: `{ in: %w(Role Being) }`        |
 | `realm_id`         | uniqueness: `{ scope: [:permissible_id, :permissible_type] }` |
 
 ### Associations
@@ -279,7 +279,7 @@ It's my rails models. What else did you expect?
 
 | **association type** | **association name** | **foreign key** | **class name**   | **options**         |
 |----------------------|----------------------|-----------------|------------------|---------------------|
-| `belongs_to`         | entity               | entity_id       | Entity           |                     |
+| `belongs_to`         | being               | being_id       | Being           |                     |
 | `belongs_to`         | messageable          | messageable_id  | messageable_type | polymorphic: true   |
 | `has_many`           | reactions            | missive_id      | Reaction         | dependent: :destroy |
 | `has_many_attached`  | files                |                 |                  |                     |
@@ -321,14 +321,14 @@ Yes, _summons_ is singular.
 |-----------------|-------------------------------------|
 | `blocked`       | inclusion: `{ in: [true, false] }`  |
 | `pending`       | inclusion: `{ in: [true, false] }`  |
-| `comrade_id`    | uniqueness: `{ scope: :entity_id }` |
+| `comrade_id`    | uniqueness: `{ scope: :being_id }` |
 
 ### Associations
 
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
-| `belongs_to`         | comrade              | comrade_id      | Entity         |             |
-| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | comrade              | comrade_id      | Being         |             |
+| `belongs_to`         | being               | being_id       | Being         |             |
 
 <a name="privacy_and_safety"/>
 
@@ -346,13 +346,13 @@ Yes, _summons_ is singular.
 | `add_as_friend_everyone`           | inclusion: `{ in: [true, false] }` |
 | `add_as_friend_f_of_f`             | inclusion: `{ in: [true, false] }` |
 | `add_as_friend_server_mmbrs`       | inclusion: `{ in: [true, false] }` |
-| `entity_id`                        | uniqueness: `true`                 |
+| `being_id`                        | uniqueness: `true`                 |
 
 ### Associations
 
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
-| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | being               | being_id       | Being         |             |
 
 <a name="app_setting"/>
 
@@ -385,13 +385,13 @@ Yes, _summons_ is singular.
 | `auto_convert_emjois`    | inclusion: `{ in: [true, false] }`                                                          |
 | `show_spoiler_content`   | presence: `true`                                                                            |
 | `theme`                  | presence: `true`                                                                            |
-| `entity_id`              | uniqueness: `true`                                                                          |
+| `being_id`              | uniqueness: `true`                                                                          |
 
 ### Associations
 
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
-| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | being               | being_id       | Being         |             |
 
 <a name="conversation"/>
 
@@ -411,28 +411,28 @@ Yes, _summons_ is singular.
 
 | **association type** | **association name** | **foreign key** | **class name**     | **options**         |
 |----------------------|----------------------|-----------------|--------------------|---------------------|
-| `belongs_to`         | entity               | entity_id       | Entity             |                     |
-| `has_many`           | entity_conversations | conversation_id | EntityConversation | dependent: :destroy |
+| `belongs_to`         | being               | being_id       | Being             |                     |
+| `has_many`           | being_conversations | conversation_id | BeingConversation | dependent: :destroy |
 
-<a name="entity_conversation"/>
+<a name="being_conversation"/>
 
-## **`EntityConversation`**
+## **`BeingConversation`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#entity_conversations_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#being_conversations_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#entity_conversations)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#being_conversations)
 
 ### Validations
 
 | **column name** | **validations**                           |
 |-----------------|-------------------------------------------|
-| `entity_id`     | uniqueness: `{ scope: :conversation_id }` |
+| `being_id`     | uniqueness: `{ scope: :conversation_id }` |
 
 ### Associations
 
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
-| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | being               | being_id       | Being         |             |
 | `belongs_to`         | conversation         | conversation_id | Conversation   |             |
 
 <a name="dimension_setting"/>
@@ -462,13 +462,13 @@ Yes, _summons_ is singular.
 | `belongs_to`         | afk_realm             | afk_realm_id             | Realm          | optional: true |
 | `belongs_to`         | system_missives_realm | system_missives_realm_id | Realm          |                |
 
-<a name="dimension_entity_setting"/>
+<a name="dimension_being_setting"/>
 
-## **`DimensionEntitySetting`**
+## **`DimensionBeingSetting`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_entity_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_being_settings_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entity_settings)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_being_settings)
 
 ### Validations
 
@@ -476,35 +476,35 @@ Yes, _summons_ is singular.
 |-----------------------------------|---------------------------------------|
 | `allow_msgs_from_dimension_mmbrs` | inclusion: `{ in: [true, false] }`    |
 | `hide_muted_realms`               | inclusion: `{ in: [true, false] }`    |
-| `entity_id `                      | uniqueness: `{ scope: :dimension_id}` |
+| `being_id `                      | uniqueness: `{ scope: :dimension_id}` |
 
 ### Associations
 
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
-| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | being               | being_id       | Being         |             |
 | `belongs_to`         | dimension            | dimension_id    | Dimension      |             |
 
-<a name="realm_entity_setting"/>
+<a name="realm_being_setting"/>
 
-## **`RealmEntitySetting`**
+## **`RealmBeingSetting`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realm_entity_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realm_being_settings_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realm_entity_settings)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realm_being_settings)
 
 ### Validations
 
 | **column name** | **validations**                                                                        |
 |-----------------|----------------------------------------------------------------------------------------|
 | `muted`         | presence: `true`, numericality: `{ greater_than_or_equal_to: -1, only_integer: true }` |
-| `entity_id`     | uniqueness: `{ scope: :realm_id }`                                                     |
+| `being_id`     | uniqueness: `{ scope: :realm_id }`                                                     |
 
 ### Associations
 
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
-| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | being               | being_id       | Being         |             |
 | `belongs_to`         | realm                | realm_id        | Realm          |             |
 
 <a name="reaction"/>
@@ -520,11 +520,11 @@ Yes, _summons_ is singular.
 | **column name** | **validations**                      |
 |-----------------|--------------------------------------|
 | `content`       | presence: `true`                     |
-| `entity_id`     | uniqueness: `{ scope: :missive_id }` |
+| `being_id`     | uniqueness: `{ scope: :missive_id }` |
 
 ### Associations
 
 | **association type** | **association name** | **foreign key** | **class name** | **options** |
 |----------------------|----------------------|-----------------|----------------|-------------|
-| `belongs_to`         | entity               | entity_id       | Entity         |             |
+| `belongs_to`         | being               | being_id       | Being         |             |
 | `belongs_to`         | missive              | missive_id      | Missive        |             |
