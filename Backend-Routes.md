@@ -11,7 +11,7 @@ That title was about as interesting as this gets.
 ### [`beings`](https://github.com/M3L6H/Chaos/wiki/Controllers#beings_controller)
 
 - `GET /api/beings` - Used for being search
-- `GET /api/beings/:id` - Entity profile. Payload will include all the dimensions a being is in
+- `GET /api/beings/:id` - Being profile. Payload will include all the dimensions a being is in
 - `POST /api/beings` - Sign up
 - `DELETE /api/beings/:id` - Delete account
 - `PUT/PATCH /api/beings/:id` - Update being's information
@@ -31,10 +31,10 @@ That title was about as interesting as this gets.
 
 ### [`dimension_beings`](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_beings_controller)
 
-- `GET /api/dimension_entities/:id` - Getting dimension_being details
-- `POST /api/dimension_entities` - Joining a dimension
-- `DELETE /api/dimension_entities/:id` - Leaving a dimension
-- `PUT/PATCH /api/dimension_entities/:id` - Update dimension_being information
+- `GET /api/dimension_beings/:id` - Getting dimension_being details
+- `POST /api/dimension_beings` - Joining a dimension
+- `DELETE /api/dimension_beings/:id` - Leaving a dimension
+- `PUT/PATCH /api/dimension_beings/:id` - Update dimension_being information
 
 ### [`realms`](https://github.com/M3L6H/Chaos/wiki/Controllers#realms_controller)
 
@@ -76,7 +76,7 @@ That title was about as interesting as this gets.
 
 ### [`comrades`](https://github.com/M3L6H/Chaos/wiki/Controllers#comrades_controller)
 
-- `GET /api/entities/:entity_id/comrades` - Getting comrades list
+- `GET /api/beings/:being_id/comrades` - Getting comrades list
 - `POST /api/comrades` - Making a comrade request/adding a comrade
 - `DELETE /api/comrades/:id` - Unfriending
 - `PUT/PATCH /api/comrades/:id` - Blocking/unblocking a comrade
