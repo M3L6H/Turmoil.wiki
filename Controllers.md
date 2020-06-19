@@ -4,11 +4,11 @@ Yeah, they're rails controllers.
 
 ###### [Quintus Valerius Soranus was the first to do this](https://en.wikipedia.org/wiki/Table_of_contents)
 
-- [EntitiesController](#entities_controller)
+- [BeingsController](#beings_controller)
 - [SessionsController](#sessions_controller)
 - [DimensionsController](#dimensions_controller)
 - [RolesController](#roles_controller)
-- [DimensionEntitiesController](#dimension_entities_controller)
+- [DimensionBeingsController](#dimension_beings_controller)
 - [RealmsController](#realms_controller)
 - [ClustersController](#clusters_controller)
 - [TextPermissionsController](#text_permissions_controller)
@@ -19,27 +19,27 @@ Yeah, they're rails controllers.
 - [PrivacyAndSafetiesController](#privacy_and_safeties_controller)
 - [AppSettingsController](#app_setting_controller)
 - [ConversationsController](#conversations_controller)
-- [EntityConversationsController](#entity_conversations_controller)
+- [BeingConversationsController](#being_conversations_controller)
 - [DimensionSettingsController](#dimension_settings_controller)
-- [DimensionEntitySettingsController](#dimension_entity_settings_controller)
-- [RealmEntitySettingsController](#realm_entity_settings_controller)
+- [DimensionBeingSettingsController](#dimension_being_settings_controller)
+- [RealmBeingSettingsController](#realm_being_settings_controller)
 - [ReactionsController](#reactions_controller)
 
-<a name="entities_controller"/>
+<a name="beings_controller"/>
 
-## **`Api::EntitiesController`**
+## **`Api::BeingsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#being)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#entities)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#beings)
 
 | **action name** | **route**         | **HTTP verb** | **view name**                            |
 |-----------------|-------------------|---------------|------------------------------------------|
-| `index`         | /api/entities     | GET           | views/api/entities/index.json.jbuilder   |
-| `show`          | /api/entities/:id | GET           | views/api/entities/show.json.jbuilder    |
-| `create`        | /api/entities     | POST          | views/api/entities/create.json.jbuilder  |
-| `destroy`       | /api/entities/:id | DELETE        | views/api/entities/destroy.json.jbuilder |
-| `update`        | /api/entities/:id | PUT/PATCH     | views/api/entities/update.json.jbuilder  |
+| `index`         | /api/beings     | GET           | views/api/beings/index.json.jbuilder   |
+| `show`          | /api/beings/:id | GET           | views/api/beings/show.json.jbuilder    |
+| `create`        | /api/beings     | POST          | views/api/beings/create.json.jbuilder  |
+| `destroy`       | /api/beings/:id | DELETE        | views/api/beings/destroy.json.jbuilder |
+| `update`        | /api/beings/:id | PUT/PATCH     | views/api/beings/update.json.jbuilder  |
 
 ### Notes
 
@@ -98,26 +98,24 @@ The `index` route will double as a search route (accepting query parameters) and
 
 The index route is needed to get the list of roles for displaying in the dimension settings menu.
 
-<a name="dimension_entities_controller" />
+<a name="dimension_beings_controller" />
 
-## **`Api::DimensionEntitiesController`**
+## **`Api::DimensionBeingsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_being)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entities)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_beings)
 
 | **action name**   | **route**                                       | **HTTP verb** | **view name**                                      |
 |-------------------|-------------------------------------------------|---------------|----------------------------------------------------|
-| `dimension_index` | /api/dimension/:dimension_id/dimension_entities | GET           | views/api/dimension_entities/index.json.jbuilder   |
-| `entity_index`    | /api/entities/:entity_id/dimension_entities     | GET           | views/api/dimension_entities/index.json.jbuilder   |
-| `show`            | /api/dimension_entities/:id                     | GET           | views/api/dimension_entities/show.json.jbuilder    |
-| `create`          | /api/dimension_entities                         | POST          | views/api/dimension_entities/create.json.jbuilder  |
-| `destroy`         | /api/dimension_entities/:id                     | DELETE        | views/api/dimension_entities/destroy.json.jbuilder |
-| `update`          | /api/dimension_entities/:id                     | PUT/PATCH     | views/api/dimension_entities/update.json.jbuilder  |
+| `show`            | /api/dimension_beings/:id                     | GET           | views/api/dimension_beings/show.json.jbuilder    |
+| `create`          | /api/dimension_beings                         | POST          | views/api/dimension_beings/create.json.jbuilder  |
+| `destroy`         | /api/dimension_beings/:id                     | DELETE        | views/api/dimension_beings/destroy.json.jbuilder |
+| `update`          | /api/dimension_beings/:id                     | PUT/PATCH     | views/api/dimension_beings/update.json.jbuilder  |
 
 ### Notes
 
-We are only ever interested in the DimensionEntities for a particular entity or dimension, so it doesn't make sense to have a general index route.
+We are only ever interested in the DimensionBeings for a particular being or dimension, so it doesn't make sense to have a general index route.
 
 <a name="realms_controller"/>
 
@@ -129,7 +127,6 @@ We are only ever interested in the DimensionEntities for a particular entity or 
 
 | **action name** | **route**                        | **HTTP verb** | **view name**                          |
 |-----------------|----------------------------------|---------------|----------------------------------------|
-| `index`         | /api/clusters/:cluster_id/realms | GET           | views/api/realms/index.json.jbuilder   |
 | `show`          | /api/realms/:id                  | GET           | views/api/realms/show.json.jbuilder    |
 | `create`        | /api/realms                      | POST          | views/api/realms/create.json.jbuilder  |
 | `destroy`       | /api/realms/:id                  | DELETE        | views/api/realms/destroy.json.jbuilder |
@@ -149,8 +146,6 @@ Again, we don't need a general index route.
 
 | **action name** | **route**                              | **HTTP verb** | **view name**                            |
 |-----------------|----------------------------------------|---------------|------------------------------------------|
-| `index`         | /api/dimensions/:dimension_id/clusters | GET           | views/api/clusters/index.json.jbuilder   |
-| `show`          | /api/clusters/:id                      | GET           | views/api/clusters/show.json.jbuilder    |
 | `create`        | /api/clusters                          | POST          | views/api/clusters/create.json.jbuilder  |
 | `destroy`       | /api/clusters/:id                      | DELETE        | views/api/clusters/destroy.json.jbuilder |
 | `update`        | /api/clusters/:id                      | PUT/PATCH     | views/api/clusters/update.json.jbuilder  |
@@ -169,7 +164,6 @@ Who needs general index routes anyway?
 
 | **action name** | **route**                              | **HTTP verb** | **view name**                                    |
 |-----------------|----------------------------------------|---------------|--------------------------------------------------|
-| `index`         | /api/realms/:realm_id/text_permissions | GET           | views/api/text_permissions/index.json.jbuilder   |
 | `show`          | /api/text_permissions/:id              | GET           | views/api/text_permissions/show.json.jbuilder    |
 | `create`        | /api/text_permissions                  | POST          | views/api/text_permissions/create.json.jbuilder  |
 | `destroy`       | /api/text_permissions/:id              | DELETE        | views/api/text_permissions/destroy.json.jbuilder |
@@ -189,7 +183,6 @@ Although text permissions is a join table between realms and permissibles, we on
 
 | **action name** | **route**                               | **HTTP verb** | **view name**                                     |
 |-----------------|-----------------------------------------|---------------|---------------------------------------------------|
-| `index`         | /api/realms/:realm_id/voice_permissions | GET           | views/api/voice_permissions/index.json.jbuilder   |
 | `show`          | /api/voice_permissions/:id              | GET           | views/api/voice_permissions/show.json.jbuilder    |
 | `create`        | /api/voice_permissions                  | POST          | views/api/voice_permissions/create.json.jbuilder  |
 | `destroy`       | /api/voice_permissions/:id              | DELETE        | views/api/voice_permissions/destroy.json.jbuilder |
@@ -209,9 +202,6 @@ See the previous notes.
 
 | **action name**      | **route**                                    | **HTTP verb** | **view name**                            |
 |----------------------|----------------------------------------------|---------------|------------------------------------------|
-| `realm_index`        | /api/realms/:realm_id/missives               | GET           | views/api/missives/index.json.jbuilder   |
-| `conversation_index` | /api/conversations/:conversation_id/missives | GET           | views/api/missives/index.json.jbuilder   |
-| `show`               | /api/missives/:id                            | GET           | views/api/missives/show.json.jbuilder    |
 | `create`             | /api/missives                                | POST          | views/api/missives/create.json.jbuilder  |
 | `update`             | /api/missives/:id                            | PUT/PATCH     | views/api/missives/update.json.jbuilder  |
 
@@ -247,7 +237,7 @@ We don't bother display a list of summons links to the user. We also don't need 
 
 | **action name** | **route**                         | **HTTP verb** | **view name**                            |
 |-----------------|-----------------------------------|---------------|------------------------------------------|
-| `index`         | /api/entities/:entity_id/comrades | GET           | views/api/comrades/index.json.jbuilder   |
+| `index`         | /api/beings/:being_id/comrades | GET           | views/api/comrades/index.json.jbuilder   |
 | `create`        | /api/comrades                     | POST          | views/api/comrades/create.json.jbuilder  |
 | `destroy`       | /api/comrades/:id                 | DELETE        | views/api/comrades/destroy.json.jbuilder |
 | `update`        | /api/comrades/:id                 | PUT/PATCH     | views/api/comrades/update.json.jbuilder  |
@@ -273,7 +263,7 @@ We don't need a show action because we're only ever concerned with a comrades li
 
 ### Notes
 
-Because each entity only has one privacy and safety setting and entities cannot interact with other entity's privacy and safety, we can make it a singular resource.
+Because each being only has one privacy and safety setting and beings cannot interact with other being's privacy and safety, we can make it a singular resource.
 
 ## **`AppSettingController`**
 
@@ -309,23 +299,22 @@ App settings are also a singular resource for the same reasons as outlined above
 
 ### Notes
 
-We only ever are interested in conversations of the current entity, so although it doesn't look like it, our index route is not retrieving all the conversations from the database.
+We only ever are interested in conversations of the current being, so although it doesn't look like it, our index route is not retrieving all the conversations from the database.
 
 We also never update a conversation, thus the lack of an update action.
 
-<a name="entity_conversations_controller"/>
+<a name="being_conversations_controller"/>
 
-## **`Api::EntityConversationsController`**
+## **`Api::BeingConversationsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#entity_conversation)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#being_conversation)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Models#entity_conversation)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Models#being_conversation)
 
 | **action name** | **route**                                                | **HTTP verb** | **view name**                                        |
 |-----------------|----------------------------------------------------------|---------------|------------------------------------------------------|
-| `index`         | /api/conversations/:conversation_id/entity_conversations | GET           | views/api/entity_conversations/index.json.jbuilder   |
-| `create`        | /api/entity_conversations                                | POST          | views/api/entity_conversations/create.json.jbuilder  |
-| `destroy`       | /api/entity_conversations/:id                            | DELETE        | views/api/entity_conversations/destroy.json.jbuilder |
+| `create`        | /api/being_conversations                                | POST          | views/api/being_conversations/create.json.jbuilder  |
+| `destroy`       | /api/being_conversations/:id                            | DELETE        | views/api/being_conversations/destroy.json.jbuilder |
 
 ### Notes
 
@@ -350,39 +339,39 @@ We use the index route to find all the people in a conversation.
 
 This is a singular resource in the context of a dimension, thus the nested routes.
 
-<a name="dimension_entity_settings_controller"/>
+<a name="dimension_being_settings_controller"/>
 
-## **`Api::DimensionEntitySettingsController`**
+## **`Api::DimensionBeingSettingsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_entity_setting)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_being_setting)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_entity_settings)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_being_settings)
 
 | **action name** | **route**                                              | **HTTP verb** | **view name**                                             |
 |-----------------|--------------------------------------------------------|---------------|-----------------------------------------------------------|
-| `show`          | /api/dimensions/:dimension_id/dimension_entity_setting | GET           | views/api/dimension_entity_settings/show.json.jbuilder    |
-| `create`        | /api/dimensions/:dimension_id/dimension_entity_setting | POST          | views/api/dimension_entity_settings/create.json.jbuilder  |
-| `destroy`       | /api/dimensions/:dimension_id/dimension_entity_setting | DELETE        | views/api/dimension_entity_settings/destroy.json.jbuilder |
-| `update`        | /api/dimensions/:dimension_id/dimension_entity_setting | PUT/PATCH     | views/api/dimension_entity_settings/update.json.jbuilder  |
+| `show`          | /api/dimensions/:dimension_id/dimension_being_setting | GET           | views/api/dimension_being_settings/show.json.jbuilder    |
+| `create`        | /api/dimensions/:dimension_id/dimension_being_setting | POST          | views/api/dimension_being_settings/create.json.jbuilder  |
+| `destroy`       | /api/dimensions/:dimension_id/dimension_being_setting | DELETE        | views/api/dimension_being_settings/destroy.json.jbuilder |
+| `update`        | /api/dimensions/:dimension_id/dimension_being_setting | PUT/PATCH     | views/api/dimension_being_settings/update.json.jbuilder  |
 
 ### Notes
 
 This is singular in the context of a dimension and the current user, thus the singular nested resource.
 
-<a name="realm_entity_settings_controller"/>
+<a name="realm_being_settings_controller"/>
 
-## **`Api::RealmEntitySettingsController`**
+## **`Api::RealmBeingSettingsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm_entity_setting)
+###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm_being_setting)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realm_entity_settings)
+###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realm_being_settings)
 
 | **action name** | **route**                                  | **HTTP verb** | **view name**                                         |
 |-----------------|--------------------------------------------|---------------|-------------------------------------------------------|
-| `show`          | /api/realms/:realm_id/realm_entity_setting | GET           | views/api/realm_entity_settings/show.json.jbuilder    |
-| `create`        | /api/realms/:realm_id/realm_entity_setting | POST          | views/api/realm_entity_settings/create.json.jbuilder  |
-| `destroy`       | /api/realms/:realm_id/realm_entity_setting | DELETE        | views/api/realm_entity_settings/destroy.json.jbuilder |
-| `update`        | /api/realms/:realm_id/realm_entity_setting | PUT/PATCH     | views/api/realm_entity_settings/update.json.jbuilder  |
+| `show`          | /api/realms/:realm_id/realm_being_setting | GET           | views/api/realm_being_settings/show.json.jbuilder    |
+| `create`        | /api/realms/:realm_id/realm_being_setting | POST          | views/api/realm_being_settings/create.json.jbuilder  |
+| `destroy`       | /api/realms/:realm_id/realm_being_setting | DELETE        | views/api/realm_being_settings/destroy.json.jbuilder |
+| `update`        | /api/realms/:realm_id/realm_being_setting | PUT/PATCH     | views/api/realm_being_settings/update.json.jbuilder  |
 
 ### Notes
 
