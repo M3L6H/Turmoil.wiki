@@ -41,7 +41,7 @@ Sometimes called "users" by the less enlightened.
 | `email`             |     string    | not null, indexed, unique            |
 | `password_digest`   |     string    | not null                             |
 | `session_token`     |     string    | not null, indexed, unique            |
-| `status`            |     string    | not null                             |
+| `status`            |     string    | not null, default: "online"          |
 | `custom_status`     |     string    | limit: 128                           |
 | `voiceable_id`      |    integer    | indexed, foreign key                 |
 | `voiceable_type`    |     string    |                                      |
