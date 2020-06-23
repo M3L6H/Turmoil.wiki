@@ -117,7 +117,7 @@ Think moderators vs simple users.
 | `manage_realms`       |    boolean    | not null, default: false       |
 | `kick_members`        |    boolean    | not null, default: false       |
 | `ban_members`         |    boolean    | not null, default: false       |
-| `create_invite`       |    boolean    | not null, default: true        |
+| `create_summons`      |    boolean    | not null, default: true        |
 | `change_nickname`     |    boolean    | not null, default: true        |
 | `manage_nickname`     |    boolean    | not null, default: false       |
 | `read_see_text_voice` |    boolean    | not null, default: true        |
