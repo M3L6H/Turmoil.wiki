@@ -12,9 +12,7 @@
         customStatus: "designing chaos...",
         voiceableId: null,
         textableId: 3,
-        textableType: "Realm",
-        privacyAndSafetyId: 1,
-        appSettingId: 1
+        textableType: "Realm"
       },
       ...
     },
@@ -22,8 +20,7 @@
       1: {
         id: 1,
         name: "Test Dimension",
-        beingId: 1,
-        dimensionSettingId: 1
+        beingId: 1
       },
       ...
     },
