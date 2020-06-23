@@ -121,8 +121,8 @@ Think moderators vs simple users.
 | `change_nickname`     |    boolean    | not null, default: true        |
 | `manage_nickname`     |    boolean    | not null, default: false       |
 | `read_see_text_voice` |    boolean    | not null, default: true        |
-| `send_messages`       |    boolean    | not null, default: true        |
-| `manage_messages`     |    boolean    | not null, default: false       |
+| `send_missives`       |    boolean    | not null, default: true        |
+| `manage_missives`     |    boolean    | not null, default: false       |
 | `embed_links`         |    boolean    | not null, default: true        |
 | `attach_files`        |    boolean    | not null, default: true        |
 | `all_mentions`        |    boolean    | not null, default: true        |
