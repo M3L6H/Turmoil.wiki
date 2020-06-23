@@ -32,7 +32,7 @@ That title was about as interesting as this gets.
 ### [`dimension_beings`](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_beings_controller)
 
 - `GET /api/dimension_beings/:id` - Getting dimension_being details
-- `POST /api/dimension_beings` - Joining a dimension
+- `POST /api/dimensions/:dimension_id/dimension_beings` - Joining a dimension
 - `DELETE /api/dimension_beings/:id` - Leaving a dimension
 - `PUT/PATCH /api/dimension_beings/:id` - Update dimension_being information
 
