@@ -24,10 +24,17 @@ That title was about as interesting as this gets.
 ### [`dimensions`](https://github.com/M3L6H/Chaos/wiki/Controllers#dimensions_controller)
 
 - `GET /api/dimensions` - Used for search and listing of public dimensions
-- `GET /api/dimensions/:id` - Dimension information. Payload should include realms and dimension beings
+- `GET /api/dimensions/:id` - Dimension information. Payload should include realms, roles, and dimension beings
 - `POST /api/dimensions` - Create dimension
 - `DELETE /api/dimensions/:id` - Delete dimension
 - `PUT/PATCH /api/dimensions/:id` - Update dimension information
+
+### [`roles`](https://github.com/M3L6H/Chaos/wiki/Controllers#roles_controller)
+
+- `GET /api/roles/:id` - Used to get the details of a particular role
+- `POST /api/dimensions/:dimension_id/roles` - Used to create a role
+- `DELETE /api/roles/:id` - Used to delete a role
+- `PUT/PATCH /api/roles/:id` - Used to update a role
 
 ### [`dimension_beings`](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_beings_controller)
 
