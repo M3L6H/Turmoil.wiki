@@ -86,13 +86,12 @@ The `index` route will double as a search route (accepting query parameters) and
 
 ###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#roles)
 
-| **action name** | **route**      | **HTTP verb** | **view name**                         |
-|-----------------|----------------|---------------|---------------------------------------|
-| `index`         | /api/roles     | GET           | views/api/roles/index.json.jbuilder   |
-| `show`          | /api/roles/:id | GET           | views/api/roles/show.json.jbuilder    |
-| `create`        | /api/roles     | POST          | views/api/roles/create.json.jbuilder  |
-| `destroy`       | /api/roles/:id | DELETE        | views/api/roles/destroy.json.jbuilder |
-| `update`        | /api/roles/:id | PUT/PATCH     | views/api/roles/update.json.jbuilder  |
+| **action name** | **route**                           | **HTTP verb** | **view name**                         |
+|-----------------|-------------------------------------|---------------|---------------------------------------|
+| `show`          | /api/roles/:id                      | GET           | views/api/roles/show.json.jbuilder    |
+| `create`        | /api/dimensions/:dimension_id/roles | POST          | views/api/roles/create.json.jbuilder  |
+| `destroy`       | /api/roles/:id                      | DELETE        | views/api/roles/destroy.json.jbuilder |
+| `update`        | /api/roles/:id                      | PUT/PATCH     | views/api/roles/update.json.jbuilder  |
 
 ### Notes
 
