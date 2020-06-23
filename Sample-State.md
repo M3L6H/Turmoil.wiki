@@ -1,7 +1,7 @@
 ```js
 {
   entities: {
-    entities: {
+    beings: {
       1: {
         id: 1,
         username: "M3L6H",
@@ -22,7 +22,7 @@
       1: {
         id: 1,
         name: "Test Dimension",
-        entityId: 1,
+        beingId: 1,
         dimensionSettingId: 1
       },
       ...
@@ -47,7 +47,7 @@
       1: {
         id: 1,
         dimension_id: 1,
-        entity_id: 1,
+        being_id: 1,
         role_id: 1,
         nickname: "M3L6H",
         temporary: false,
@@ -77,7 +77,7 @@
     ...
   },
   session: {
-    currentUserId: 1
+    currentBeingId: 1
   }
 }
 ```
