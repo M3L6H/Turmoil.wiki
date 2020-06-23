@@ -166,8 +166,8 @@ Translation for peons \*eye roll\*: a joins table between users, servers, and [r
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
 | `dimension_id`  |    integer    | not null, indexed, foreign key |
-| `being_id`     |    integer    | not null, indexed, foreign key |
-| `role_id`       |     string    | indexed, foreign key           |
+| `being_id`      |    integer    | not null, indexed, foreign key |
+| `role_id`       |    integer    | indexed, foreign key           |
 | `nickname`      |     string    | not null, limit: 32            |
 | `temporary`     |    boolean    | not null, default: false       |
 | `banned`        |    boolean    | not null, default: false       |
