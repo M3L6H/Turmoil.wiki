@@ -108,10 +108,10 @@ The index route is needed to get the list of roles for displaying in the dimensi
 
 | **action name**   | **route**                                       | **HTTP verb** | **view name**                                      |
 |-------------------|-------------------------------------------------|---------------|----------------------------------------------------|
-| `show`            | /api/dimension_beings/:id                     | GET           | views/api/dimension_beings/show.json.jbuilder    |
-| `create`          | /api/dimension_beings                         | POST          | views/api/dimension_beings/create.json.jbuilder  |
-| `destroy`         | /api/dimension_beings/:id                     | DELETE        | views/api/dimension_beings/destroy.json.jbuilder |
-| `update`          | /api/dimension_beings/:id                     | PUT/PATCH     | views/api/dimension_beings/update.json.jbuilder  |
+| `show`            | /api/dimension_beings/:id                       | GET           | views/api/dimension_beings/show.json.jbuilder    |
+| `create`          | /api/dimensions/:dimension_id/dimension_beings  | POST          | views/api/dimension_beings/create.json.jbuilder  |
+| `destroy`         | /api/dimension_beings/:id                       | DELETE        | views/api/dimension_beings/destroy.json.jbuilder |
+| `update`          | /api/dimension_beings/:id                       | PUT/PATCH     | views/api/dimension_beings/update.json.jbuilder  |
 
 ### Notes
 
