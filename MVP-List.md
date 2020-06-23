@@ -1,3 +1,5 @@
+The main features of this app include a full, custom-built, user auth cycle, live chat, servers, and much more.
+
 # Monarch Viscount Potentate
 
 ...ruler, overlord, despot- it's a list of features to be completed. A project roadmap if you will.
