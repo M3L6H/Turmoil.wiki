@@ -15,6 +15,10 @@ Not that I used any of them, of course. b-baka
 
 - [Overview](https://guides.rubyonrails.org/active_storage_overview.html)
 
+## HTTP
+
+- [HTTP Status Codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes#4xx_Client_errors)
+
 ## JBuilder
 
 - [Docs](https://github.com/rails/jbuilder)
