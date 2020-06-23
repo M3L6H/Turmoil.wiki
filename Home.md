@@ -2,7 +2,7 @@ Welcome to the Chaos wiki!
 
 Only **pandemonium** and **mayhem** abound here (and a healthy amount of _sass_).
 
-Check out the live site [here]();
+Check out the live site [here]().
 
 # Chaos Design Docs
 
