@@ -113,12 +113,12 @@ It's my rails models. What else did you expect?
 | `manage_realms`       | inclusion: `{ in: [true, false] }`                                              |
 | `kick_members`        | inclusion: `{ in: [true, false] }`                                              |
 | `ban_members`         | inclusion: `{ in: [true, false] }`                                              |
-| `create_invite`       | inclusion: `{ in: [true, false] }`                                              |
+| `create_summons`      | inclusion: `{ in: [true, false] }`                                              |
 | `change_nickname`     | inclusion: `{ in: [true, false] }`                                              |
 | `manage_nickname`     | inclusion: `{ in: [true, false] }`                                              |
 | `read_see_text_voice` | inclusion: `{ in: [true, false] }`                                              |
-| `send_messages`       | inclusion: `{ in: [true, false] }`                                              |
-| `manage_messages`     | inclusion: `{ in: [true, false] }`                                              |
+| `send_missives`       | inclusion: `{ in: [true, false] }`                                              |
+| `manage_missives`     | inclusion: `{ in: [true, false] }`                                              |
 | `embed_links`         | inclusion: `{ in: [true, false] }`                                              |
 | `attach_files`        | inclusion: `{ in: [true, false] }`                                              |
 | `all_mentions`        | inclusion: `{ in: [true, false] }`                                              |
