@@ -28,9 +28,9 @@ It's my rails models. What else did you expect?
 
 ## **`Being`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#beings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#beings_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#beings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#beings)
 
 ### Validations
 
@@ -70,9 +70,9 @@ It's my rails models. What else did you expect?
 
 ## **`Dimension`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimensions_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#dimensions_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimensions)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#dimensions)
 
 ### Validations
 
@@ -98,9 +98,9 @@ It's my rails models. What else did you expect?
 
 ## **`Role`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#roles_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#roles_controller)
 
-[link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#roles)
+[link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#roles)
 
 ### Validations
 
@@ -144,9 +144,9 @@ It's my rails models. What else did you expect?
 
 ## **`DimensionBeing`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_beings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#dimension_beings_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_beings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#dimension_beings)
 
 ### Validations
 
@@ -167,9 +167,9 @@ It's my rails models. What else did you expect?
 
 ## **`Realm`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realms_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#realms_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realms)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#realms)
 
 ### Validations
 
@@ -196,9 +196,9 @@ It's my rails models. What else did you expect?
 
 ## **`Cluster`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#clusters_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#clusters_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#clusters)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#clusters)
 
 ### Validations
 
@@ -219,9 +219,9 @@ It's my rails models. What else did you expect?
 
 ## **`TextPermission`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#text_permissions_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#text_permissions_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#text_permissions)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#text_permissions)
 
 ### Validations
 
@@ -241,9 +241,9 @@ It's my rails models. What else did you expect?
 
 ## **`VoicePermission`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#voice_permissions_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#voice_permissions_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#voice_permissions)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#voice_permissions)
 
 ### Validations
 
@@ -263,9 +263,9 @@ It's my rails models. What else did you expect?
 
 ## **`Missive`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#missives_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#missives_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#missives)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#missives)
 
 ### Validations
 
@@ -288,9 +288,9 @@ It's my rails models. What else did you expect?
 
 ## **`Summons`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#summonses_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#summonses_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#summonses)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#summonses)
 
 Yes, _summons_ is singular.
 
@@ -311,9 +311,9 @@ Yes, _summons_ is singular.
 
 ## **`Comrade`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#comrades_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#comrades_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#comrades)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#comrades)
 
 ### Validations
 
@@ -334,9 +334,9 @@ Yes, _summons_ is singular.
 
 ## **`PrivacyAndSafety`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#privacy_and_safeties_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#privacy_and_safeties_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#privacy_and_safeties)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#privacy_and_safeties)
 
 ### Validations
 
@@ -358,9 +358,9 @@ Yes, _summons_ is singular.
 
 ## **`AppSetting`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#app_setting_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#app_setting_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#app_settings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#app_settings)
 
 ### Validations
 
@@ -397,9 +397,9 @@ Yes, _summons_ is singular.
 
 ## **`Conversation`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#conversations_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#conversations_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#conversations)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#conversations)
 
 ### Validations
 
@@ -418,9 +418,9 @@ Yes, _summons_ is singular.
 
 ## **`BeingConversation`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#being_conversations_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#being_conversations_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#being_conversations)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#being_conversations)
 
 ### Validations
 
@@ -439,9 +439,9 @@ Yes, _summons_ is singular.
 
 ## **`DimensionSetting`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#dimension_settings_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_settings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#dimension_settings)
 
 ### Validations
 
@@ -466,9 +466,9 @@ Yes, _summons_ is singular.
 
 ## **`DimensionBeingSetting`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_being_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#dimension_being_settings_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_being_settings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#dimension_being_settings)
 
 ### Validations
 
@@ -489,9 +489,9 @@ Yes, _summons_ is singular.
 
 ## **`RealmBeingSetting`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realm_being_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#realm_being_settings_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realm_being_settings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#realm_being_settings)
 
 ### Validations
 
@@ -511,9 +511,9 @@ Yes, _summons_ is singular.
 
 ## **`Reaction`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#reactions_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#reactions_controller)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#reactions)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#reactions)
 
 ### Validations
 
