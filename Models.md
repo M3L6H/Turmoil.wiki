@@ -181,6 +181,9 @@ It's my rails models. What else did you expect?
 | `being_limit`   | numericality: `{ allow_nil: true, less_than: 100, greater_than: 0, only_integer: true }`            |
 | `nsfw`          | inclusion: `{ in: [true, false] }`                                                                  |
 | `realm_type`    | presence: `true`, inclusion: `{ in: %w(text voice) }`                                               |
+| `next_orderable_type`    | inclusion: `{ in: %w(Realm Cluster), allow_blank: true }`                                               |
+| `prev_orderable_type`    | inclusion: `{ in: %w(Realm Cluster), allow_blank: true }`                                               |
+| `realm_type`    | presence: `true`, inclusion: `{ in: %w(text voice) }`                                               |
 
 ### Associations
 
@@ -188,6 +191,8 @@ It's my rails models. What else did you expect?
 |----------------------|-----------------------|-----------------|--------------------|---------------------------------------|
 | `belongs_to`         | cluster               | cluster_id      | Cluster            | optional: true                        |
 | `belongs_to`         | dimension             | dimension_id    | Dimension          |                                       |
+| `has_one`            | next                  | prev_orderable_id    | prev_orderable_id_type | as: :orderable                        |
+| `has_one`            | prev                  | next_orderable_id    | prev_orderable_id_type | as: :orderable                        |
 | `has_many`           | text_permissions      | realm_id        | TextPermission     | dependent: :destroy                   |
 | `has_many`           | voice_permissions     | realm_id        | VoicePermission    | dependent: :destroy                   |
 | `has_many`           | realm_being_settings | realm_id        | RealmBeingSetting | dependent: :destroy                   |
@@ -208,12 +213,16 @@ It's my rails models. What else did you expect?
 | `name`            | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars |
 | `private`         | inclusion: `{ in: [true, false] }`                                              |
 | `permitted_roles` | presence: `true`                                                                |
+| `next_orderable_type`    | inclusion: `{ in: %w(Realm Cluster), allow_blank: true }`                                               |
+| `prev_orderable_type`    | inclusion: `{ in: %w(Realm Cluster), allow_blank: true }`                                               |
 
 ### Associations
 
 | **association type** | **association name** | **foreign key** | **class name** | **options**         |
 |----------------------|----------------------|-----------------|----------------|---------------------|
 | `belongs_to`         | dimension            | dimension_id    | Dimension      |                     |
+| `has_one`            | next                  | prev_orderable_id    | prev_orderable_id_type | as: :orderable                        |
+| `has_one`            | prev                  | next_orderable_id    | prev_orderable_id_type | as: :orderable                        |
 | `has_many`           | realms               | cluster_id      | Realm          | dependent: :destroy |
 
 <a name="text_permission"/>
