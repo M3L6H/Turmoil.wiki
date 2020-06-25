@@ -1,4 +1,4 @@
-# Only a fool would try to control chaos...
+# Only a fool would try to control Turmoil...
 
 Yeah, they're rails controllers.
 
@@ -29,9 +29,9 @@ Yeah, they're rails controllers.
 
 ## **`Api::BeingsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#being)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#being)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#beings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#beings)
 
 | **action name** | **route**         | **HTTP verb** | **view name**                            |
 |-----------------|-------------------|---------------|------------------------------------------|
@@ -62,9 +62,9 @@ Just your run-of-the-mill sessions controller.
 
 ## **`API::DimensionsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#dimension)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimensions)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#dimensions)
 
 | **action name** | **route**           | **HTTP verb** | **view name**                              |
 |-----------------|---------------------|---------------|--------------------------------------------|
@@ -82,9 +82,9 @@ The `index` route will double as a search route (accepting query parameters) and
 
 ## **`Api::RolesController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#role)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#role)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#roles)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#roles)
 
 | **action name** | **route**                           | **HTTP verb** | **view name**                         |
 |-----------------|-------------------------------------|---------------|---------------------------------------|
@@ -101,9 +101,9 @@ The index route is needed to get the list of roles for displaying in the dimensi
 
 ## **`Api::DimensionBeingsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_being)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#dimension_being)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_beings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#dimension_beings)
 
 | **action name**   | **route**                                       | **HTTP verb** | **view name**                                      |
 |-------------------|-------------------------------------------------|---------------|----------------------------------------------------|
@@ -120,9 +120,9 @@ We are only ever interested in the DimensionBeings for a particular being or dim
 
 ## **`Api::RealmsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#realm)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realms)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#realms)
 
 | **action name** | **route**                        | **HTTP verb** | **view name**                          |
 |-----------------|----------------------------------|---------------|----------------------------------------|
@@ -139,9 +139,9 @@ Again, we don't need a general index route.
 
 ## **`Api::ClustersController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#cluster)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#cluster)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#clusters)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#clusters)
 
 | **action name** | **route**                              | **HTTP verb** | **view name**                            |
 |-----------------|----------------------------------------|---------------|------------------------------------------|
@@ -157,9 +157,9 @@ Who needs general index routes anyway?
 
 ## **`Api::TextPermissionsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#text_permission)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#text_permission)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#text_permissions)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#text_permissions)
 
 | **action name** | **route**                              | **HTTP verb** | **view name**                                    |
 |-----------------|----------------------------------------|---------------|--------------------------------------------------|
@@ -176,9 +176,9 @@ Although text permissions is a join table between realms and permissibles, we on
 
 ## **`Api::VoicePermissionsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#voice_permission)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#voice_permission)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#voice_permissions)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#voice_permissions)
 
 | **action name** | **route**                               | **HTTP verb** | **view name**                                     |
 |-----------------|-----------------------------------------|---------------|---------------------------------------------------|
@@ -195,9 +195,9 @@ See the previous notes.
 
 ## **`Api:MissivesController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#missive)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#missive)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#missives)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#missives)
 
 | **action name**      | **route**                                    | **HTTP verb** | **view name**                            |
 |----------------------|----------------------------------------------|---------------|------------------------------------------|
@@ -212,9 +212,9 @@ The index routes will need pagination.
 
 ## **`Api::SummonsesController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#summons)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#summons)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#summonses)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#summonses)
 
 | **action name** | **route**          | **HTTP verb** | **view name**                             |
 |-----------------|--------------------|---------------|-------------------------------------------|
@@ -230,9 +230,9 @@ We don't bother display a list of summons links to the user. We also don't need 
 
 ## **`Api::ComradesController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#comrade)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#comrade)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#comrades)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#comrades)
 
 | **action name** | **route**                         | **HTTP verb** | **view name**                            |
 |-----------------|-----------------------------------|---------------|------------------------------------------|
@@ -249,9 +249,9 @@ We don't need a show action because we're only ever concerned with a comrades li
 
 ## **`Api::PrivacyAndSafetiesController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#privacy_and_safety)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#privacy_and_safety)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#privacy_and_safeties)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#privacy_and_safeties)
 
 | **action name** | **route**               | **HTTP verb** | **view name**                                      |
 |-----------------|-------------------------|---------------|----------------------------------------------------|
@@ -266,9 +266,9 @@ Because each being only has one privacy and safety setting and beings cannot int
 
 ## **`AppSettingController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#app_setting)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#app_setting)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#app_settings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#app_settings)
 
 | **action name** | **route**        | **HTTP verb** | **view name**                               |
 |-----------------|------------------|---------------|---------------------------------------------|
@@ -285,9 +285,9 @@ App settings are also a singular resource for the same reasons as outlined above
 
 ## **`Api::ConversationsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#conversation)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#conversation)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#conversations)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#conversations)
 
 | **action name** | **route**              | **HTTP verb** | **view name**                                 |
 |-----------------|------------------------|---------------|-----------------------------------------------|
@@ -306,9 +306,9 @@ We also never update a conversation, thus the lack of an update action.
 
 ## **`Api::BeingConversationsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#being_conversation)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#being_conversation)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Models#being_conversation)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Models#being_conversation)
 
 | **action name** | **route**                                                | **HTTP verb** | **view name**                                        |
 |-----------------|----------------------------------------------------------|---------------|------------------------------------------------------|
@@ -323,9 +323,9 @@ We use the index route to find all the people in a conversation.
 
 ## **`Api::DimensionSettingsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_setting)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#dimension_setting)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_settings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#dimension_settings)
 
 | **action name** | **route**                                       | **HTTP verb** | **view name**                                     |
 |-----------------|-------------------------------------------------|---------------|---------------------------------------------------|
@@ -342,9 +342,9 @@ This is a singular resource in the context of a dimension, thus the nested route
 
 ## **`Api::DimensionBeingSettingsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_being_setting)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#dimension_being_setting)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#dimension_being_settings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#dimension_being_settings)
 
 | **action name** | **route**                                              | **HTTP verb** | **view name**                                             |
 |-----------------|--------------------------------------------------------|---------------|-----------------------------------------------------------|
@@ -361,9 +361,9 @@ This is singular in the context of a dimension and the current user, thus the si
 
 ## **`Api::RealmBeingSettingsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm_being_setting)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#realm_being_setting)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#realm_being_settings)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#realm_being_settings)
 
 | **action name** | **route**                                  | **HTTP verb** | **view name**                                         |
 |-----------------|--------------------------------------------|---------------|-------------------------------------------------------|
@@ -380,9 +380,9 @@ See the previous notes.
 
 ## **`Api::ReactionsController`**
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#reaction)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#reaction)
 
-###### [link to schema](https://github.com/M3L6H/Chaos/wiki/Schema#reactions)
+###### [link to schema](https://github.com/M3L6H/Turmoil/wiki/Schema#reactions)
 
 | **action name** | **route**          | **HTTP verb** | **view name**                             |
 | `create`        | /api/reactions     | POST          | views/api/reactions/create.json.jbuilder  |
