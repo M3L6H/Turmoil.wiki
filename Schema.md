@@ -1,4 +1,4 @@
-# Even Chaos is Bound by Laws...
+# Even Turmoil is Bound by Laws...
 
 ~~Really just an edgy postgres database schema.~~
 
@@ -28,9 +28,9 @@
 
 ## **`beings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#beings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#beings_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#being)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#being)
 
 Sometimes called "users" by the less enlightened.
 
@@ -70,9 +70,9 @@ Status describes an being's online status.
 
 ## **`dimensions`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimensions_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#dimensions_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#dimension)
 
 Also known as servers in circles that are less- _chaotic_.
 
@@ -98,9 +98,9 @@ Also known as servers in circles that are less- _chaotic_.
 
 ## **`roles`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#roles_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#roles_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#role)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#role)
 
 It's what it says on the tin. [Beings](#beings) have functions in [dimensions](#dimensions). They get assigned roles to make sure they stay in their place.
 
@@ -154,9 +154,9 @@ If a user does not have permissions for `all_mentions`, they will not be allowed
 
 ## **`dimension_beings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_beings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#dimension_beings_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_being)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#dimension_being)
 
 [Dimensional](#dimensions) fabric that anchors [beings](#beings) in place and shows them their place in the world.
 
@@ -192,9 +192,9 @@ If a dimension_being is `temporary`, the [being](#beings) is kicked when they di
 
 ## **`realms`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realms_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#realms_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#realm)
 
 We _could_ call them channels, but that's hardly in keeping with the theme here, now is it?
 
@@ -230,9 +230,9 @@ Realms belong to [clusters](#clusters) which in turn belong to [dimensions](dime
 
 ## **`clusters`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#clusters_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#clusters_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#cluster)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#cluster)
 
 Groups of [realms](#realms) are called clusters. They are the chief way of keeping a [dimension](dimensions) organized.
 
@@ -259,9 +259,9 @@ If a cluster is marked as `private`, all [realms](#realms) inside it will inheri
 
 ## **`text_permissions`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#text_permissions_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#text_permissions_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#text_permission)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#text_permission)
 
 To control those insane [beings](#beings) in your individual [realms](#realms).
 
@@ -301,9 +301,9 @@ We use PostgreSQL's notion of ternary logic to manage our permissions. When any 
 
 ## **`voice_permissions`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#voice_permissions_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#voice_permissions_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#voice_permission)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#voice_permission)
 
 Because _completely_ free speech is overrated...
 
@@ -341,9 +341,9 @@ See [the notes on text_permissions](#text_permission_notes).
 
 ## **`missives`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#missives_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#missives_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#missive)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#missive)
 
 Also known as messages for those not _in the know_.
 
@@ -375,9 +375,9 @@ Also known as messages for those not _in the know_.
 
 ## [**`summonses`**](https://www.merriam-webster.com/dictionary/summons)
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#summonses_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#summonses_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#summons)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#summons)
 
 In a less forceful world, people might call this an invite.
 
@@ -416,9 +416,9 @@ When `max_uses` is null, it indicates that the summons can be used many times wi
 
 ## **`comrades`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#comrades_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#comrades_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#comrade)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#comrade)
 
 Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 
@@ -446,9 +446,9 @@ Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 
 ## **`privacy_and_safeties`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#privacy_and_safeties_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#privacy_and_safeties_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#privacy_and_safety)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#privacy_and_safety)
 
 I got nothing on this one chief.
 
@@ -477,9 +477,9 @@ When `safe_direct_messaging` is `NULL`, it indicates that direct [missives](#mis
 
 ## **`app_settings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#app_setting_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#app_setting_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#app_setting)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#app_setting)
 
 I'm getting tired... 😪
 
@@ -522,11 +522,11 @@ A ton of customization here. Most of these will not come into play until their c
 
 ## **`conversations`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#conversations_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#conversations_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#conversation)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#conversation)
 
-Because even amidst chaos, people can be civilized.
+Because even amidst Turmoil, people can be civilized.
 
 | **column name** | **data type** | **details**                    |
 |-----------------|:-------------:|--------------------------------|
@@ -549,9 +549,9 @@ The conversations table works hand-in-hand with the [being_conversations](#being
 
 ## **`being_conversations`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#being_conversations_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#being_conversations_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#being_conversation)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#being_conversation)
 
 Your classic join table between [beings](#beings) and their conversations [conversations](#conversations).
 
@@ -577,9 +577,9 @@ While everyone in a direct messages group has equal rights and privileges, for t
 
 ## **`dimension_settings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#dimension_settings_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_setting)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#dimension_setting)
 
 General settings for the aspiring dimension.
 
@@ -612,9 +612,9 @@ Notify only mentions when set to true will only notify users of mentions (useful
 
 ## **`dimension_being_settings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#dimension_being_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#dimension_being_settings_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#dimension_being_setting)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#dimension_being_setting)
 
 Occasionally [dimensions](#dimensions) need tweaking for the individual [being](#beings), what can I say?
 
@@ -646,9 +646,9 @@ Technically this is a second join table between [dimensions](#dimensions) and [b
 
 ## **`realm_being_settings`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#realm_being_settings_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#realm_being_settings_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#realm_being_setting)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#realm_being_setting)
 
 Mainly takes care of muting [realms](#realms). Potentially can be expanded for dealing with notifications from mentions if I ever implement those.
 
@@ -675,9 +675,9 @@ Mainly takes care of muting [realms](#realms). Potentially can be expanded for d
 
 ## **`reactions`**
 
-###### [link to controller](https://github.com/M3L6H/Chaos/wiki/Controllers#reactions_controller)
+###### [link to controller](https://github.com/M3L6H/Turmoil/wiki/Controllers#reactions_controller)
 
-###### [link to model](https://github.com/M3L6H/Chaos/wiki/Models#reaction)
+###### [link to model](https://github.com/M3L6H/Turmoil/wiki/Models#reaction)
 
 Reactions are responses to [missives](#missives) by [beings](#beings) too lazy to type.
 
