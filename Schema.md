@@ -204,7 +204,7 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 | `name`          |     string    | not null, limit: 128               |
 | `topic`         |      text     | not null, default: "", limit: 1024 |
 | `slowmode`      |    integer    | not null, default: 0               |
-| `being_limit`  |    integer    | limit: 99                          |
+| `being_limit`   |    integer    |                                    |
 | `nsfw`          |    boolean    | not null, default: false           |
 | `cluster_id`    |    integer    | not null, indexed, foreign key     |
 | `type`          |     string    | not null, default: "text"          |
