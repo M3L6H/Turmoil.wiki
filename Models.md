@@ -176,9 +176,9 @@ It's my rails models. What else did you expect?
 | **column name** | **validations**                                                                                     |
 |-----------------|-----------------------------------------------------------------------------------------------------|
 | `name`          | presence: `true`, length: `{ maximum: 128 }`, does not include restricted chars                     |
-| `topic`         | presence: `true`, length: `{ maximum: 1024 }`                                                       |
+| `topic`         | exclusion: { in: [nil] }, length: `{ maximum: 1024 }`                                               |
 | `slowmode`      | presence: `true`                                                                                    |
-| `being_limit`  | numericality: `{ allow_nil: true, less_than: 100, greater_than: 0, only_integer: true }`            |
+| `being_limit`   | numericality: `{ allow_nil: true, less_than: 100, greater_than: 0, only_integer: true }`            |
 | `nsfw`          | inclusion: `{ in: [true, false] }`                                                                  |
 | `realm_type`    | presence: `true`, inclusion: `{ in: %w(text voice) }`                                               |
 
