@@ -208,7 +208,7 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 | `nsfw`          |    boolean    | not null, default: false           |
 | `cluster_id`    |    integer    | indexed, foreign key               |
 | `dimension_id`  |    integer    | not null, indexed, foreign key     |
-| `type`          |     string    | not null, default: "text"          |
+| `realm_type`    |     string    | not null, default: "text"          |
 | `created_at`    |    datetime   | not null                           |
 | `updated_at`    |    datetime   | not null                           |
 
