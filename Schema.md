@@ -209,6 +209,10 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 | `cluster_id`    |    integer    | indexed, foreign key               |
 | `dimension_id`  |    integer    | not null, indexed, foreign key     |
 | `realm_type`    |     string    | not null, default: "text"          |
+| `next_orderable_id` | integer   | indexed, foreign key               |
+| `next_orderable_type` | string  | indexed                            |
+| `prev_orderable_id` | integer   | indexed, foreign key               |
+| `prev_orderable_type` | string  | indexed                            |
 | `created_at`    |    datetime   | not null                           |
 | `updated_at`    |    datetime   | not null                           |
 
@@ -216,8 +220,12 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 
 - index on `cluster_id`
 - index on `dimension_id`
+- index on `[next_orderable_id, next_orderable_type]`
+- index on `[prev_orderable_id, prev_orderable_type]`
 - foreign key `cluster_id` references the [cluster](#clusters) the `realm` belongs to
 - foreign key `dimension_id` references the [dimension](#dimensions) the `realm` belongs to
+- foreign key `next_orderable_id` polymorphically references the [cluster](#clusters) or realm that comes after this one
+- foreign key `prev_orderable_id` polymorphically references the [cluster](#clusters) or realm that comes before this one
 
 ### Notes
 
@@ -246,13 +254,19 @@ Groups of [realms](#realms) are called clusters. They are the chief way of keepi
 | `private`         |    boolean    | not null, default: false           |
 | `permitted_roles` |    integer    | not null, array: true, default: [] |
 | `dimension_id`    |    integer    | not null, indexed, foreign key     |
+| `next_orderable_id` | integer     | indexed, foreign key               |
+| `next_orderable_type` | string    | indexed                            |
 | `created_at`      |    datetime   | not null                           |
 | `updated_at`      |    datetime   | not null                           |
 
 ### Extra Tasty Details
 
 - index on `dimension_id`
+- index on `[next_orderable_id, next_orderable_type]`
+- index on `[prev_orderable_id, prev_orderable_type]`
 - foreign key `dimension_id` references the [dimension](#dimensions) the cluster belongs to
+- foreign key `next_orderable_id` polymorphically references the cluster or [realm](#realms) that comes after this one
+- foreign key `prev_orderable_id` polymorphically references the cluster or [realm](#realms) that comes before this one
 
 ### Notes
 
