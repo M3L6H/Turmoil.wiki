@@ -206,7 +206,8 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 | `slowmode`      |    integer    | not null, default: 0               |
 | `being_limit`   |    integer    |                                    |
 | `nsfw`          |    boolean    | not null, default: false           |
-| `cluster_id`    |    integer    | not null, indexed, foreign key     |
+| `cluster_id`    |    integer    | indexed, foreign key               |
+| `dimension_id`  |    integer    | not null, indexed, foreign key     |
 | `type`          |     string    | not null, default: "text"          |
 | `created_at`    |    datetime   | not null                           |
 | `updated_at`    |    datetime   | not null                           |
@@ -214,7 +215,9 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 ### Extra Slippery Details
 
 - index on `cluster_id`
+- index on `dimension_id`
 - foreign key `cluster_id` references the [cluster](#clusters) the `realm` belongs to
+- foreign key `dimension_id` references the [dimension](#dimensions) the `realm` belongs to
 
 ### Notes
 
@@ -224,7 +227,7 @@ We _could_ call them channels, but that's hardly in keeping with the theme here,
 
 `type` distinguishes a channel between voice chat and text.
 
-Realms belong to [clusters](#clusters) which in turn belong to [dimensions](dimensions).
+Realms belong to [clusters](#clusters) which in turn belong to [dimensions](dimensions); however, realms don't have to be in a cluster, thus cluster_id is nullable.
 
 <a name="clusters"/>
 
