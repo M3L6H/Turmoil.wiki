@@ -186,7 +186,8 @@ It's my rails models. What else did you expect?
 
 | **association type** | **association name**  | **foreign key** | **class name**     | **options**                           |
 |----------------------|-----------------------|-----------------|--------------------|---------------------------------------|
-| `belongs_to`         | cluster               | cluster_id      | Cluster            |                                       |
+| `belongs_to`         | cluster               | cluster_id      | Cluster            | optional: true                        |
+| `belongs_to`         | dimension             | dimension_id    | Dimension          |                                       |
 | `has_many`           | text_permissions      | realm_id        | TextPermission     | dependent: :destroy                   |
 | `has_many`           | voice_permissions     | realm_id        | VoicePermission    | dependent: :destroy                   |
 | `has_many`           | realm_being_settings | realm_id        | RealmBeingSetting | dependent: :destroy                   |
