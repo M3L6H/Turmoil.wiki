@@ -180,7 +180,7 @@ It's my rails models. What else did you expect?
 | `slowmode`      | presence: `true`                                                                                    |
 | `being_limit`  | numericality: `{ allow_nil: true, less_than: 100, greater_than: 0, only_integer: true }`            |
 | `nsfw`          | inclusion: `{ in: [true, false] }`                                                                  |
-| `type`          | presence: `true`, inclusion: `{ in: %w(text voice) }`                                               |
+| `realm_type`    | presence: `true`, inclusion: `{ in: %w(text voice) }`                                               |
 
 ### Associations
 
