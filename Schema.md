@@ -402,7 +402,7 @@ In a less forceful world, people might call this an invite.
 |-----------------|:-------------:|--------------------------------|
 | `id`            |    integer    | not null, primary key          |
 | `dimension_id`  |    integer    | not null, indexed, foreign key |
-| `expire_after`  |     bigint    | default: 86400                 |
+| `expire_after`  |     bigint    | default: 1440                  |
 | `max_uses`      |    integer    |                                |
 | `url`           |     string    | not null, indexed, unique      |
 | `temporary`     |    boolean    | not null, default: false       |
