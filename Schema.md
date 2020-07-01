@@ -457,7 +457,7 @@ Friends? FRIENDS?? **THIS WORD DOES NOT EXIST IN THE MOTHERLAND!!!**
 
 ### Notes
 
-`comrade_id` represents the [being](#beings) that `being_id` is comrades with. Since comrades is clearly a two-way relationship, this means there will be "duplicated data" in the sense that we will have two entries in the comrades table for every relationship. However, because our comrades table keeps track of more than just relationship status (namely `blocked` and `pending`) which are one-way relationships, this ends up not being so redundant after all.
+`comrade_id` represents the [being](#beings) that `being_id` is comrades with. Even though it is not quite "symmetrical", there will only be one entry in the comrades table per friendship. We can get away with this because all the data is symmetric.
 
 <a name="privacy_and_safeties"/>
 
